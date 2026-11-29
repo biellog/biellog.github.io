@@ -110,7 +110,7 @@
 </script>
 
 </head>
-<body data-f="https://tpzjajvkrrchynardlip.supabase.co/functions/v1/" data-k="sb_publishable_Cya_6cefsxCc7bZ5xS6UNQ_fpiI5mD5" data-cakto="https://pay.cakto.com.br/y4sf4w9_1263775">
+<body data-f="https://tpzjajvkrrchynardlip.supabase.co/functions/v1/" data-preco="25,99" data-k="sb_publishable_Cya_6cefsxCc7bZ5xS6UNQ_fpiI5mD5" data-cakto="https://pay.cakto.com.br/y4sf4w9_1263775">
 <header class="topo" id="topo">
   <div class="caixa" style="display:flex;align-items:center;justify-content:space-between;height:64px">
     <a href="./" style="display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800"><span class="logo">F</span>FinanceFlow</a>
@@ -133,7 +133,7 @@
           <a class="botao primario" href="#comprar">Comprar por R$ 25,99</a>
           <a class="botao secundario" href="#recursos">Ver o que muda</a>
         </div>
-        <p class="pequeno" style="margin-top:14px">Pix aprovado em poucos segundos. Cartão e boleto pelo Mercado Pago.</p>
+        <p class="pequeno" style="margin-top:14px">Pix e cartão de crédito processados pelo Mercado Pago.</p>
       </div>
       <div data-surge style="display:grid;place-items:center">
         <div class="celular flutua"><img src="icons/tela-metas-540.webp" width="540" height="960" alt="Tela de metas do FinanceFlow mostrando quanto já foi guardado e quanto falta" fetchpriority="high"></div>
@@ -186,7 +186,7 @@
         <h2 style="margin-top:8px">Da compra ao Pro liberado</h2>
         <ol class="passos" style="margin-top:20px">
           <li>Digite o e-mail da sua conta do FinanceFlow. Se ainda não tem conta, use o e-mail com que vai se cadastrar.</li>
-          <li>Pague com Pix pelo QR Code ou pelo código copia e cola. Para cartão ou boleto, você vai para a página do Mercado Pago.</li>
+          <li>Pague com Pix pelo QR Code ou use o formulário seguro do Mercado Pago para pagar com cartão de crédito.</li>
           <li>Quando o pagamento é confirmado, o Pro é liberado nesse e-mail. No Pix isso leva poucos segundos; no boleto, até 3 dias úteis.</li>
           <li>Abra o app ou o site com o mesmo e-mail. Se o app já estava aberto, feche e abra de novo.</li>
         </ol>
@@ -203,12 +203,25 @@
             <label class="aceite"><input id="aceite" type="checkbox"><span>Li e aceito os <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
             <div class="grade" style="gap:10px">
               <button class="botao primario" id="b-pix" type="button">Pagar com Pix</button>
-              <button class="botao secundario" id="b-cartao" type="button">Cartão ou boleto</button>
+              <button class="botao secundario" id="b-cartao" type="button">Cartão de crédito</button>
             </div>
             <p class="msg" id="m-dados" role="alert"></p>
             <p class="pequeno" style="margin-top:12px">O pagamento é processado pelo Mercado Pago. O FinanceFlow não recebe nem guarda os dados do seu cartão.</p>
           </div>
 
+          <div class="etapa" id="e-cartao">
+            <h2 style="font-size:1.4rem">Pague com cartão de crédito</h2>
+            <p class="pequeno">Pagamento à vista de R$ 25,99. Os dados do cartão são enviados diretamente ao Mercado Pago.</p>
+            <form id="form-cartao">
+              <label class="campo"><span>Número do cartão</span><div id="cardNumber" class="campo-seguro"></div></label>
+              <div class="grade g2"><label class="campo"><span>Validade</span><div id="expirationDate" class="campo-seguro"></div></label><label class="campo"><span>CVV</span><div id="securityCode" class="campo-seguro"></div></label></div>
+              <label class="campo"><span>Nome impresso no cartão</span><input id="cardholderName" type="text" autocomplete="cc-name" required></label>
+              <label class="campo"><span>Emissor</span><select id="issuer" class="entrada-segura"></select></label><label style="display:none"><select id="installments"><option value="1">1x</option></select></label>
+              <label class="campo"><span>Documento do titular</span><div class="grade g2"><select id="identificationType" class="entrada-segura"></select><input id="identificationNumber" type="text" inputmode="numeric" placeholder="CPF ou CNPJ" required></div></label>
+              <label class="campo"><span>E-mail do titular</span><input id="cardholderEmail" type="email" autocomplete="email" required></label>
+              <button class="botao primario" id="b-enviar-cartao" type="submit">Pagar à vista</button><p class="msg" id="m-cartao" role="alert"></p>
+            </form><p class="pequeno"><a href="#comprar" id="b-voltar-cartao">Voltar</a></p>
+          </div>
           <!-- etapa 2: pix -->
           <div class="etapa" id="e-pix">
             <h2 style="font-size:1.4rem">Pague com Pix</h2>
@@ -297,6 +310,7 @@
 })();
 </script>
 
+<script src="https://sdk.mercadopago.com/js/v2"></script>
 <script src="comprar.js"></script>
 </body>
 </html>
