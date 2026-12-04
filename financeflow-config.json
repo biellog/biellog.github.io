@@ -1,0 +1,28 @@
+﻿{
+    "target":  "C:\\Users\\biel\\Desktop\\biellog.github.io-modificado",
+    "mercadopago":  {
+                        "function_base":  "https://tpzjajvkrrchynardlip.supabase.co/functions/v1/",
+                        "function_name":  "mp-pagamento",
+                        "public_key":  "APP_USR-af62d6fc-dce6-461d-84ce-b2ab44651c14",
+                        "access_token_set":  true,
+                        "cakto_fallback":  "https://pay.cakto.com.br/y4sf4w9_1263775"
+                    },
+    "supabase":  {
+                     "url":  "https://tpzjajvkrrchynardlip.supabase.co",
+                     "anon_key":  "sb_publishable_Cya_6cefsxCc7bZ5xS6UNQ_fpiI5mD5"
+                 },
+    "plans":  {
+                  "monthly":  "R$ 9,90",
+                  "yearly":  "R$ 79,90",
+                  "lifetime":  "R$ 39,90",
+                  "grandfathered":  "R$ 39,90"
+              },
+    "web_free":  {
+                     "transactions_per_month":  75,
+                     "accounts":  1,
+                     "export":  "nao",
+                     "advanced_reports":  "nao"
+                 },
+    "app_url":  "https://biellog.github.io/",
+    "updated_at":  "2026-12-03T22:22:35"
+}

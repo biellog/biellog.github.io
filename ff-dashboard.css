@@ -1,0 +1,201 @@
+﻿/* ff-dashboard.css - Dashboard polish layer */
+:root {
+  --ff-card-radius: 20px;
+  --ff-card-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(51,85,136,.12);
+  --ff-card-shadow-hover: 0 4px 8px rgba(15,23,42,.04), 0 20px 40px -16px rgba(51,85,136,.22);
+  --ff-accent: #335588;
+  --ff-accent-soft: rgba(51,85,136,.08);
+}
+.dark {
+  --ff-card-shadow: 0 1px 2px rgba(0,0,0,.2), 0 8px 24px -12px rgba(0,0,0,.35);
+  --ff-card-shadow-hover: 0 4px 12px rgba(0,0,0,.25), 0 24px 48px -16px rgba(51,85,136,.25);
+}
+
+/* App background depth */
+body.bg-slate-50 {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(51,85,136,.07), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 0%, rgba(59,140,94,.04), transparent 50%);
+}
+.dark body.bg-slate-950,
+body.dark.bg-slate-950 {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(51,85,136,.18), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 90% 0%, rgba(59,140,94,.06), transparent 50%);
+}
+
+/* Cards: softer, more premium */
+.rounded-2xl.bg-white.dark\:bg-slate-900.shadow-sm.border {
+  border-radius: var(--ff-card-radius) !important;
+  box-shadow: var(--ff-card-shadow);
+  border-color: rgba(148,163,184,.12) !important;
+  transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s cubic-bezier(.22,1,.36,1), border-color .25s ease;
+  backdrop-filter: saturate(1.1);
+}
+.dark .rounded-2xl.bg-white.dark\:bg-slate-900.shadow-sm.border {
+  border-color: rgba(148,163,184,.08) !important;
+  background: linear-gradient(180deg, rgba(30,41,59,.95), rgba(15,23,42,.95)) !important;
+}
+.rounded-2xl.bg-white.dark\:bg-slate-900.shadow-sm.border:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ff-card-shadow-hover);
+  border-color: rgba(51,85,136,.18) !important;
+}
+
+/* Metric cards - top accent line */
+section.grid.grid-cols-2.lg\:grid-cols-4 > .rounded-2xl {
+  position: relative;
+  overflow: hidden;
+}
+section.grid.grid-cols-2.lg\:grid-cols-4 > .rounded-2xl::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 16px; right: 16px;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: linear-gradient(90deg, rgba(51,85,136,.0), rgba(51,85,136,.35), rgba(51,85,136,.0));
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+section.grid.grid-cols-2.lg\:grid-cols-4 > .rounded-2xl:hover::before { opacity: 1; }
+
+/* Metric value emphasis */
+section.grid.grid-cols-2.lg\:grid-cols-4 .text-xl,
+section.grid.grid-cols-2.lg\:grid-cols-4 .text-2xl {
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Icon pill refinement */
+section.grid.grid-cols-2.lg\:grid-cols-4 .h-8.w-8.grid.place-items-center.rounded-xl {
+  transition: transform .25s cubic-bezier(.22,1,.36,1);
+}
+section.grid.grid-cols-2.lg\:grid-cols-4 > .rounded-2xl:hover .h-8.w-8.grid.place-items-center.rounded-xl {
+  transform: scale(1.08);
+}
+
+/* Header polish */
+header .h-10.w-10.rounded-2xl.bg-indigo-700 {
+  background: linear-gradient(135deg, #284572 0%, #335588 60%, #4a6fa5 100%) !important;
+  box-shadow: 0 8px 20px -6px rgba(51,85,136,.45);
+}
+header h1 {
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #1d3557, #335588);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.dark header h1 {
+  background: linear-gradient(135deg, #e2e8f0, #93b4d8);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Month selector */
+button[aria-label="Mês anterior"], button[aria-label="Próximo mês"],
+button[aria-label="MǦs anterior"], button[aria-label="Pr��ximo mǦs"] {
+  border-radius: 12px !important;
+}
+
+/* Section/chart cards */
+section.grid.lg\:grid-cols-3 > .rounded-2xl,
+section.grid.lg\:grid-cols-2 > .rounded-2xl {
+  padding: 20px !important;
+}
+section.grid.lg\:grid-cols-3 h3, section.grid.lg\:grid-cols-2 h3 {
+  font-size: 0.85rem !important;
+  letter-spacing: -0.01em;
+  color: #334155;
+}
+.dark section.grid.lg\:grid-cols-3 h3, .dark section.grid.lg\:grid-cols-2 h3 {
+  color: #cbd5e1;
+}
+
+/* Smooth entrance */
+@keyframes ff-rise {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.up { animation: ff-rise .55s cubic-bezier(.22,1,.36,1) both !important; }
+
+/* Buttons refinement */
+.rounded-xl.bg-indigo-600, .rounded-xl.bg-indigo-700 {
+  box-shadow: 0 4px 14px -4px rgba(51,85,136,.45);
+  transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+}
+.rounded-xl.bg-indigo-600:hover, .rounded-xl.bg-indigo-700:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -6px rgba(51,85,136,.5);
+  filter: brightness(1.03);
+}
+.rounded-xl.bg-indigo-600:active, .rounded-xl.bg-indigo-700:active {
+  transform: translateY(0);
+}
+
+/* Progress bars smoother */
+.h-2.rounded-full.bg-slate-100, .h-2.rounded-full.bg-slate-800 {
+  height: 8px !important;
+  overflow: hidden;
+}
+.h-2.rounded-full > div, .h-2 > .rounded-full {
+  transition: width .8s cubic-bezier(.22,1,.36,1);
+}
+
+/* Scrollbar subtle */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(148,163,184,.35); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: rgba(148,163,184,.55); border: 2px solid transparent; background-clip: padding-box; }
+
+/* Empty states */
+.text-slate-400 { color: #7b8794 !important; }
+.dark .text-slate-400 { color: #94a3b8 !important; }
+
+/* Reduce motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .up, .rounded-2xl.bg-white.dark\:bg-slate-900.shadow-sm.border,
+  .rounded-xl.bg-indigo-600, .rounded-xl.bg-indigo-700,
+  section.grid.grid-cols-2.lg\:grid-cols-4 .h-8.w-8 { transition: none !important; animation: none !important; transform: none !important; }
+}
+html.ff-reduce-motion .up,
+html.ff-reduce-motion .rounded-2xl.bg-white.dark\:bg-slate-900.shadow-sm.border,
+html.ff-reduce-motion .rounded-xl.bg-indigo-600,
+html.ff-reduce-motion .rounded-xl.bg-indigo-700 { transition: none !important; animation: none !important; transform: none !important; }
+
+/* Mobile spacing */
+@media (max-width: 640px) {
+  section.grid.lg\:grid-cols-3 > .rounded-2xl,
+  section.grid.lg\:grid-cols-2 > .rounded-2xl { padding: 16px !important; }
+  header { margin-bottom: 16px; }
+}
+
+/* Metric card color accents */
+section.grid.grid-cols-2.lg\:grid-cols-4 > .rounded-2xl:nth-child(1) .text-xl,
+section.grid.grid-cols-2.lg\:grid-cols-4 > .rounded-2xl:nth-child(1) .text-2xl { color: #2563eb !important; }
+.dark section.grid.grid-cols-2.lg\:grid-cols-4 > .rounded-2xl:nth-child(1) .text-xl,
+.dark section.grid.grid-cols-2.lg\:grid-cols-4 > .rounded-2xl:nth-child(1) .text-2xl { color: #60a5fa !important; }
+section.grid.grid-cols-2.lg\:grid-cols-4 > .rounded-2xl:nth-child(2) .text-xl,
+section.grid.grid-cols-2.lg\:grid-cols-4 > .rounded-2xl:nth-child(2) .text-2xl { color: #059669 !important; }
+.dark section.grid.grid-cols-2.lg\:grid-cols-4 > .rounded-2xl:nth-child(2) .text-xl,
+.dark section.grid.grid-cols-2.lg\:grid-cols-4 > .rounded-2xl:nth-child(2) .text-2xl { color: #34d399 !important; }
+section.grid.grid-cols-2.lg\:grid-cols-4 > .rounded-2xl:nth-child(3) .text-xl,
+section.grid.grid-cols-2.lg\:grid-cols-4 > .rounded-2xl:nth-child(3) .text-2xl { color: #e11d48 !important; }
+.dark section.grid.grid-cols-2.lg\:grid-cols-4 > .rounded-2xl:nth-child(3) .text-xl,
+.dark section.grid.grid-cols-2.lg\:grid-cols-4 > .rounded-2xl:nth-child(3) .text-2xl { color: #fb7185 !important; }
+
+/* Table rows hover */
+tbody tr { transition: background-color .15s ease; }
+tbody tr:hover { background: rgba(51,85,136,.04) !important; }
+.dark tbody tr:hover { background: rgba(51,85,136,.12) !important; }
+
+/* Chart canvas smoothing */
+canvas { border-radius: 8px; }
+
+/* Better focus */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid rgba(51,85,136,.5) !important;
+  outline-offset: 2px;
+}
+
+/* Header sticky feel on scroll - subtle */
+header { position: relative; }

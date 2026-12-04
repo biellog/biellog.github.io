@@ -1,169 +1,426 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FinanceFlow · Seu dinheiro organizado</title>
-<meta name="description" content="Controle receitas, despesas, metas e investimentos no celular e no computador, com a mesma conta. Comece grátis.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#284572">
-<meta property="og:title" content="FinanceFlow · Seu dinheiro organizado">
-<meta property="og:description" content="Receitas, despesas, metas e investimentos num só lugar. Comece grátis.">
-<meta property="og:image" content="icons/icon-512.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="app.css?v=2005ea1f82">
-<script>try{var s=localStorage.getItem('ff_dark');var d=s!==null?JSON.parse(s):matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d)}catch(e){}</script>
-<style>
-  h1,h2,.serif{font-family:var(--serif);letter-spacing:-.015em}
-  h1{font-weight:700}h2{font-weight:600}
-  .celular{border-radius:34px;padding:9px;background:#1f1c18;box-shadow:0 2px 0 rgba(255,255,255,.06) inset,0 34px 60px -28px rgba(50,38,20,.55),0 8px 18px -10px rgba(50,38,20,.35);transform:rotate(2deg)}
-  .bilhete{position:absolute;left:-28%;bottom:9%;width:62%;padding:16px 16px 14px;border-radius:6px;background:#fffdf7;color:#2d2924;transform:rotate(-6deg);box-shadow:0 18px 30px -16px rgba(50,38,20,.45),0 2px 4px rgba(50,38,20,.12);
-    background-image:repeating-linear-gradient(to bottom,transparent 0 25px,rgba(51,85,136,.16) 25px 26px);background-position:0 30px}
-  .bilhete::before{content:'';position:absolute;left:26px;top:0;bottom:0;width:1px;background:rgba(191,85,48,.35)}
-  .bilhete::after{content:'';position:absolute;top:-10px;left:50%;width:64px;height:20px;margin-left:-32px;background:rgba(230,215,180,.75);transform:rotate(3deg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-  .bilhete p{font-family:var(--serif);font-size:14px;line-height:26px;padding-left:18px;display:flex;justify-content:space-between;gap:8px}
-  .bilhete .ok{color:#2f744d}.bilhete .sai{color:#a8461f}.bilhete .fim{font-weight:700;color:#284572;border-top:1.5px solid #284572;margin-top:2px}
-  @media(max-width:767px){.bilhete{left:-8%;width:60%}}
-  .celular img{border-radius:26px;display:block;width:100%}
-  details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
-  details[open] summary .seta{transform:rotate(45deg)}
-</style>
-<script>
-  // Google Analytics (so nas paginas publicas; nunca dentro do app). Modo de consentimento:
-  // sem o aceite no aviso de cookies, a medicao e anonima e sem cookies.
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  (function () {
-    var aceitou = false; try { aceitou = localStorage.getItem('ff_cookies') === 'todos'; } catch (e) {}
-    var v = aceitou ? 'granted' : 'denied';
-    gtag('consent', 'default', { analytics_storage: v, ad_storage: v, ad_user_data: v, ad_personalization: v });
-  })();
-</script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W8D6DZG2"></script>
-<script>
-  gtag('js', new Date());
-</script>
-<script>
-  // Anuncios do Google (AdSense) so nas paginas publicas; dentro do app nao ha anuncios.
-  // Sem aceite, pedimos anuncios nao personalizados.
-  window.adsbygoogle = window.adsbygoogle || [];
-  try { adsbygoogle.requestNonPersonalizedAds = localStorage.getItem('ff_cookies') === 'todos' ? 0 : 1; } catch (e) { adsbygoogle.requestNonPersonalizedAds = 1; }
-</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1986389421682455" crossorigin="anonymous"></script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FinanceFlow — Seu dinheiro organizado com inteligência</title>
+  <meta name="description" content="Controle receitas, despesas, metas e investimentos. Planos para web e app, com recursos de IA e experiência moderna. Comece grátis.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#284572">
+  <meta property="og:title" content="FinanceFlow — Seu dinheiro organizado com inteligência">
+  <meta property="og:description" content="Controle suas finanças com simplicidade, velocidade e recursos inteligentes. Comece grátis na web.">
+  <meta property="og:image" content="icons/icon-512.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css?v=2005ea1f82">
+  <script>try{var s=localStorage.getItem('ff_dark');var d=s!==null?JSON.parse(s):matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d)}catch(e){}</script>
+  <style>
+    :root{
+      --bg:#f6f8fc; --bg-soft:#eef3fb; --surface:#ffffff; --surface-2:#f8faff;
+      --text:#172033; --muted:#5f6f85; --line:#dbe5f2;
+      --brand:#284572; --brand-2:#335588; --brand-3:#4a6fa5; --brand-soft:rgba(51,85,136,.1);
+      --ok:#1f8f5f; --warn:#b45309; --shadow:0 20px 60px rgba(29,53,87,.12);
+      --radius:20px;
+    }
+    html.dark{
+      --bg:#0b1220; --bg-soft:#111b2e; --surface:#121c30; --surface-2:#17243c;
+      --text:#e8eef8; --muted:#a8b7cc; --line:#243650;
+      --brand:#7ea6e0; --brand-2:#5f8fce; --brand-3:#4a6fa5; --brand-soft:rgba(126,166,224,.14);
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .container{max-width:1180px;margin:0 auto;padding:0 20px}
+    .skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:16px;top:16px;background:var(--surface);color:var(--text);padding:10px 14px;border-radius:10px;z-index:999}
+    .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:color-mix(in srgb, var(--bg) 86%, transparent);border-bottom:1px solid color-mix(in srgb, var(--line) 70%, transparent)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:1.05rem}
+    .brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-3));color:#fff;box-shadow:0 10px 24px rgba(40,69,114,.28)}
+    .nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .nav-links a{padding:10px 12px;border-radius:12px;text-decoration:none;font-size:.92rem;font-weight:600;color:var(--muted)}
+    .nav-links a:hover{color:var(--text);background:var(--brand-soft)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:14px;font-weight:700;font-size:.93rem;text-decoration:none;border:1px solid transparent;transition:transform .18s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;cursor:pointer}
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+    .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2) 55%, var(--brand-3));color:#fff;box-shadow:0 12px 30px rgba(40,69,114,.28)}
+    .btn-primary:hover{box-shadow:0 16px 34px rgba(40,69,114,.34)}
+    .btn-secondary{background:var(--surface);border-color:var(--line);color:var(--text)}
+    .btn-secondary:hover{background:var(--surface-2)}
+    .btn-ghost{background:transparent;border-color:color-mix(in srgb, var(--line) 80%, transparent);color:var(--text)}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-size:.78rem;font-weight:700;letter-spacing:.01em}
+    .hero{position:relative;overflow:clip;padding:56px 0 32px}
+    .hero-bg{position:absolute;inset:0;pointer-events:none}
+    .hero-bg::before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse 45% 35% at 20% 20%, rgba(74,111,165,.18), transparent 60%), radial-gradient(ellipse 35% 30% at 80% 15%, rgba(51,85,136,.14), transparent 60%), radial-gradient(ellipse 50% 40% at 50% 100%, rgba(40,69,114,.08), transparent 65%)}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;position:relative}
+    .hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;letter-spacing:-.035em;margin:16px 0 0;max-width:12ch}
+    .hero p.lead{font-size:1.08rem;color:var(--muted);max-width:58ch;margin:20px 0 0}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .hero-note{margin-top:14px;font-size:.88rem;color:var(--muted)}
+    .hero-note a{color:var(--brand);font-weight:600;text-decoration:none}
+    .hero-note a:hover{text-decoration:underline}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px;max-width:560px}
+    .stat{background:color-mix(in srgb, var(--surface) 88%, transparent);border:1px solid var(--line);border-radius:16px;padding:14px 14px 13px;backdrop-filter:blur(6px)}
+    .stat strong{display:block;font-size:1.05rem;letter-spacing:-.02em}
+    .stat span{font-size:.78rem;color:var(--muted)}
+    .mockup-wrap{position:relative;padding:20px}
+    .mockup-glow{position:absolute;inset:10% 5% 15%;background:radial-gradient(ellipse at center, rgba(74,111,165,.28), transparent 70%);filter:blur(20px)}
+    .mockup{position:relative;background:linear-gradient(180deg, color-mix(in srgb, var(--surface) 94%, white) 0%, var(--surface) 100%);border:1px solid color-mix(in srgb, var(--line) 80%, white);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;transform:perspective(1200px) rotateY(-6deg) rotateX(2deg);transition:transform .5s ease}
+    .mockup:hover{transform:perspective(1200px) rotateY(-2deg) rotateX(1deg)}
+    .mockup-top{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line);background:color-mix(in srgb, var(--surface-2) 80%, transparent)}
+    .dot{width:10px;height:10px;border-radius:50%;background:#c9d5e3}.dot:nth-child(1){background:#f87171}.dot:nth-child(2){background:#fbbf24}.dot:nth-child(3){background:#34d399}
+    .mockup-body{padding:20px}
+    .mock-balance{background:linear-gradient(135deg,var(--brand),var(--brand-3));color:#fff;border-radius:20px;padding:20px;box-shadow:0 16px 30px rgba(40,69,114,.25)}
+    .mock-balance small{opacity:.85;font-size:.78rem;font-weight:600}
+    .mock-balance .val{font-size:2rem;font-weight:800;letter-spacing:-.03em;margin-top:4px}
+    .mock-balance .row{display:flex;gap:16px;margin-top:14px;font-size:.82rem}.mock-balance .row span{opacity:.9}
+    .mock-list{margin-top:16px;display:grid;gap:10px}
+    .mock-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+    .mock-item .left{display:flex;align-items:center;gap:10px}
+    .mock-ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--brand-soft);font-size:1rem}
+    .mock-item strong{display:block;font-size:.86rem}.mock-item small{color:var(--muted);font-size:.74rem}
+    .pos{color:var(--ok);font-weight:700;font-size:.88rem}.neg{color:#d04545;font-weight:700;font-size:.88rem}
+    .float-card{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);font-size:.82rem;animation:float 6s ease-in-out infinite}
+    .float-card strong{display:block;font-size:.9rem}
+    .float-card.ai{right:-8px;top:18%;animation-delay:-2s}
+    .float-card.safe{left:-8px;bottom:14%;animation-delay:-4s}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    section{padding:72px 0}
+    .section-head{max-width:680px;margin:0 auto 36px;text-align:center}
+    .section-head h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.12;letter-spacing:-.03em;margin:14px 0 0}
+    .section-head p{color:var(--muted);margin:14px 0 0;font-size:1rem}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
+    .card .icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);margin-bottom:14px}
+    .card h3{margin:0 0 8px;font-size:1.02rem;letter-spacing:-.01em}
+    .card p{margin:0;color:var(--muted);font-size:.92rem}
+    .tag{display:inline-flex;margin-left:6px;padding:3px 8px;border-radius:999px;font-size:.68rem;font-weight:700;background:var(--brand-soft);color:var(--brand);vertical-align:middle}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+    .panel h3{margin:0;font-size:1.4rem;letter-spacing:-.02em}
+    .panel p{color:var(--muted)}
+    .check-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+    .check-list li{display:flex;gap:10px;align-items:flex-start;font-size:.93rem}
+    .check{width:22px;height:22px;border-radius:7px;background:rgba(31,143,95,.12);color:var(--ok);display:grid;place-items:center;flex-shrink:0;margin-top:1px}
+    .check.no{background:rgba(180,83,9,.1);color:var(--warn)}
+    .pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .price-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;position:relative;display:flex;flex-direction:column}
+    .price-card.featured{border-color:color-mix(in srgb, var(--brand) 35%, var(--line));box-shadow:0 24px 50px rgba(40,69,114,.14);transform:translateY(-4px)}
+    .price-card .badge{position:absolute;top:14px;right:14px;padding:5px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-size:.7rem;font-weight:800}
+    .price-card h3{margin:0;font-size:1.1rem}
+    .price-card .desc{color:var(--muted);font-size:.86rem;margin:6px 0 0;min-height:2.6em}
+    .price{margin:18px 0 0;font-size:2rem;font-weight:800;letter-spacing:-.03em}
+    .price small{font-size:.9rem;font-weight:600;color:var(--muted);letter-spacing:0}
+    .price-card ul{list-style:none;padding:0;margin:18px 0 20px;display:grid;gap:9px;flex:1}
+    .price-card li{font-size:.88rem;color:var(--muted);display:flex;gap:8px}
+    .price-card li::before{content:"✓";color:var(--ok);font-weight:800}
+    .price-card li.off{opacity:.55}.price-card li.off::before{content:"—";color:var(--muted)}
+    .price-card .btn{width:100%}
+    .compare{overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:24px}
+    table{width:100%;border-collapse:collapse;min-width:720px}
+    th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:.9rem}
+    th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--surface-2)}
+    td:not(:first-child),th:not(:first-child){text-align:center}
+    tr:last-child td{border-bottom:0}
+    .y{color:var(--ok);font-weight:800}.n{color:#94a3b8}
+    .faq{max-width:860px;margin:0 auto;display:grid;gap:12px}
+    details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0}
+    summary{padding:18px 20px;font-weight:650;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";color:var(--muted);font-size:1.2rem;line-height:1}
+    details[open] summary::after{content:"−"}
+    details p{margin:0;padding:0 20px 18px;color:var(--muted);font-size:.93rem}
+    .cta{padding:40px 0 80px}
+    .cta-box{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 55%,var(--brand-3) 100%);color:#fff;border-radius:30px;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 24px 60px rgba(40,69,114,.3)}
+    .cta-box h2{margin:0;font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.03em;line-height:1.15}
+    .cta-box p{margin:10px 0 0;opacity:.92;max-width:56ch}
+    .cta-box .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-white{background:#fff;color:var(--brand)} .btn-white:hover{background:#f4f8ff}
+    .btn-outline-white{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)} .btn-outline-white:hover{background:rgba(255,255,255,.1)}
+    footer{padding:28px 0 40px;color:var(--muted);font-size:.88rem}
+    .foot{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+    .foot a{text-decoration:none;color:var(--muted)} .foot a:hover{color:var(--text)}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @media (max-width:1020px){.pricing{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:860px){
+      .hero-grid,.split{grid-template-columns:1fr}
+      .hero{padding-top:38px}.hero h1{max-width:14ch}
+      .mockup{transform:none}.mockup:hover{transform:none}
+      .float-card{display:none}
+      .cta-box{flex-direction:column;align-items:flex-start}
+    }
+    @media (max-width:640px){
+      .nav-inner{min-height:64px}
+      .nav-links .hide-mobile{display:none}
+      .stats{grid-template-columns:1fr 1fr 1fr}
+      .features,.pricing{grid-template-columns:1fr}
+      .price-card.featured{transform:none}
+      .hero-actions .btn{flex:1}
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none !important;transition:none !important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100">
-<div class="vitrine">
-  <header class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-    <a href="./" class="flex items-center gap-2 sm:gap-2.5 font-bold text-base sm:text-lg shrink-0"><span class="h-10 w-10 rounded-2xl bg-indigo-700 grid place-items-center text-white shadow serif">F</span><span class="hidden min-[400px]:inline">FinanceFlow</span></a>
-    <nav class="flex items-center gap-0.5 sm:gap-2 text-sm">
-      <a href="dicas/" class="rounded-xl px-2 sm:px-3 py-2 font-medium hover:bg-white/60 dark:hover:bg-slate-800">Dicas</a>
-      <a href="app.html#testar" class="rounded-xl px-2 sm:px-3 py-2 font-medium hover:bg-white/60 dark:hover:bg-slate-800">🧪 Testar</a>
-      <a href="app.html#criar" class="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-3 sm:px-4 py-2 font-semibold whitespace-nowrap">Criar conta<span class="hidden sm:inline"> grátis</span></a>
-    </nav>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+        </span>
+        FinanceFlow
+      </a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="#recursos" class="hide-mobile">Recursos</a>
+        <a href="#planos" class="hide-mobile">Planos</a>
+        <a href="#faq" class="hide-mobile">FAQ</a>
+        <a href="app-spa.html#testar">Testar</a>
+        <a href="app.html#entrar" class="btn btn-secondary" style="padding:10px 14px">Entrar</a>
+        <a href="app.html#criar" class="btn btn-primary" style="padding:10px 14px">Criar conta</a>
+      </nav>
+    </div>
   </header>
 
-  <section class="max-w-6xl mx-auto px-4 pt-8 pb-16 grid md:grid-cols-2 gap-10 items-center">
-    <div>
-      <p class="inline-block rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 px-3 py-1 text-xs font-semibold mb-4">Teste agora, sem cadastro 🧪</p>
-      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">Seu dinheiro, organizado de verdade.</h1>
-      <p class="mt-4 text-lg text-slate-600 dark:text-slate-300">Receitas, despesas, metas e investimentos num só lugar. Veja para onde o dinheiro vai e quanto sobra no fim do mês.</p>
-      <div class="mt-7 flex flex-wrap gap-3">
-        <a href="app.html#testar" class="rounded-2xl bg-indigo-700 text-white px-6 py-3.5 font-semibold shadow-lg">🧪 Testar agora</a>
-        <a href="app.html#criar" class="rounded-2xl border border-slate-300 dark:border-slate-700 px-6 py-3.5 font-semibold hover:bg-white/60 dark:hover:bg-slate-800">Criar conta grátis</a>
-        <a href="FinanceFlow.apk" download class="rounded-2xl border border-slate-300 dark:border-slate-700 px-6 py-3.5 font-semibold hover:bg-white/60 dark:hover:bg-slate-800">⬇ Baixar para Android</a>
+  <main id="conteudo">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.3-4.9-2.6-4.9 2.6.9-5.3-4-3.9 5.5-.8z"/></svg>
+            Novo: insights com IA e experiência web renovada
+          </span>
+          <h1>Seu dinheiro, organizado com inteligência.</h1>
+          <p class="lead">Controle receitas, despesas, metas e investimentos com simplicidade e velocidade. Comece grátis na web, evolua para o Pro quando precisar de mais poder.</p>
+          <div class="hero-actions">
+            <a href="app.html#criar" class="btn btn-primary">Começar grátis</a>
+            <a href="app-spa.html#testar" class="btn btn-secondary">Testar sem cadastro</a>
+            <a href="FinanceFlow.apk" download class="btn btn-ghost">Baixar Android</a>
+          </div>
+          <p class="hero-note">Sem cartão para começar. <a href="app.html#entrar">Já tenho conta</a></p>
+          <div class="stats" aria-label="Destaques">
+            <div class="stat"><strong>Rápido</strong><span>Leve e direto ao ponto</span></div>
+            <div class="stat"><strong>Seguro</strong><span>Dados na sua conta</span></div>
+            <div class="stat"><strong>Inteligente</strong><span>Insights e automação</span></div>
+          </div>
+        </div>
+
+        <div class="mockup-wrap reveal">
+          <div class="mockup-glow" aria-hidden="true"></div>
+          <div class="mockup" aria-label="Prévia do FinanceFlow">
+            <div class="mockup-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="mockup-body">
+              <div class="mock-balance">
+                <small>Saldo disponível</small>
+                <div class="val">R$ 4.280,00</div>
+                <div class="row"><span>Receitas: R$ 7.200</span><span>Despesas: R$ 2.920</span></div>
+              </div>
+              <div class="mock-list">
+                <div class="mock-item"><div class="left"><span class="mock-ic">💼</span><div><strong>Salário</strong><small>Hoje • Receita</small></div></div><span class="pos">+ R$ 3.200</span></div>
+                <div class="mock-item"><div class="left"><span class="mock-ic">🛒</span><div><strong>Mercado</strong><small>Ontem • Essencial</small></div></div><span class="neg">- R$ 386</span></div>
+                <div class="mock-item"><div class="left"><span class="mock-ic">🎯</span><div><strong>Meta: Reserva</strong><small>72% concluída</small></div></div><span class="pos">R$ 3.600</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="float-card ai"><strong>✨ Insight IA</strong><span style="color:var(--muted)">Gastos com delivery caíram 18%.</span></div>
+          <div class="float-card safe"><strong>🔒 Seguro</strong><span style="color:var(--muted)">Sincronizado na sua conta.</span></div>
+        </div>
       </div>
-      <p class="mt-3 text-sm text-slate-500">Teste aqui mesmo, sem cadastro. Gostou? Crie a conta e use no app, com tudo salvo. <a href="app.html#entrar" class="underline hover:text-indigo-600">Já tenho conta: entrar</a></p>
-    </div>
-    <div class="relative max-w-xs mx-auto w-full mt-4 md:mt-0"><div class="celular"><img src="icons/tela-painel.png" alt="Tela do FinanceFlow com saldo, receitas e despesas do mês"></div>
-      <div class="bilhete" aria-hidden="true"><p><span>Salário</span><span class="ok">+ 3.200</span></p><p><span>Aluguel</span><span class="sai">− 1.200</span></p><p><span>Mercado</span><span class="sai">− 620</span></p><p class="fim"><span>Sobrou</span><span>1.380 ✓</span></p></div></div>
-  </section>
-</div>
+    </section>
 
-<main class="max-w-6xl mx-auto px-4">
-  <section class="py-14">
-    <h2 class="text-2xl sm:text-3xl font-bold text-center">Tudo o que você precisa para controlar o mês</h2>
-    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-5"><p class="text-2xl">💰</p><h3 class="mt-2 font-semibold">Receitas e despesas</h3><p class="text-sm text-slate-500 mt-1">Lance em segundos, com categoria e forma de pagamento. Busque e filtre por mês.</p></div>
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-5"><p class="text-2xl">📊</p><h3 class="mt-2 font-semibold">Gráficos claros</h3><p class="text-sm text-slate-500 mt-1">Para onde vai o dinheiro, receitas contra despesas e a evolução do saldo.</p></div>
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-5"><p class="text-2xl">☁️</p><h3 class="mt-2 font-semibold">Salvo na nuvem</h3><p class="text-sm text-slate-500 mt-1">Trocou de celular? É só entrar. Funciona até sem internet e sincroniza depois.</p></div>
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-5"><p class="text-2xl">🎯</p><h3 class="mt-2 font-semibold">Metas <span class="text-xs rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 px-2 py-0.5">PRO</span></h3><p class="text-sm text-slate-500 mt-1">Guarde para a viagem ou a reserva e saiba quanto falta por mês.</p></div>
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-5"><p class="text-2xl">🧾</p><h3 class="mt-2 font-semibold">Orçamentos e contas fixas <span class="text-xs rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 px-2 py-0.5">PRO</span></h3><p class="text-sm text-slate-500 mt-1">Limite por categoria com aviso, e aluguel ou salário lançados sozinhos todo mês.</p></div>
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-5"><p class="text-2xl">📈</p><h3 class="mt-2 font-semibold">Investimentos e Excel <span class="text-xs rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 px-2 py-0.5">PRO</span></h3><p class="text-sm text-slate-500 mt-1">Simule quanto rende até o vencimento e exporte tudo para planilha.</p></div>
-    </div>
-  </section>
-<div class="bloco-anuncio" style="margin:40px auto;max-width:728px;text-align:center">
-  <p style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px">Publicidade</p>
-  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1986389421682455" data-ad-slot="5940524059" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
-
-  <section class="py-14" id="planos">
-    <h2 class="text-2xl sm:text-3xl font-bold text-center">Comece grátis. Libere tudo quando quiser.</h2>
-    <div class="mt-10 grid md:grid-cols-2 gap-5 max-w-4xl mx-auto">
-      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-7">
-        <h3 class="text-lg font-semibold">Grátis</h3>
-        <p class="mt-2 text-4xl font-extrabold">R$ 0</p>
-        <ul class="mt-5 space-y-2 text-sm">
-          <li>✅ Receitas, despesas e categorias</li><li>✅ Gráficos do mês e de 6 meses</li><li>✅ Salvo na nuvem, em todos os aparelhos</li><li>✅ Site e app Android</li><li class="text-slate-400">— No app Android, com anúncios</li>
-        </ul>
-        <a href="app.html#criar" class="mt-7 block text-center rounded-2xl border border-slate-300 dark:border-slate-700 py-3 font-semibold hover:bg-slate-50 dark:hover:bg-slate-800">Criar conta grátis</a>
+    <section id="recursos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="pill">Recursos</span>
+          <h2>Tudo para controlar o mês, sem complicar.</h2>
+          <p>O essencial é simples e rápido. Os recursos avançados ficam disponíveis quando você precisar.</p>
+        </div>
+        <div class="features">
+          <article class="card reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4"/><path d="M12 15V8"/><path d="M16 15v-6"/></svg></div><h3>Controle completo</h3><p>Receitas, despesas, categorias e visão clara do que entra e sai.</p></article>
+          <article class="card reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Rápido no dia a dia</h3><p>Lançamentos em segundos, interface leve e foco no que importa.</p></article>
+          <article class="card reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.3-4.9-2.6-4.9 2.6.9-5.3-4-3.9 5.5-.8z"/></svg></div><h3>Insights com IA <span class="tag">Novo</span></h3><p>Dicas automáticas, categorização inteligente e alertas úteis (Pro).</p></article>
+          <article class="card reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14.7-4.4"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-14.7 4.4"/><path d="M4 20v-4h4"/></svg></div><h3>Sincronizado</h3><p>Use na web e no app com a mesma conta. Seus dados te acompanham.</p></article>
+          <article class="card reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M7 7h8a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h8"/></svg></div><h3>Metas e orçamentos <span class="tag">Pro</span></h3><p>Planeje objetivos, limite gastos por categoria e acompanhe progresso.</p></article>
+          <article class="card reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg></div><h3>Relatórios e exportação <span class="tag">Pro</span></h3><p>Relatórios avançados e exportação para levar seus dados onde quiser.</p></article>
+        </div>
       </div>
-      <div class="rounded-3xl p-7 text-white bg-indigo-700 shadow-xl">
-        <h3 class="text-lg font-semibold">Pro ✨</h3>
-        <p class="mt-2 text-4xl font-extrabold">R$ 25,99</p>
-        <ul class="mt-5 space-y-2 text-sm">
-          <li>✅ Tudo do grátis</li><li>✅ Metas de economia</li><li>✅ Orçamento por categoria</li><li>✅ Alertas de gastos</li><li>✅ Lançamentos fixos automáticos</li><li>✅ Simulador de investimentos</li><li>✅ Exportar para Excel</li><li>✅ Sem anúncios</li>
-        </ul>
-        <a href="comprar.html" class="mt-7 block text-center rounded-2xl bg-white text-indigo-700 py-3 font-semibold">Quero o Pro</a>
-        <p class="mt-3 text-xs text-indigo-100">Compre com o mesmo e-mail da sua conta: o Pro é liberado na hora, sem perder nada. 7 dias para desistir com reembolso.</p>
+    </section>
+
+    <section id="web-pro">
+      <div class="container split">
+        <div class="panel reveal">
+          <span class="pill">Web Grátis</span>
+          <h3 style="margin-top:14px">Comece sem pagar</h3>
+          <p>Ideal para organizar o básico com rapidez. Na web, o plano grátis tem limites para manter o produto sustentável.</p>
+          <ul class="check-list">
+            <li><span class="check">✓</span><span>Até <strong>75 transações/mês</strong> na web</span></li>
+            <li><span class="check">✓</span><span><strong>1 conta/carteira</strong></span></li>
+            <li><span class="check">✓</span><span>Dashboard e controle básico</span></li>
+            <li><span class="check no">—</span><span>Sem exportação no web grátis</span></li>
+            <li><span class="check no">—</span><span>Sem relatórios avançados e IA avançada</span></li>
+          </ul>
+        </div>
+        <div class="panel reveal">
+          <span class="pill">Pro</span>
+          <h3 style="margin-top:14px">Mais poder, sem perder simplicidade</h3>
+          <p>Para quem quer controle total: planejamento, automações, insights e recursos avançados.</p>
+          <ul class="check-list">
+            <li><span class="check">✓</span><span>Transações ilimitadas e múltiplas contas</span></li>
+            <li><span class="check">✓</span><span>Metas, orçamentos, recorrências e alertas</span></li>
+            <li><span class="check">✓</span><span>Relatórios avançados e exportação</span></li>
+            <li><span class="check">✓</span><span>Insights com IA e automações</span></li>
+            <li><span class="check">✓</span><span>Experiência completa no web e no app</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="planos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="pill">Planos</span>
+          <h2>Escolha o plano que combina com você.</h2>
+          <p>Comece grátis na web. Faça upgrade quando quiser mais recursos. Quem já comprou vitalício antigo mantém o acesso.</p>
+        </div>
+
+        <div class="pricing">
+          <article class="price-card reveal">
+            <h3>Grátis (Web)</h3>
+            <p class="desc">Para começar e organizar o básico.</p>
+            <div class="price">R$ 0 <small>/sempre</small></div>
+            <ul>
+              <li>Até 75 transações/mês na web</li>
+              <li>1 conta/carteira</li>
+              <li>Dashboard básico</li>
+              <li class="off">Exportação</li>
+              <li class="off">Relatórios avançados / IA avançada</li>
+            </ul>
+            <a href="app.html#criar" class="btn btn-secondary">Criar conta grátis</a>
+          </article>
+
+          <article class="price-card reveal">
+            <h3>Mensal</h3>
+            <p class="desc">Flexibilidade para usar tudo sem compromisso longo.</p>
+            <div class="price">R$ 9,90 <small>/mês</small></div>
+            <ul>
+              <li>Tudo do Pro</li>
+              <li>Transações ilimitadas</li>
+              <li>IA e relatórios avançados</li>
+              <li>Exportação e recursos premium</li>
+              <li>Cancele quando quiser</li>
+            </ul>
+            <a href="comprar.html?plano=mensal" class="btn btn-secondary">Assinar Mensal</a>
+          </article>
+
+          <article class="price-card featured reveal">
+            <span class="badge">Melhor valor</span>
+            <h3>Anual</h3>
+            <p class="desc">Economia para quem quer usar o ano inteiro.</p>
+            <div class="price">R$ 79,90 <small>/ano</small></div>
+            <ul>
+              <li>Tudo do Pro</li>
+              <li>Equivalente a R$ 6,66/mês</li>
+              <li>IA, relatórios e automações</li>
+              <li>Suporte prioritário</li>
+              <li>Melhor custo-benefício</li>
+            </ul>
+            <a href="comprar.html?plano=anual" class="btn btn-primary">Assinar Anual</a>
+          </article>
+
+          <article class="price-card reveal">
+            <h3>Vitalício</h3>
+            <p class="desc">Pague uma vez e tenha acesso Pro.</p>
+            <div class="price">R$ 39,90 <small>/único</small></div>
+            <ul>
+              <li>Tudo do Pro</li>
+              <li>Pagamento único</li>
+              <li>Sem mensalidade</li>
+              <li>Acesso vitalício ao Pro</li>
+              <li>Quem já comprou mantém o acesso</li>
+            </ul>
+            <a href="comprar.html?plano=vitalicio" class="btn btn-secondary">Comprar Vitalício</a>
+          </article>
+        </div>
+
+        <div style="margin-top:20px" class="compare reveal" aria-label="Comparação de planos">
+          <table>
+            <thead>
+              <tr><th>Recurso</th><th>Grátis Web</th><th>Mensal</th><th>Anual</th><th>Vitalício</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Transações/mês na web</td><td>75</td><td>Ilimitado</td><td>Ilimitado</td><td>Ilimitado</td></tr>
+              <tr><td>Contas/carteiras</td><td>1</td><td>Ilimitadas</td><td>Ilimitadas</td><td>Ilimitadas</td></tr>
+              <tr><td>Metas e orçamentos</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+              <tr><td>Relatórios avançados</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+              <tr><td>Exportação</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+              <tr><td>Insights com IA</td><td class="n">Básico</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="pill">FAQ</span>
+          <h2>Perguntas frequentes</h2>
+        </div>
+        <div class="faq">
+          <details class="reveal"><summary>O que muda no plano grátis da web?</summary><p>Na web, o plano grátis permite começar com limites: até 75 transações/mês, 1 conta/carteira e recursos básicos. Exportação, relatórios avançados e IA avançada ficam no Pro.</p></details>
+          <details class="reveal"><summary>Quem já comprou o vitalício antigo perde acesso?</summary><p>Não. Quem já comprou mantém o acesso conforme o plano adquirido (grandfathering).</p></details>
+          <details class="reveal"><summary>Posso começar grátis e fazer upgrade depois?</summary><p>Sim. Você cria a conta, usa o plano grátis e faz upgrade quando quiser.</p></details>
+          <details class="reveal"><summary>O app vai ficar lento com as novidades?</summary><p>Não é o objetivo. As mudanças são planejadas para manter simplicidade e melhorar performance, carregando recursos avançados sob demanda.</p></details>
+          <details class="reveal"><summary>Meus dados ficam seguros?</summary><p>Seus dados ficam na sua conta, com autenticação e comunicação segura. Você controla seu acesso e pode gerenciar sua conta.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div>
+            <h2>Pronto para organizar suas finanças com mais clareza?</h2>
+            <p>Comece grátis na web, teste sem cadastro ou escolha um plano Pro para desbloquear todo o potencial do FinanceFlow.</p>
+          </div>
+          <div class="actions">
+            <a href="app.html#criar" class="btn btn-white">Criar conta grátis</a>
+            <a href="comprar.html?plano=anual" class="btn btn-outline-white">Ver planos Pro</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div>© <span id="year"></span> FinanceFlow. Todos os direitos reservados.</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos.html">Termos</a>
+        <a href="mailto:bielmonks@gmail.com">Suporte</a>
       </div>
     </div>
-  </section>
-<div class="bloco-anuncio" style="margin:40px auto;max-width:728px;text-align:center">
-  <p style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px">Publicidade</p>
-  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1986389421682455" data-ad-slot="5940524059" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
+  </footer>
 
-  <section class="py-14 max-w-3xl mx-auto">
-    <h2 class="text-2xl sm:text-3xl font-bold text-center">Perguntas frequentes</h2>
-    <div class="mt-8 space-y-3">
-      <details class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-5"><summary class="font-semibold flex justify-between gap-4">Posso testar antes de criar a conta?<span class="seta transition">＋</span></summary><p class="mt-3 text-sm text-slate-500">Pode! Toque em "Testar agora": o app abre aqui no site, com dados de exemplo, e você anota receitas e despesas e vê os gráficos sem cadastro. O teste fica só no seu navegador. Para guardar tudo e liberar o resto, crie a conta grátis e entre no app.</p></details>
-      <details class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-5"><summary class="font-semibold flex justify-between gap-4">Funciona no celular e no computador?<span class="seta transition">＋</span></summary><p class="mt-3 text-sm text-slate-500">Sim. Crie a conta e use pelo app Android. No iPhone ou no computador, entre pelo site com a mesma conta ("Já tenho conta: entrar"): o que você lança num aparece no outro.</p></details>
-      <details class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-5"><summary class="font-semibold flex justify-between gap-4">Como libero o Pro?<span class="seta transition">＋</span></summary><p class="mt-3 text-sm text-slate-500">Toque em "Quero o Pro", informe o e-mail da sua conta e pague com Pix, cartão ou boleto. São R$ 25,99, uma única vez. No Pix, o Pro é liberado em poucos segundos e seus dados continuam na mesma conta.</p></details>
-      <details class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-5"><summary class="font-semibold flex justify-between gap-4">Meus dados ficam seguros?<span class="seta transition">＋</span></summary><p class="mt-3 text-sm text-slate-500">Ficam na sua conta, com conexão criptografada, e só você tem acesso a eles. Você pode baixar uma cópia ou excluir a conta quando quiser.</p></details>
-      <details class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-5"><summary class="font-semibold flex justify-between gap-4">Como instalo no Android?<span class="seta transition">＋</span></summary><p class="mt-3 text-sm text-slate-500">Toque em "Baixar para Android", abra o arquivo e permita "instalar apps desconhecidos" quando o celular pedir. No iPhone, use pelo site: no Safari, toque em Compartilhar → "Adicionar à Tela de Início".</p></details>
-      <details class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-5"><summary class="font-semibold flex justify-between gap-4">Posso pedir reembolso?<span class="seta transition">＋</span></summary><p class="mt-3 text-sm text-slate-500">Sim, em até 7 dias da compra, pelo suporte. A conta volta para o plano grátis e seus dados continuam salvos.</p></details>
-    </div>
-  </section>
-</main>
-
-<footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-center text-sm text-slate-500">
-  <p><a href="dicas/" class="hover:underline">Dicas de finanças</a> · <a href="termos.html" class="hover:underline">Termos de Uso</a> · <a href="privacidade.html" class="hover:underline">Privacidade</a> · <a href="#" onclick="try{localStorage.removeItem('ff_cookies')}catch(e){};location.reload();return false" class="hover:underline">Cookies</a> · <a href="mailto:bielmonks@gmail.com" class="hover:underline">Suporte: bielmonks@gmail.com</a></p>
-  <p class="mt-2 text-xs">FinanceFlow 2.0.18 · Não é instituição financeira nem recomendação de investimento.</p>
-</footer>
-<div id="aviso-cookies" hidden class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl p-4 text-sm">
-  <p>Usamos cookies do Google para anúncios e para contar as visitas do site. Sem o seu aceite, os anúncios não são personalizados e as visitas são contadas sem cookies. <a href="privacidade.html#cookies" class="underline">Saiba mais</a></p>
-  <div class="mt-3 flex gap-2 justify-end">
-    <button data-c="essenciais" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold">Só o necessário</button>
-    <button data-c="todos" class="px-3 py-2 rounded-xl bg-indigo-600 text-white font-semibold">Aceitar</button>
-  </div>
-</div>
-<script>
-(function () {
-  var a = document.getElementById('aviso-cookies');
-  try { if (!localStorage.getItem('ff_cookies')) a.hidden = false; } catch (e) { a.hidden = false; }
-  a.addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-c]'); if (!b) return;
-    try { localStorage.setItem('ff_cookies', b.dataset.c); } catch (x) {}
-    a.hidden = true;
-    if (b.dataset.c === 'todos') location.reload();
-  });
-})();
-</script>
-
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+<script src="ff-settings.js" defer></script>
 </body>
 </html>

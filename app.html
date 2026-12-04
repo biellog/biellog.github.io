@@ -1,26 +1,220 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FinanceFlow</title>
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#284572">
-<meta name="description" content="Controle suas receitas, despesas, metas e investimentos. Grátis para começar.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5cileQxS9x2ocWbz7CJh72t+ZJlcU+9UxNRjEjxg11k=' 'sha256-f7hMXYBzPCDyoNTmPW6XMZMKwVusJJnW2yf9yq7zBLU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://tpzjajvkrrchynardlip.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<script>if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location = window.self.location.href; } catch (e) {} }</script>
-<link rel="stylesheet" href="app.css?v=2005ea1f82">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entre na sua conta do FinanceFlow ou crie um cadastro para organizar suas finanças.">
+  <meta name="theme-color" content="#6C5CE7">
+  <title>Entrar ou criar conta | FinanceFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors">
-<div id="root"></div>
-<script src="vendor/react.js"></script>
-<script src="vendor/react-dom.js"></script>
-<script src="vendor/chart.js"></script>
-<script src="app.js?v=2b440733db"></script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+<body>
+  <a class="skip-link" href="#auth-card">Pular para o formulário</a>
+
+  <div class="page-bg" aria-hidden="true">
+    <span class="bg-orb bg-orb--one"></span>
+    <span class="bg-orb bg-orb--two"></span>
+    <span class="bg-grid"></span>
+  </div>
+
+  <main class="page-shell">
+    <section class="auth-card" id="auth-card" aria-label="Autenticação">
+      <div class="auth-container" id="authContainer" data-mode="sign-in">
+
+        <!-- CRIAR CONTA -->
+        <div class="form-panel form-panel--sign-up" aria-hidden="true">
+          <form class="auth-form" id="signUpForm" novalidate autocomplete="on">
+            <div class="form-head">
+              <p class="form-eyebrow">Comece agora</p>
+              <h2 class="form-title" data-sign-up-title tabindex="-1">Criar conta</h2>
+              <p class="form-subtitle">Preencha seus dados para começar a organizar suas finanças.</p>
+            </div>
+
+            <div class="social-row" aria-label="Cadastro com e-mail ou GitHub">
+              <button type="button" class="social-btn social-btn--wide" data-social="Email" data-social-mode="signup" aria-label="Criar conta com e-mail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+                <span>E-mail</span>
+              </button>
+              <button type="button" class="social-btn social-btn--wide" data-social="GitHub" data-social-mode="signup" aria-label="Criar conta com GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.61-3.37-1.18-3.37-1.18-.46-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.35 1.08 2.92.83.09-.65.35-1.08.64-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.7.11 2.5.33 1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+                <span>GitHub</span>
+              </button>
+            </div>
+
+            <p class="form-divider"><span>ou use e-mail e senha</span></p>
+
+            <div class="field" data-field="signup-name">
+              <label class="field-label" for="signupName">Nome</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 1 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <input class="field-input" id="signupName" name="name" type="text" autocomplete="name" placeholder="Seu nome completo" required aria-describedby="signupNameError">
+              </div>
+              <p class="field-error" id="signupNameError" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field="signup-email">
+              <label class="field-label" for="signupEmail">E-mail</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+                </span>
+                <input class="field-input" id="signupEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" required aria-describedby="signupEmailError">
+              </div>
+              <p class="field-error" id="signupEmailError" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field="signup-password">
+              <label class="field-label" for="signupPassword">Senha</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></svg>
+                </span>
+                <input class="field-input" id="signupPassword" name="new-password" type="password" autocomplete="new-password" placeholder="Crie uma senha" required minlength="8" aria-describedby="signupPasswordError signupPasswordHint">
+                <button type="button" class="password-toggle" data-toggle-password="signupPassword" aria-label="Mostrar senha" aria-pressed="false">
+                  <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.58 10.58a2 2 0 0 0 2.83 2.83"/><path d="M9.36 5.37A10.94 10.94 0 0 1 12 5c6.5 0 10 7 10 7a17.3 17.3 0 0 1-4.13 4.82M6.61 6.61C3.62 8.63 2 12 2 12s3.5 7 10 7a10.94 10.94 0 0 0 5.39-1.39"/></svg>
+                </button>
+              </div>
+              <p class="field-hint" id="signupPasswordHint">Mínimo de 8 caracteres, com letra e número.</p>
+              <p class="field-error" id="signupPasswordError" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field="signup-confirm">
+              <label class="field-label" for="signupConfirm">Confirmar senha</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7 10 17l-5-5"/></svg>
+                </span>
+                <input class="field-input" id="signupConfirm" name="confirm-password" type="password" autocomplete="new-password" placeholder="Repita a senha" required minlength="8" aria-describedby="signupConfirmError">
+                <button type="button" class="password-toggle" data-toggle-password="signupConfirm" aria-label="Mostrar senha" aria-pressed="false">
+                  <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.58 10.58a2 2 0 0 0 2.83 2.83"/><path d="M9.36 5.37A10.94 10.94 0 0 1 12 5c6.5 0 10 7 10 7a17.3 17.3 0 0 1-4.13 4.82M6.61 6.61C3.62 8.63 2 12 2 12s3.5 7 10 7a10.94 10.94 0 0 0 5.39-1.39"/></svg>
+                </button>
+              </div>
+              <p class="field-error" id="signupConfirmError" role="status" aria-live="polite"></p>
+            </div>
+
+            <button type="submit" class="btn btn--primary">Criar conta</button>
+            <p class="form-feedback" id="signUpFeedback" role="status" aria-live="polite"></p>
+
+            <p class="mobile-switch">
+              Já tem uma conta?
+              <button type="button" class="inline-switch" data-switch="sign-in">Entrar</button>
+            </p>
+          </form>
+        </div>
+
+        <!-- ENTRAR -->
+        <div class="form-panel form-panel--sign-in">
+          <form class="auth-form" id="signInForm" novalidate autocomplete="on">
+            <div class="form-head">
+              <p class="form-eyebrow">Bem-vindo de volta</p>
+              <h1 class="form-title" data-sign-in-title tabindex="-1">Bem-vindo de volta</h1>
+              <p class="form-subtitle">Entre na sua conta para continuar organizando suas finanças.</p>
+            </div>
+
+            <div class="social-row" aria-label="Entrar com e-mail ou GitHub">
+              <button type="button" class="social-btn social-btn--wide" data-social="Email" data-social-mode="signin" aria-label="Entrar com e-mail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+                <span>E-mail</span>
+              </button>
+              <button type="button" class="social-btn social-btn--wide" data-social="GitHub" data-social-mode="signin" aria-label="Entrar com GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.61-3.37-1.18-3.37-1.18-.46-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.35 1.08 2.92.83.09-.65.35-1.08.64-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.7.11 2.5.33 1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+                <span>GitHub</span>
+              </button>
+            </div>
+
+            <p class="form-divider"><span>ou use seu e-mail</span></p>
+
+            <div class="field" data-field="signin-email">
+              <label class="field-label" for="signInEmail">E-mail</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+                </span>
+                <input class="field-input" id="signInEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" required aria-describedby="signInEmailError">
+              </div>
+              <p class="field-error" id="signInEmailError" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field="signin-password">
+              <label class="field-label" for="signInPassword">Senha</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></svg>
+                </span>
+                <input class="field-input" id="signInPassword" name="current-password" type="password" autocomplete="current-password" placeholder="Sua senha" required aria-describedby="signInPasswordError">
+                <button type="button" class="password-toggle" data-toggle-password="signInPassword" aria-label="Mostrar senha" aria-pressed="false">
+                  <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.58 10.58a2 2 0 0 0 2.83 2.83"/><path d="M9.36 5.37A10.94 10.94 0 0 1 12 5c6.5 0 10 7 10 7a17.3 17.3 0 0 1-4.13 4.82M6.61 6.61C3.62 8.63 2 12 2 12s3.5 7 10 7a10.94 10.94 0 0 0 5.39-1.39"/></svg>
+                </button>
+              </div>
+              <p class="field-error" id="signInPasswordError" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="form-meta">
+              <label class="checkbox" for="rememberMe">
+                <input type="checkbox" id="rememberMe" name="remember">
+                <span class="checkbox-ui" aria-hidden="true"></span>
+                <span class="checkbox-label">Lembrar de mim</span>
+              </label>
+              <a href="#forgot-password" class="text-link" id="forgotPasswordLink">Esqueceu a senha?</a>
+            </div>
+
+            <button type="submit" class="btn btn--primary">Entrar</button>
+            <p class="form-feedback" id="signInFeedback" role="status" aria-live="polite"></p>
+
+            <p class="mobile-switch">
+              Novo por aqui?
+              <button type="button" class="inline-switch" data-switch="sign-up">Criar conta</button>
+            </p>
+          </form>
+        </div>
+
+        <!-- OVERLAY -->
+        <div class="overlay-wrap">
+          <div class="overlay">
+            <div class="overlay-panel overlay-panel--left" id="overlayLeft">
+              <p class="overlay-eyebrow">Já tem conta?</p>
+              <h2 class="overlay-title">Bem-vindo de volta!</h2>
+              <p class="overlay-text">Entre para continuar sua experiência no FinanceFlow.</p>
+              <button type="button" class="btn btn--ghost" id="overlaySignIn">Entrar</button>
+            </div>
+            <div class="overlay-panel overlay-panel--right" id="overlayRight">
+              <p class="overlay-eyebrow">Novo por aqui?</p>
+              <h2 class="overlay-title">Olá, amigo!</h2>
+              <p class="overlay-text">Crie sua conta e comece a organizar suas finanças com a gente.</p>
+              <button type="button" class="btn btn--ghost" id="overlaySignUp">Criar conta</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <p class="back-site"><a href="index.html">← Voltar ao site</a></p>
+
+    <div class="floating-actions" aria-label="Ações rápidas">
+      <a href="app-spa.html#testar" class="fab fab--ghost" id="fabTestar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v5l4 8a2 2 0 0 1-1.8 3H6.8A2 2 0 0 1 5 16l4-8V3Z"/><path d="M9 3h6"/></svg>
+        <span>Testar</span>
+      </a>
+      <button type="button" class="fab fab--primary" id="fabConta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 1 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Conta</span>
+      </button>
+    </div>
+
+    <div class="status-toast" id="statusToast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <script src="auth.js" defer></script>
+<script src="ff-settings.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FinanceFlow</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#284572">
+<meta name="description" content="Controle suas receitas, despesas, metas e investimentos. Grátis para começar.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5cileQxS9x2ocWbz7CJh72t+ZJlcU+9UxNRjEjxg11k=' 'sha256-f7hMXYBzPCDyoNTmPW6XMZMKwVusJJnW2yf9yq7zBLU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://tpzjajvkrrchynardlip.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location = window.self.location.href; } catch (e) {} }</script>
+<link rel="stylesheet" href="app.css?v=2005ea1f82">
+<link rel="stylesheet" href="ff-dashboard.css?v=1">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors">
+<div id="root"></div>
+<script src="vendor/react.js"></script>
+<script src="vendor/react-dom.js"></script>
+<script src="vendor/chart.js"></script>
+<script src="app.js?v=a718a7b0eb"></script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+
+<style id="ff-welcome-style">
+#ff-welcome-overlay{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;background:rgba(15,23,42,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .35s ease}
+#ff-welcome-overlay.ff-show{opacity:1}
+#ff-welcome-card{width:min(420px,100%);background:linear-gradient(180deg,#ffffff 0%,#f8faff 100%);border:1px solid rgba(51,85,136,.12);border-radius:24px;box-shadow:0 24px 60px rgba(29,53,87,.22);padding:28px 24px 24px;text-align:center;font-family:Inter,system-ui,-apple-system,sans-serif;transform:translateY(10px) scale(.98);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#ff-welcome-overlay.ff-show #ff-welcome-card{transform:translateY(0) scale(1)}
+#ff-welcome-badge{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#284572 0%,#335588 52%,#4a6fa5 100%);color:#fff;box-shadow:0 10px 24px rgba(51,85,136,.35)}
+#ff-welcome-badge svg{width:32px;height:32px}
+#ff-welcome-title{margin:0;color:#1d3557;font-size:1.5rem;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+#ff-welcome-text{margin:10px 0 20px;color:#5f6b7a;font-size:.96rem;line-height:1.6}
+#ff-welcome-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ff-welcome-btn{appearance:none;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;text-decoration:none;transition:transform .15s ease,box-shadow .2s ease,filter .2s ease}
+.ff-welcome-btn:active{transform:scale(.98)}
+.ff-welcome-btn:focus-visible{outline:2px solid #284572;outline-offset:2px}
+.ff-welcome-btn--primary{background:linear-gradient(135deg,#284572 0%,#335588 52%,#4a6fa5 100%);color:#fff;box-shadow:0 10px 24px rgba(51,85,136,.3)}
+.ff-welcome-btn--primary:hover{filter:brightness(1.03)}
+.ff-welcome-btn--ghost{background:#eef3f9;color:#284572}
+@media (prefers-reduced-motion: reduce){#ff-welcome-overlay,#ff-welcome-card,.ff-welcome-btn{transition:none !important}}
+</style>
+<div id="ff-welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="ff-welcome-title" style="display:none">
+  <div id="ff-welcome-card">
+    <div id="ff-welcome-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    </div>
+    <h2 id="ff-welcome-title">Baixe, você entrou!</h2>
+    <p id="ff-welcome-text">Login confirmado com sucesso. Aproveite o FinanceFlow e baixe o app para acessar mais rápido.</p>
+    <div id="ff-welcome-actions">
+      <a class="ff-welcome-btn ff-welcome-btn--primary" id="ff-welcome-download" href="FinanceFlow.apk" download="FinanceFlow.apk">Baixar app</a>
+      <button class="ff-welcome-btn ff-welcome-btn--ghost" id="ff-welcome-close" type="button">Continuar</button>
+    </div>
+  </div>
+</div>
+<script src="ff-dashboard.js" defer></script>
+<script src="ff-settings.js" defer></script>
+<script src="ff-ai.js" defer></script>
+<script src="ff-limits.js" defer></script>
+<script src="ff-pro.js" defer></script>
+<script src="ff-welcome.js" defer></script>
+
+</body>
+</html>

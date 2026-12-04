@@ -1,17 +1,259 @@
-(function(){'use strict';var B=document.body.dataset,F=B.f+'mp-pagamento',K=B.k,$=function(x){return document.getElementById(x);},E=['e-dados','e-pix','e-cartao','e-conferindo','e-pronto','e-cakto'],timer=null,timerTempo=null,card=null,ready=false,data=null;
-function show(x){E.forEach(function(y){$(y).classList.toggle('ativa',y===x);});}
-function call(c){return fetch(F,{method:'POST',headers:{'content-type':'application/json',apikey:K,Authorization:'Bearer '+K},body:JSON.stringify(c)}).then(function(r){return r.json().catch(function(){return{};}).then(function(j){return{status:r.status,json:j||{}};});}).catch(function(){return{status:0,json:{}};});}
-function save(k,v){try{v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-function read(k){try{return JSON.parse(sessionStorage.getItem(k));}catch(e){return null;}}
-function emailInicial(){var q=new URLSearchParams(location.search).get('email');if(q)return q;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){var a=JSON.parse(localStorage.getItem(k));if(a&&a.user&&a.user.email)return a.user.email;}}}catch(e){}return'';}
-function fail(r){if(r.status===503){if(B.cakto){$('b-cakto').href=B.cakto;show('e-cakto');}else $('m-cartao').textContent=r.json.mensagem;return;}$('m-dados').textContent=r.json.mensagem||'Pagamento indisponível. Tente de novo.';}
-function dataForm(){var em=$('email').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$('m-dados').textContent='Confira o e-mail da sua conta.';return null;}if(!$('aceite').checked){$('m-dados').textContent='Aceite os Termos e a Política de Privacidade.';return null;}return{email:em,nome:$('nome').value.trim().slice(0,60)};}
-function done(em){clearTimeout(timer);clearInterval(timerTempo);save('ff_pix',null);save('ff_order',null);$('p-email').textContent=em;show('e-pronto');}
-function poll(id,em,target){clearTimeout(timer);var start=Date.now(),go=function(){call({acao:'status',id:id}).then(function(r){if(r.json.liberado){done(em);return;}var s=r.json.status;if(['rejected','cancelled','canceled','failed'].indexOf(s)>=0){$(target).textContent='Pagamento não concluído. Tente outro cartão.';save('ff_order',null);return;}timer=setTimeout(go,3000);});};timer=setTimeout(go,2500);}
-function startCard(d){data=d;show('e-cartao');$('cardholderEmail').value=d.email;if(ready)return;if(!window.MercadoPago){$('m-cartao').textContent='Formulário seguro indisponível. Atualize a página.';return;}call({acao:'config'}).then(function(r){if(r.status!==200||!r.json.public_key){fail(r);return;}var amount=String(B.preco||'25,99').replace(/[^\d,.]/g,'');if(amount.includes(','))amount=amount.replace(/\./g,'').replace(',','.');try{var mp=new MercadoPago(r.json.public_key,{locale:'pt-BR'});card=mp.cardForm({amount:amount,iframe:true,form:{id:'form-cartao',cardNumber:{id:'cardNumber',placeholder:'Número do cartão'},expirationDate:{id:'expirationDate',placeholder:'MM/AA'},securityCode:{id:'securityCode',placeholder:'CVV'},cardholderName:{id:'cardholderName',placeholder:'Titular'},issuer:{id:'issuer',placeholder:'Emissor'},installments:{id:'installments',placeholder:'Parcelas'},identificationType:{id:'identificationType',placeholder:'Documento'},identificationNumber:{id:'identificationNumber',placeholder:'CPF ou CNPJ'},cardholderEmail:{id:'cardholderEmail',placeholder:'E-mail'}},callbacks:{onFormMounted:function(e){if(e)$('m-cartao').textContent='Não foi possível abrir o formulário.';else ready=true;},onSubmit:function(e){e.preventDefault();var f=card.getCardFormData();$('b-enviar-cartao').disabled=true;call({acao:'cartao',email:data.email,nome:data.nome,token:f.token,payment_method_id:f.paymentMethodId,installments:1,identificacao:{tipo:f.identificationType,numero:f.identificationNumber}}).then(function(x){$('b-enviar-cartao').disabled=false;if(x.status!==200||!x.json.id){$('m-cartao').textContent=x.json.mensagem||'Cartão não processado. Tente outro cartão.';return;}save('ff_order',{id:x.json.id,email:data.email,time:Date.now()});$('s-conf').textContent='Confirmando com o Mercado Pago.';show('e-conferindo');poll(x.json.id,data.email,'s-conf');});},onFetching:function(){return function(){};}}});}catch(e){$('m-cartao').textContent='Não foi possível iniciar o formulário do cartão.';}});}
-$('b-pix').onclick=function(){var d=dataForm();if(!d)return;$('b-pix').disabled=true;call({acao:'pix',email:d.email,nome:d.nome}).then(function(r){$('b-pix').disabled=false;if(r.status!==200||!r.json.copia_e_cola){fail(r);return;}var p={id:r.json.id,email:d.email,copia_e_cola:r.json.copia_e_cola,qr_base64:r.json.qr_base64,expira:r.json.expira};save('ff_pix',p);$('qr').src='data:image/png;base64,'+p.qr_base64;$('copia').value=p.copia_e_cola;show('e-pix');clearInterval(timerTempo);var end=new Date(p.expira).getTime(),tick=function(){var left=Math.max(0,Math.round((end-Date.now())/1000));$('tempo').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(!left){clearInterval(timerTempo);$('s-pix').textContent='Este código expirou. Gere outro para pagar.';save('ff_pix',null);}};tick();timerTempo=setInterval(tick,1000);poll(p.id,d.email,'s-pix');});};
-$('b-cartao').onclick=function(){var d=dataForm();if(d)startCard(d);};$('b-voltar-cartao').onclick=function(e){e.preventDefault();show('e-dados');};$('b-voltar').onclick=function(e){e.preventDefault();clearTimeout(timer);clearInterval(timerTempo);save('ff_pix',null);show('e-dados');};
-$('b-copiar').onclick=function(){navigator.clipboard.writeText($('copia').value).then(function(){$('b-copiar').textContent='Copiado';});};
-$('email').value=emailInicial();var q=new URLSearchParams(location.search),old=q.get('payment_id')||q.get('collection_id'),o=read('ff_order');if(q.get('volta')&&old&&/^\d+$/.test(old)){show('e-conferindo');$('comprar').classList.add('visivel');poll(old,read('ff_email')||$('email').value,'s-conf');}else if(o&&Date.now()-o.time<2100000){show('e-conferindo');$('comprar').classList.add('visivel');poll(o.id,o.email,'s-conf');}
-var t=$('topo');addEventListener('scroll',function(){t.classList.toggle('rolou',scrollY>8);},{passive:true});document.querySelectorAll('[data-surge]').forEach(function(x){x.classList.add('visivel');});
+(function () {
+  "use strict";
+  var u = document.body.dataset;
+  var endpoint = u.f + "mp-pagamento";
+  var apiKey = u.k;
+  var $ = function (id) { return document.getElementById(id); };
+  var etapas = ["e-dados", "e-pix", "e-conferindo", "e-pronto", "e-cakto"];
+  var pollTimer = null;
+  var countdownTimer = null;
+
+  var PLANOS = {
+    mensal:   { id: "mensal",   nome: "Pro Mensal",   preco: "R$ 9,90",  detalhe: "por mês, cancele quando quiser", valor: 9.90 },
+    anual:    { id: "anual",    nome: "Pro Anual",    preco: "R$ 79,90", detalhe: "por ano, melhor custo-benefício", valor: 79.90 },
+    vitalicio:{ id: "vitalicio",nome: "Pro Vitalício",preco: "R$ 39,90", detalhe: "pagamento único, acesso vitalício", valor: 39.90 }
+  };
+
+  function getPlano() {
+    var p = new URLSearchParams(location.search).get("plano");
+    return PLANOS[p] ? p : "anual";
+  }
+
+  var planoAtual = getPlano();
+
+  function plano() { return PLANOS[planoAtual]; }
+
+  function atualizarPlanoUI() {
+    var p = plano();
+    document.querySelectorAll("[data-plan-btn]").forEach(function (btn) {
+      var active = btn.getAttribute("data-plan-btn") === planoAtual;
+      btn.classList.toggle("ativo", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    var nome = $("plano-nome"); if (nome) nome.textContent = p.nome;
+    var preco = $("plano-preco"); if (preco) preco.textContent = p.preco;
+    var detalhe = $("plano-detalhe"); if (detalhe) detalhe.textContent = p.detalhe;
+    var precoPix = $("preco-pix"); if (precoPix) precoPix.textContent = p.preco;
+    var url = new URL(location.href);
+    url.searchParams.set("plano", planoAtual);
+    history.replaceState(null, "", url.toString());
+  }
+
+  function mostrar(etapa) {
+    etapas.forEach(function (id) { $(id).classList.toggle("ativa", id === etapa); });
+  }
+
+  function api(payload) {
+    payload.plano = planoAtual;
+    payload.valor = plano().valor;
+    payload.origem = location.origin + location.pathname;
+    return fetch(endpoint, {
+      method: "POST",
+      headers: { "content-type": "application/json", apikey: apiKey, Authorization: "Bearer " + apiKey },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (json) { return { status: res.status, json: json || {} }; });
+    }).catch(function () { return { status: 0, json: {} }; });
+  }
+
+  function setMsg(texto) {
+    var el = $("m-dados");
+    el.textContent = texto;
+    el.className = "msg erro";
+  }
+
+  function sessSet(k, v) { try { v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function sessGet(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }
+
+  function emailDaSessao() {
+    var e = new URLSearchParams(location.search).get("email");
+    if (e) return e;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (/^sb-.*-auth-token$/.test(k)) {
+          var d = JSON.parse(localStorage.getItem(k));
+          if (d && d.user && d.user.email) return d.user.email;
+        }
+      }
+    } catch (err) {}
+    return "";
+  }
+
+  function validar() {
+    var email = $("email").value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setMsg("Confira o e-mail. Ele precisa ser o mesmo da sua conta do FinanceFlow.");
+      $("email").focus();
+      return null;
+    }
+    if (!$("aceite").checked) {
+      setMsg("Para continuar, aceite os Termos de Uso e a Política de Privacidade.");
+      return null;
+    }
+    $("m-dados").textContent = "";
+    return { email: email, nome: $("nome").value.trim().slice(0, 60) };
+  }
+
+  function setLoading(on, btn, label) {
+    ["b-pix", "b-cartao"].forEach(function (id) { $(id).disabled = on; });
+    if (btn) btn.textContent = on ? "Um momento..." : label;
+  }
+
+  function erroApi(res) {
+    if (res.status === 503) { mostrarCakto(); return; }
+    if (res.status === 429) { setMsg("Muitos pedidos em pouco tempo. Espere alguns minutos e tente de novo."); return; }
+    if (res.status === 0) { setMsg("Sem conexão com a internet. Confira e tente de novo."); return; }
+    setMsg((res.json && res.json.mensagem) || "Não foi possível iniciar o pagamento agora. Tente de novo em instantes.");
+  }
+
+  function mostrarCakto() {
+    if (!u.cakto) { setMsg("O pagamento está temporariamente indisponível. Escreva para o suporte."); return; }
+    $("b-cakto").href = u.cakto;
+    mostrar("e-cakto");
+  }
+
+  function iniciarPix(dados) {
+    $("qr").src = "data:image/png;base64," + dados.qr_base64;
+    $("copia").value = dados.copia_e_cola;
+    $("s-pix").textContent = "Aguardando o pagamento";
+    mostrar("e-pix");
+    iniciarCountdown(dados.expira);
+    iniciarPolling(dados.id, dados.email, "s-pix");
+  }
+
+  function iniciarCountdown(expira) {
+    clearInterval(countdownTimer);
+    var alvo = new Date(expira).getTime();
+    function tick() {
+      var rest = Math.max(0, Math.round((alvo - Date.now()) / 1000));
+      $("tempo").textContent = String(Math.floor(rest / 60)).padStart(2, "0") + ":" + String(rest % 60).padStart(2, "0");
+      if (!rest) {
+        clearInterval(countdownTimer);
+        $("s-pix").textContent = "Este código expirou. Gere outro para pagar.";
+        sessSet("ff_pix", null);
+      }
+    }
+    tick();
+    countdownTimer = setInterval(tick, 1000);
+  }
+
+  function iniciarPolling(id, email, statusId) {
+    clearTimeout(pollTimer);
+    var inicio = Date.now();
+    function poll() {
+      if (document.hidden) { pollTimer = setTimeout(poll, 3000); return; }
+      api({ acao: "status", id: id }).then(function (res) {
+        if (res.json && res.json.liberado) { confirmado(email); return; }
+        var st = res.json && res.json.status;
+        if (st === "rejected" || st === "cancelled") {
+          $(statusId).textContent = "O pagamento não foi concluído. Tente de novo.";
+          sessSet("ff_pix", null);
+          return;
+        }
+        if (st === "in_process" || st === "pending") {
+          $(statusId).textContent = statusId === "s-pix" ? "Aguardando o pagamento" : "Pagamento em análise pelo Mercado Pago.";
+        }
+        if (Date.now() - inicio < 35 * 60 * 1000) pollTimer = setTimeout(poll, 3000);
+      });
+    }
+    pollTimer = setTimeout(poll, 2500);
+  }
+
+  function confirmado(email) {
+    clearTimeout(pollTimer);
+    clearInterval(countdownTimer);
+    sessSet("ff_pix", null);
+    $("p-email").textContent = email || "o seu e-mail";
+    mostrar("e-pronto");
+    $("comprar").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  document.querySelectorAll("[data-plan-btn]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      planoAtual = btn.getAttribute("data-plan-btn");
+      atualizarPlanoUI();
+    });
+  });
+
+  $("b-pix").addEventListener("click", function () {
+    var dados = validar();
+    if (!dados) return;
+    setLoading(true, $("b-pix"), "Pagar com Pix");
+    api({ acao: "pix", email: dados.email, nome: dados.nome }).then(function (res) {
+      setLoading(false, $("b-pix"), "Pagar com Pix");
+      if (res.status !== 200 || !res.json.copia_e_cola) { erroApi(res); return; }
+      var pix = { id: res.json.id, copia_e_cola: res.json.copia_e_cola, qr_base64: res.json.qr_base64, expira: res.json.expira, email: dados.email, plano: planoAtual };
+      sessSet("ff_pix", pix);
+      iniciarPix(pix);
+    });
+  });
+
+  $("b-cartao").addEventListener("click", function () {
+    var dados = validar();
+    if (!dados) return;
+    setLoading(true, $("b-cartao"), "Cartão ou boleto");
+    api({ acao: "checkout", email: dados.email, nome: dados.nome }).then(function (res) {
+      if (res.status !== 200 || !res.json.link || !/^https:\/\/([a-z0-9-]+\.)*mercadopago\.com(\.br)?\//.test(res.json.link)) {
+        setLoading(false, $("b-cartao"), "Cartão ou boleto");
+        erroApi(res);
+        return;
+      }
+      sessSet("ff_email", dados.email);
+      sessSet("ff_plano", planoAtual);
+      location.href = res.json.link;
+    });
+  });
+
+  $("b-copiar").addEventListener("click", function () {
+    var input = $("copia");
+    var btn = $("b-copiar");
+    function ok() { btn.textContent = "Copiado"; setTimeout(function () { btn.textContent = "Copiar"; }, 2000); }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(input.value).then(ok, function () { input.select(); document.execCommand("copy"); ok(); });
+    } else { input.select(); document.execCommand("copy"); ok(); }
+  });
+
+  $("b-voltar").addEventListener("click", function (e) {
+    e.preventDefault();
+    clearTimeout(pollTimer);
+    clearInterval(countdownTimer);
+    sessSet("ff_pix", null);
+    mostrar("e-dados");
+  });
+
+  $("email").value = emailDaSessao();
+  atualizarPlanoUI();
+
+  var params = new URLSearchParams(location.search);
+  var paymentId = params.get("payment_id") || params.get("collection_id");
+  if (params.get("volta") && paymentId && /^\d+$/.test(paymentId)) {
+    mostrar("e-conferindo");
+    $("comprar").classList.add("visivel");
+    setTimeout(function () { $("comprar").scrollIntoView({ block: "start" }); }, 60);
+    if (params.get("volta") === "erro") $("s-conf").textContent = "O pagamento não foi concluído. Você pode tentar de novo.";
+    iniciarPolling(paymentId, sessGet("ff_email") || $("email").value, "s-conf");
+  } else {
+    var pixSalvo = sessGet("ff_pix");
+    if (pixSalvo && new Date(pixSalvo.expira).getTime() > Date.now() + 5000) {
+      if (pixSalvo.plano && PLANOS[pixSalvo.plano]) { planoAtual = pixSalvo.plano; atualizarPlanoUI(); }
+      $("email").value = pixSalvo.email;
+      iniciarPix(pixSalvo);
+      $("comprar").classList.add("visivel");
+      setTimeout(function () { $("comprar").scrollIntoView({ block: "start" }); }, 60);
+    }
+  }
+
+  var topo = $("topo");
+  addEventListener("scroll", function () { topo.classList.toggle("rolou", scrollY > 8); }, { passive: true });
+
+  var surge = document.querySelectorAll("[data-surge]");
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    surge.forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 70 + "ms"; obs.observe(el); });
+  } else {
+    surge.forEach(function (el) { el.classList.add("visivel"); });
+  }
 })();
