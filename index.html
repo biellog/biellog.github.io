@@ -108,76 +108,117 @@
     .check-list li{display:flex;gap:10px;align-items:flex-start;font-size:.93rem}
     .check{width:22px;height:22px;border-radius:7px;background:rgba(31,143,95,.12);color:var(--ok);display:grid;place-items:center;flex-shrink:0;margin-top:1px}
     .check.no{background:rgba(180,83,9,.1);color:var(--warn)}
-    /* Plans carousel */
-    .plan-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 auto 20px;max-width:760px}
+    
+    /* Plans carousel 3D */
+    .plan-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 auto 22px;max-width:760px}
     .plan-tab{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:10px 16px;border-radius:999px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .18s ease,box-shadow .2s ease;white-space:nowrap}
     .plan-tab:hover{transform:translateY(-1px);color:var(--text);border-color:color-mix(in srgb,var(--brand) 28%,var(--line))}
-    .plan-tab:focus-visible,.plan-nav:focus-visible,.plan-dot:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 35%, transparent);outline-offset:2px}
+    .plan-tab:focus-visible,.cf-nav:focus-visible,.cf-dot:focus-visible,.cf-card:focus-visible,.cf-cta:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 35%, transparent);outline-offset:3px}
     .plan-tab[aria-selected="true"]{background:linear-gradient(135deg,var(--brand),var(--brand-2) 55%,var(--brand-3));color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(40,69,114,.22)}
     .plan-tab .tab-hint{display:block;font-size:.68rem;font-weight:600;opacity:.85;line-height:1.2;margin-top:2px}
-    .plan-carousel{position:relative}
-    .plan-stage{position:relative;border-radius:30px;padding:22px 18px 14px;background:
-      radial-gradient(ellipse 55% 60% at 12% 18%, rgba(118,227,193,.42), transparent 62%),
-      radial-gradient(ellipse 45% 55% at 88% 22%, rgba(129,167,255,.34), transparent 60%),
-      radial-gradient(ellipse 45% 55% at 55% 92%, rgba(255,214,140,.34), transparent 62%),
-      linear-gradient(135deg, #ecf5ff 0%, #eefcf8 42%, #f6f2ff 100%);
-      border:1px solid color-mix(in srgb, var(--brand) 14%, var(--line));box-shadow:0 20px 56px rgba(40,69,114,.10), inset 0 1px 0 rgba(255,255,255,.9);overflow:hidden;isolation:isolate}
-    .plan-stage::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 180deg at 50% 50%, rgba(118,227,193,.10), rgba(129,167,255,.10), rgba(255,214,140,.12), rgba(118,227,193,.10));animation:planGlow 14s linear infinite;pointer-events:none;z-index:0}
-    .plan-stage::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(40,69,114,.06) 1px, transparent 1px);background-size:22px 22px;opacity:.45;pointer-events:none;z-index:0}
-    @keyframes planGlow{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-    .plan-floats{position:absolute;inset:0;z-index:0;pointer-events:none}
-    .plan-float{position:absolute;display:block;line-height:0;filter:drop-shadow(0 8px 18px rgba(40,69,114,.12));will-change:transform;transform:translate3d(var(--px,0px),0,0);transition:transform .25s ease-out;opacity:.82}
-    .plan-float-inner{display:block;animation:planBob 6.5s ease-in-out infinite;transform-origin:center}
-    .plan-float.f2 .plan-float-inner{animation-name:planBobB;animation-duration:7.5s;animation-delay:-1.2s}
-    .plan-float.f3 .plan-float-inner{animation-name:planBobC;animation-duration:8.5s;animation-delay:-2.4s}
-    .plan-float.f4 .plan-float-inner{animation-name:planBobB;animation-duration:6.8s;animation-delay:-.8s}
-    .plan-float.f5 .plan-float-inner{animation-name:planBobC;animation-duration:7.8s;animation-delay:-3.2s}
-    .plan-float.f6 .plan-float-inner{animation-name:planBob;animation-duration:9s;animation-delay:-4s}
-    @keyframes planBob{0%,100%{transform:translate3d(0,0,0) rotate(-6deg)}50%{transform:translate3d(0,-14px,0) rotate(6deg)}}
-    @keyframes planBobB{0%,100%{transform:translate3d(0,0,0) rotate(8deg) scale(1)}50%{transform:translate3d(-8px,-12px,0) rotate(-5deg) scale(1.04)}}
-    @keyframes planBobC{0%,100%{transform:translate3d(0,0,0) rotate(-4deg)}50%{transform:translate3d(6px,-16px,0) rotate(8deg)}}
-    .plan-viewport-wrap{position:relative;z-index:2;margin:0 6px}
-    .plan-scroll-label{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px 8px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(40,69,114,.10);color:var(--muted);font-size:.76rem;font-weight:700;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 16px rgba(40,69,114,.06)}
-    .plan-scroll-label svg{flex-shrink:0;color:var(--brand)}
-    .plan-viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:14px 6px 12px;margin:0;outline:none;border-radius:22px;background:linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 0 0 1px rgba(40,69,114,.04)}
-    .plan-viewport::-webkit-scrollbar{display:none}
-    .plan-track{display:flex;gap:16px;align-items:stretch}
-    .plan-track .price-card{flex:0 0 calc((100% - 32px) / 3);scroll-snap-align:center;scroll-snap-stop:always;min-width:0}
-    .price-card{background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(45,78,120,.12);border-radius:24px;padding:24px;position:relative;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .28s ease, filter .35s ease}
-    .price-card:hover{transform:translateY(-5px) scale(1.005);box-shadow:0 22px 44px rgba(29,53,87,.13)}
-    .price-card.is-active{border-color:color-mix(in srgb, var(--brand) 35%, var(--line));box-shadow:0 22px 48px rgba(40,69,114,.16);transform:translateY(-4px)}
-    .price-card.featured{border-color:color-mix(in srgb, var(--brand) 35%, var(--line));box-shadow:0 24px 50px rgba(40,69,114,.15);background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(242,248,255,.92))}
-    .price-card.featured:hover,.price-card.featured.is-active{box-shadow:0 30px 62px rgba(40,69,114,.20)}
-    .price-card .badge{position:absolute;top:14px;right:14px;padding:5px 10px;border-radius:999px;background:linear-gradient(135deg, #e9f2ff, #e9fbf4);color:var(--brand);font-size:.7rem;font-weight:800;box-shadow:0 6px 14px rgba(40,69,114,.10)}
-    .price-card h3{margin:0;font-size:1.1rem}
-    .price-card .desc{color:var(--muted);font-size:.86rem;margin:6px 0 0;min-height:2.6em}
-    .price{margin:18px 0 0;font-size:2rem;font-weight:800;letter-spacing:-.03em}
-    .price small{font-size:.9rem;font-weight:600;color:var(--muted);letter-spacing:0}
-    .price-card ul{list-style:none;padding:0;margin:18px 0 20px;display:grid;gap:9px;flex:1}
-    .price-card li{font-size:.88rem;color:var(--muted);display:flex;gap:8px}
-    .price-card li::before{content:"✓";color:var(--ok);font-weight:800}
-    .price-card li.off{opacity:.55}.price-card li.off::before{content:"—";color:var(--muted)}
-    .price-card .btn{width:100%}
-    .plan-stage-fade{position:absolute;top:58px;bottom:14px;width:34px;pointer-events:none;z-index:3}
-    .plan-stage-fade-left{left:18px;background:linear-gradient(90deg, rgba(239,247,252,.98), rgba(239,247,252,0));border-radius:18px 0 0 18px}
-    .plan-stage-fade-right{right:18px;background:linear-gradient(270deg, rgba(246,243,255,.98), rgba(246,243,255,0));border-radius:0 18px 18px 0}
-    .plan-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:15px;border:1px solid rgba(45,78,120,.14);background:rgba(255,255,255,.92);color:var(--text);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(29,53,87,.10);z-index:5;transition:transform .18s ease, background .2s ease, box-shadow .2s ease, opacity .2s ease}
-    .plan-nav:hover{transform:translateY(-50%) scale(1.05);background:#fff;box-shadow:0 14px 28px rgba(29,53,87,.14)}
-    .plan-nav:active{transform:translateY(-50%) scale(.98)}
-    .plan-nav.prev{left:-10px}
-    .plan-nav.next{right:-10px}
-    .plan-nav[disabled]{opacity:.35;cursor:not-allowed;box-shadow:none}
-    .plan-nav[disabled]:hover{transform:translateY(-50%);background:rgba(255,255,255,.92)}
-    .plan-dots{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px}
-    .plan-dot{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:color-mix(in srgb, var(--muted) 28%, transparent);cursor:pointer;transition:width .25s ease, background .25s ease, transform .18s ease}
-    .plan-dot:hover{transform:scale(1.2)}
-    .plan-dot[aria-selected="true"]{width:28px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
-    .plan-swipe-hint{display:none;text-align:center;color:var(--muted);font-size:.8rem;margin:10px 0 0}
-    @media (prefers-reduced-motion: reduce){
-      .plan-stage::before,.plan-float-inner{animation:none !important}
-      .plan-float,.price-card,.plan-tab,.plan-nav,.plan-dot{transition:none !important}
+
+    .cf-carousel{position:relative;padding:10px 64px 0}
+    .cf-stage{position:relative;border-radius:32px;padding:26px 18px 18px;overflow:visible}
+    .cf-stage-glow{position:absolute;inset:8% 18% 20%;border-radius:50%;filter:blur(10px);pointer-events:none;z-index:0;transition:background .5s ease,opacity .5s ease}
+    .cf-viewport{position:relative;z-index:2;height:520px;perspective:1400px;perspective-origin:50% 45%;overflow:visible;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+    .cf-viewport.is-dragging{cursor:grabbing}
+    .cf-track{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+    .cf-card{position:absolute;top:50%;left:50%;width:min(340px, calc(100vw - 120px));margin-left:calc(min(340px, calc(100vw - 120px)) / -2);margin-top:-240px;transform-style:preserve-3d;transform-origin:center center;transition:transform .72s cubic-bezier(.34,1.56,.64,1), opacity .4s ease, box-shadow .45s ease, filter .4s ease}
+    .cf-card.is-active{transform-style:flat;filter:none !important;-webkit-font-smoothing:antialiased}
+    .cf-card-inner{position:relative;height:480px;background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(245,249,255,.94));border:1px solid rgba(45,78,120,.14);border-radius:28px;padding:26px 24px 22px;box-shadow:0 18px 40px rgba(29,53,87,.10);display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    .cf-card.is-active .cf-card-inner{backface-visibility:visible;transform:none;filter:none}
+    .cf-card.featured .cf-card-inner{background:linear-gradient(180deg, #ffffff 0%, #f0f7ff 45%, #eefaf6 100%);border-color:color-mix(in srgb, var(--brand) 32%, var(--line))}
+    .cf-card.is-active .cf-card-inner{box-shadow:0 34px 80px rgba(28,54,94,.24), 0 10px 24px rgba(28,54,94,.10)}
+    .cf-card:not(.is-active) .cf-card-inner{box-shadow:0 12px 28px rgba(28,54,94,.10)}
+    .cf-card.is-active{z-index:20}
+    .cf-card:not(.is-active){cursor:pointer}
+    .cf-card:not(.is-active) .cf-cta{pointer-events:none}
+    .cf-badge{position:absolute;top:16px;right:16px;padding:7px 12px;border-radius:999px;background:linear-gradient(135deg,#e9f2ff,#e6fbf3);color:var(--brand);font-size:.72rem;font-weight:800;box-shadow:0 8px 18px rgba(40,69,114,.12);z-index:2}
+    .cf-plan-label{margin:0;font-size:1.15rem;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+    .cf-desc{margin:8px 0 0;color:var(--muted);font-size:.9rem;min-height:2.7em;line-height:1.55}
+    .cf-price{margin:18px 0 0;font-size:2.15rem;font-weight:800;letter-spacing:-.04em;color:var(--text);line-height:1}
+    .cf-price small{font-size:.92rem;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:4px}
+    .cf-divider{height:1px;background:linear-gradient(90deg, rgba(45,78,120,.14), rgba(45,78,120,.04));margin:18px 0 16px}
+    .cf-list{list-style:none;padding:0;margin:0;display:grid;gap:10px;flex:1}
+    .cf-list li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--muted);line-height:1.45}
+    .cf-li-ic{width:20px;height:20px;border-radius:7px;display:grid;place-items:center;background:rgba(31,143,95,.10);color:var(--ok);font-size:.72rem;font-weight:800;flex-shrink:0;margin-top:1px}
+    .cf-list li.off{opacity:.55}
+    .cf-list li.off .cf-li-ic{background:rgba(100,116,139,.10);color:#94a3b8}
+    .cf-cta{width:100%;margin-top:18px}
+
+    .cf-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:16px;border:1px solid rgba(45,78,120,.14);background:rgba(255,255,255,.92);color:var(--text);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px rgba(29,53,87,.12);z-index:30;transition:transform .18s ease, background .2s ease, box-shadow .2s ease, opacity .2s ease}
+    .cf-nav:hover{transform:translateY(-50%) scale(1.05);background:#fff;box-shadow:0 16px 34px rgba(29,53,87,.16)}
+    .cf-nav:active{transform:translateY(-50%) scale(.98)}
+    .cf-prev{left:0}
+    .cf-next{right:0}
+
+    .cf-dots{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:18px}
+    .cf-dot{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:color-mix(in srgb, var(--muted) 28%, transparent);cursor:pointer;transition:width .28s ease, background .28s ease, transform .18s ease}
+    .cf-dot:hover{transform:scale(1.2)}
+    .cf-dot[aria-selected="true"]{width:30px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+    .cf-swipe-hint{display:none;text-align:center;color:var(--muted);font-size:.8rem;margin:10px 0 0}
+
+    @media (max-width: 980px){
+      .cf-carousel{padding:10px 52px 0}
+      .cf-viewport{height:500px;perspective:1200px}
+      .cf-card{width:min(320px, calc(100vw - 140px));margin-left:calc(min(320px, calc(100vw - 140px)) / -2);margin-top:-232px}
+      .cf-card-inner{height:464px}
     }
-    .compare{overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:24px}
+    @media (max-width: 700px){
+      .cf-carousel{padding:6px 0 0}
+      .cf-nav{display:none}
+      .cf-viewport{height:490px;perspective:980px}
+      .cf-card{width:min(82vw, 320px);margin-left:calc(min(82vw, 320px) / -2);margin-top:-228px}
+      .cf-card-inner{height:456px;padding:22px 20px 18px}
+      .cf-swipe-hint{display:block}
+      .plan-tab{padding:9px 12px;font-size:.8rem}
+    }
+    @media (max-width: 420px){
+      .cf-viewport{height:480px;perspective:860px}
+      .cf-card{width:min(84vw, 304px);margin-left:calc(min(84vw, 304px) / -2);margin-top:-224px}
+      .cf-card-inner{height:448px;padding:20px 18px 16px}
+      .cf-price{font-size:1.95rem}
+    }
+    @media (prefers-reduced-motion: reduce){
+      .cf-card,.cf-stage-glow,.plan-tab,.cf-nav,.cf-dot{transition:none !important;animation:none !important}
+      .cf-card-inner,.cf-card-inner::before{animation:none !important}
+    }
+
+    /* Variant A: Impacto */
+    .plans-a .cf-stage{background:radial-gradient(ellipse 70% 55% at 50% 0%, rgba(96,165,250,.16), transparent 60%), radial-gradient(ellipse 50% 50% at 20% 80%, rgba(52,211,153,.10), transparent 60%), linear-gradient(180deg, #0f1f38 0%, #152a4a 45%, #10213d 100%);border:1px solid rgba(120,160,220,.18);box-shadow:0 30px 80px rgba(10,22,44,.28), inset 0 1px 0 rgba(255,255,255,.10);overflow:hidden}
+    .plans-a .cf-stage-glow{inset:auto;left:50%;top:48%;width:520px;height:320px;margin-left:-260px;margin-top:-160px;background:radial-gradient(ellipse at center, rgba(120,185,255,.38) 0%, rgba(82,200,160,.18) 35%, transparent 72%);opacity:.9}
+    .plans-a .cf-stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);background-size:28px 28px;opacity:.35;pointer-events:none}
+    .plans-a .cf-stage::after{content:"";position:absolute;left:10%;right:10%;bottom:34px;height:120px;background:radial-gradient(ellipse at center, rgba(0,0,0,.35), transparent 70%);filter:blur(8px);pointer-events:none}
+    .plans-a .cf-card-inner{background:linear-gradient(180deg, rgba(30,48,78,.94), rgba(16,30,56,.96));border-color:rgba(140,180,240,.18);color:#eaf2ff;font-family:'Outfit','Plus Jakarta Sans',sans-serif}
+    .plans-a .cf-card.featured .cf-card-inner{background:linear-gradient(180deg, rgba(34,58,96,.96), rgba(20,44,74,.96));border-color:rgba(120,210,255,.35)}
+    .plans-a .cf-card.is-active .cf-card-inner{box-shadow:0 40px 90px rgba(0,0,0,.40), 0 0 0 1px rgba(140,210,255,.28), 0 0 70px rgba(90,170,255,.20)}
+    .plans-a .cf-card.is-active .cf-card-inner{animation:cfPop .5s cubic-bezier(.16,1,.3,1)}
+    @keyframes cfPop{0%{transform:translateY(12px);opacity:.96}100%{transform:translateY(0);opacity:1}}
+
+    .plans-a .cf-stage-glow{animation:glowPulse 4.5s ease-in-out infinite alternate}
+    @keyframes glowPulse{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.08);opacity:1}}
+    .plans-a .cf-card .cf-plan-label{color:#f4f8ff;font-family:'Outfit','Plus Jakarta Sans',sans-serif;letter-spacing:-.01em}
+    .plans-a .cf-card .cf-desc{color:rgba(226,236,248,.78)}
+    .plans-a .cf-card .cf-price{color:#ffffff;font-family:'Outfit','Plus Jakarta Sans',sans-serif}
+    .plans-a .cf-card .cf-price small{color:rgba(226,236,248,.72)}
+    .plans-a .cf-card .cf-divider{background:linear-gradient(90deg, rgba(160,200,255,.28), rgba(160,200,255,.04))}
+    .plans-a .cf-card .cf-list li{color:rgba(230,240,252,.86)}
+    .plans-a .cf-card .cf-list li.off{opacity:.5}
+    .plans-a .cf-card .cf-li-ic{background:rgba(74,222,128,.14);color:#7ee2a8}
+    .plans-a .cf-card .cf-list li.off .cf-li-ic{background:rgba(255,255,255,.08);color:rgba(255,255,255,.35)}
+    .plans-a .cf-badge{background:linear-gradient(135deg,#2f7df4,#35c9a3);color:#fff;box-shadow:0 10px 22px rgba(47,125,244,.30)}
+    .plans-a .cf-card .btn-secondary{background:rgba(255,255,255,.08);color:#f3f8ff;border-color:rgba(255,255,255,.16)}
+    .plans-a .cf-card .btn-secondary:hover{background:rgba(255,255,255,.14)}
+    .plans-a .cf-nav{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.20)}
+    .plans-a .cf-nav:hover{background:rgba(255,255,255,.20)}
+    .plans-a .cf-dots{margin-top:20px}
+    .plans-a .plan-tab[aria-selected="true"]{box-shadow:0 12px 28px rgba(40,69,114,.28)}
+    .plans-a .cf-kicker{display:none}
+    @media (max-width:700px){
+      .plans-a .cf-stage{padding:18px 8px 14px;border-radius:26px}
+      .plans-a .cf-stage-glow{width:300px;height:220px;margin-left:-150px;margin-top:-110px}
+    }
+.compare{overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:24px}
     table{width:100%;border-collapse:collapse;min-width:720px}
     th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:.9rem}
     th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--surface-2)}
@@ -245,7 +286,278 @@
       .reveal{opacity:1;transform:none}
       .plan-viewport{scroll-behavior:auto}
     }
+
+    /* ===== Phone 3D (realistic casing) ===== */
+    .fx-phone{position:relative;z-index:5;width:min(308px, 100%);margin:0 auto;perspective:1400px}
+    .fx-phone-frame{position:relative;border-radius:54px;padding:11px;
+      background:linear-gradient(160deg,#d7dbe2 0%,#aeb7c6 10%,#7f8a9b 28%,#5f6b7d 50%,#8a96a8 72%,#c5ccd7 100%);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,.85) inset,
+        0 -1px 0 rgba(0,0,0,.25) inset,
+        0 0 0 1px rgba(40,50,65,.45),
+        0 0 0 2px rgba(255,255,255,.18),
+        10px 26px 50px rgba(20,35,60,.28),
+        28px 55px 100px rgba(20,35,60,.32);
+      transform:rotateY(-18deg) rotateX(8deg) rotateZ(-2deg);
+      transform-style:preserve-3d;transition:transform .4s ease, box-shadow .4s ease}
+    .fx-phone-frame:hover{transform:rotateY(-15deg) rotateX(7deg) rotateZ(-1.5deg)}
+    /* outer metal rim */
+    .fx-phone-frame::before{content:"";position:absolute;inset:2px;border-radius:52px;border:1px solid rgba(0,0,0,.45);box-shadow:inset 0 1px 2px rgba(255,255,255,.7), inset 0 -1px 2px rgba(0,0,0,.35);pointer-events:none}
+    /* glass reflection */
+    .fx-phone-frame::after{content:"";position:absolute;top:14px;left:16px;right:38%;height:34%;border-radius:34px 20px 120px 20px;background:linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0));pointer-events:none;z-index:7;mix-blend-mode:screen}
+    .fx-phone-side{position:absolute;border-radius:3px;background:linear-gradient(180deg,#b8c2d0,#6e7b8f,#aeb8c8);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+    .fx-phone-btn-mute{left:-3px;top:118px;width:3px;height:26px}
+    .fx-phone-btn-volup{left:-3px;top:158px;width:3px;height:42px}
+    .fx-phone-btn-voldown{left:-3px;top:208px;width:3px;height:42px}
+    .fx-phone-btn-power{right:-3px;top:168px;width:3px;height:72px;background:linear-gradient(180deg,#c2ccd8,#728094,#b8c2d0)}
+    /* black bezel */
+    .fx-phone-bezel{position:relative;background:#05080d;border-radius:45px;padding:9px;box-shadow:inset 0 0 0 1px #1a1f2a, inset 0 0 0 2px rgba(255,255,255,.03), 0 0 0 1px rgba(0,0,0,.8)}
+    /* dynamic island */
+    .fx-phone-island{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:98px;height:30px;background:#000;border-radius:20px;z-index:6;display:flex;align-items:center;justify-content:flex-end;padding-right:11px;box-shadow:0 0 0 1px rgba(40,45,55,.6)}
+    .fx-phone-cam{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #3f5f86 0%, #14253a 40%, #08111f 70%);box-shadow:0 0 0 2px #101826, inset 0 0 3px rgba(110,170,255,.45)}
+    .fx-phone-cam::after{content:"";position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(120,180,255,.35);margin-left:2px;margin-top:2px}
+    /* screen */
+    .fx-phone-screen{position:relative;background:linear-gradient(180deg, #f7fbff 0%, #eef5fc 100%);border-radius:37px;padding:46px 14px 10px;color:#1f3657;min-height:500px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+    .fx-phone-screen::before{content:"";position:absolute;inset:0;border-radius:37px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);pointer-events:none}
+    .fx-phone-status{position:absolute;top:16px;left:26px;right:24px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#162a45;z-index:2;letter-spacing:-.01em}
+    .fx-phone-status-icons{color:#162a45;opacity:.95;display:flex;align-items:center}
+    .fx-phone-apphead{display:flex;align-items:center;gap:10px;margin-bottom:14px;margin-top:4px}
+    .fx-phone-logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;box-shadow:0 8px 18px rgba(74,111,165,.28)}
+    .fx-phone-apphead strong{display:block;font-size:15px;line-height:1.1;color:#1f3657}
+    .fx-phone-apphead small{display:block;font-size:11px;color:#6b84a5;margin-top:2px}
+    .fx-phone-balance{background:linear-gradient(135deg, #3f6ea8, #4a7bb8 55%, #58aeb0) !important;color:#fff !important;border:none !important;border-radius:20px !important;padding:18px 16px !important;box-shadow:0 14px 30px rgba(58,100,160,.28);margin-bottom:14px}
+    .fx-phone-balance small{color:rgba(255,255,255,.8) !important}
+    .fx-phone-balance .val{color:#fff !important;font-size:28px !important}
+    .fx-phone-balance .row{color:rgba(255,255,255,.86) !important}
+    .fx-phone-balance .row span{color:rgba(255,255,255,.88) !important}
+    .fx-phone-list .mock-item{background:#fff;border:1px solid rgba(74,111,165,.10);box-shadow:0 4px 10px rgba(29,53,87,.04)}
+    .fx-phone-list .mock-item strong{color:#223a5c}
+    .fx-phone-list .mock-item small{color:#6f86a4}
+    .fx-phone-homebar{display:flex;justify-content:center;padding-top:14px;padding-bottom:2px}
+    .fx-phone-homebar span{width:112px;height:5px;border-radius:5px;background:#1f2f4a;opacity:.28}
+
+    @media (max-width: 700px){
+      .fx-phone{width:min(292px, 100%)}
+      .fx-phone-frame{transform:rotateY(-10deg) rotateX(5deg) rotateZ(-1deg)}
+    }
+    @media (prefers-reduced-motion: reduce){
+      .fx-phone-frame{transition:none !important}
+    }
+
+
+    /* ===== Phone power button ===== */
+    .fx-phone-btn-power{appearance:none;-webkit-appearance:none;border:0;padding:0;margin:0;cursor:pointer;pointer-events:auto;z-index:20;right:-3px;width:4px;min-width:4px;transition:transform .12s ease, filter .12s ease, box-shadow .12s ease}
+    .fx-phone-btn-power::before{content:"";position:absolute;top:-6px;bottom:-6px;left:-10px;right:-10px}
+    .fx-phone-btn-power:hover{filter:brightness(1.2);box-shadow:0 0 0 2px rgba(74,111,165,.18)}
+    .fx-phone-btn-power:active,.fx-phone-btn-power.is-pressing{transform:translateX(-2px) scaleX(.6);filter:brightness(.88)}
+    .fx-phone-btn-power:focus-visible{outline:2px solid rgba(74,111,165,.7);outline-offset:4px}
+    .fx-power-hint{position:absolute;left:calc(100% + 10px);top:192px;display:flex;align-items:center;gap:8px;color:#4a6fa5;font-size:13px;font-weight:600;z-index:20;pointer-events:none;white-space:nowrap;animation:fxHintBob 1.8s ease-in-out infinite}
+    .fx-power-hint-text{font-family:'DM Sans',sans-serif;letter-spacing:.01em}
+    .fx-power-hint-arrow{flex:0 0 auto}
+    @keyframes fxHintBob{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}
+    .fx-phone-screen-off{position:absolute;inset:0;background:#05080d;opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:5;border-radius:37px}
+    .fx-phone.is-off .fx-phone-screen-off{opacity:1}
+    .fx-phone.is-off .fx-phone-screen > *:not(.fx-phone-screen-off){opacity:0;transition:opacity .2s ease}
+    .fx-phone-screen > *:not(.fx-phone-screen-off){transition:opacity .25s ease}
+    .fx-phone.is-off .fx-power-hint .fx-power-hint-text::after{content:''}
+    @media (max-width: 980px){.fx-power-hint{right:-110px}}
+    @media (max-width: 700px){.fx-power-hint{right:-100px;top:170px;font-size:12px}.fx-power-hint-arrow{width:38px}}
+    @media (max-width: 560px){.fx-power-hint{left:auto;right:0;top:auto;bottom:-44px;font-size:12px;animation:none;gap:6px}.fx-power-hint-arrow{width:34px;transform:rotate(-25deg)} }
+
+
+    /* ===== Phone interactive app ===== */
+    .fx-phone-screen{display:flex;flex-direction:column}
+    .fx-phone-view{display:none;flex:1;min-height:0;animation:fxPhoneView .22s ease}
+    .fx-phone-view.is-active{display:block}
+    @keyframes fxPhoneView{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    .fx-phone-sheet-title{font-size:16px;font-weight:800;color:#1f3657;margin:2px 0 10px}
+    .fx-phone-actions{display:flex;gap:8px;margin-bottom:12px}
+    .fx-phone-action-btn{flex:1;appearance:none;border:1px solid rgba(74,111,165,.16);background:#fff;color:#2a4468;border-radius:12px;padding:10px 8px;font-size:11px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;box-shadow:0 4px 10px rgba(29,53,87,.04);transition:transform .15s ease, box-shadow .15s ease}
+    .fx-phone-action-btn:hover{transform:translateY(-1px);box-shadow:0 8px 16px rgba(29,53,87,.08)}
+    .fx-phone-action-btn:active{transform:translateY(0)}
+    .fx-phone-action-btn.is-income{color:#1f8f63;background:#f2fbf7;border-color:rgba(46,196,141,.2)}
+    .fx-phone-action-btn.is-expense{color:#c0565a;background:#fff7f7;border-color:rgba(230,57,70,.14)}
+    .fx-phone-tabbar{display:flex;gap:4px;margin-top:auto;padding-top:10px;border-top:1px solid rgba(74,111,165,.10)}
+    .fx-phone-tab{flex:1;appearance:none;border:0;background:transparent;color:#7b93b2;border-radius:10px;padding:8px 2px;font-size:9px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .15s ease, background .15s ease}
+    .fx-phone-tab:hover{color:#3f6496;background:rgba(74,111,165,.05)}
+    .fx-phone-tab.is-active{color:#3f6699;background:rgba(74,111,165,.08)}
+    .fx-phone-tab-ic{font-size:16px;line-height:1}
+    .fx-phone-goal-card{background:#fff;border:1px solid rgba(74,111,165,.10);border-radius:18px;padding:14px;box-shadow:0 6px 16px rgba(29,53,87,.05)}
+    .fx-phone-goal-top{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+    .fx-phone-goal-ic{width:38px;height:38px;border-radius:12px;background:#eef4fb;display:flex;align-items:center;justify-content:center;font-size:18px}
+    .fx-phone-goal-top strong{display:block;font-size:13px;color:#1f3657;line-height:1.25}
+    .fx-phone-goal-top small{display:block;font-size:11px;color:#6f86a4;margin-top:2px}
+    .fx-phone-goal-val{font-size:20px;font-weight:800;color:#1f3657;margin-bottom:10px}
+    .fx-phone-goal-val span{font-size:12px;font-weight:600;color:#7a90ad}
+    .fx-phone-goal-foot{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:11px;color:#6b84a5;font-weight:600}
+    .fx-phone-tip{margin-top:12px;background:#f3f8ff;border:1px solid rgba(74,111,165,.10);border-radius:12px;padding:10px 12px;font-size:11px;color:#4f6a8f;line-height:1.45}
+    .fx-phone-wallet-card{background:linear-gradient(135deg,#3f6ea8,#588fb8);color:#fff;border-radius:18px;padding:14px;box-shadow:0 14px 30px rgba(58,100,160,.24)}
+    .fx-phone-wallet-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:12px}
+    .fx-phone-wallet-row:last-child{border-bottom:0;padding-bottom:0}
+    .fx-phone-wallet-row:first-of-type{padding-top:0}
+    .fx-phone-wallet-row span{color:rgba(255,255,255,.82)}
+    .fx-phone-wallet-row strong{color:#fff}
+    .fx-phone-wallet-row strong.pos{color:#bff3db}
+    .fx-phone-wallet-row strong.neg{color:#ffd7d9}
+    /* gate overlay */
+    .fx-phone-gate{position:absolute;inset:0;background:rgba(15,28,48,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;padding:18px 14px 86px;z-index:8;border-radius:37px}
+    .fx-phone-gate.is-open{display:flex}
+    .fx-phone-gate-card{width:100%;background:#fff;border:1px solid rgba(74,111,165,.12);border-radius:22px;padding:18px 16px 14px;box-shadow:0 20px 40px rgba(20,35,60,.2);text-align:center;animation:fxPhoneView .2s ease}
+    .fx-phone-gate-icon{width:44px;height:44px;border-radius:14px;background:#f0f5fb;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+    .fx-phone-gate-card strong{display:block;font-size:15px;color:#1f3657;margin-bottom:6px;line-height:1.25}
+    .fx-phone-gate-card p{font-size:12px;color:#6b84a5;line-height:1.5;margin:0 0 14px}
+    .fx-phone-gate-cta{display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:12px;background:linear-gradient(135deg,var(--brand),#5a82bc);color:#fff;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 10px 20px rgba(74,111,165,.22)}
+    .fx-phone-gate-close{appearance:none;border:0;background:transparent;color:#6e86a5;font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif;padding:10px 8px 0;cursor:pointer}
+    @media (max-width: 700px){.fx-phone-gate{padding-bottom:78px}}
+
+
+    /* ===== Interactive badges ===== */
+    .fx-badge-interactive{appearance:none;border:1px solid rgba(255,255,255,.5);text-align:left;cursor:pointer;font:inherit;color:inherit;transition:transform .2s ease, box-shadow .2s ease}
+    .fx-badge-interactive:hover{box-shadow:0 20px 45px rgba(29,53,87,.18);filter:brightness(1.01)}
+    .fx-badge-interactive:active{filter:brightness(.99)}
+    .fx-badge-interactive:focus-visible{outline:2px solid rgba(74,111,165,.7);outline-offset:4px}
+    .fx-badge-tap{display:block;margin-top:6px;font-size:10px;font-style:normal;color:#7a93b3;opacity:.85}
+    .fx-badge-msg{display:block}
+
+
+    /* ===== Simulator ===== */
+    .fx-sim{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:linear-gradient(180deg,#ffffff,#f6faff);border:1px solid rgba(74,111,165,.12);border-radius:28px;padding:28px;box-shadow:0 20px 50px rgba(29,53,87,.08);margin-bottom:24px}
+    .fx-sim-copy h2{margin:12px 0 10px;font-size:clamp(24px,3.5vw,36px);line-height:1.15;letter-spacing:-.02em}
+    .fx-sim-copy p{color:var(--muted);line-height:1.7;max-width:520px}
+    .fx-sim-card{background:#fff;border:1px solid rgba(74,111,165,.12);border-radius:22px;padding:22px;box-shadow:0 10px 24px rgba(29,53,87,.06)}
+    .fx-sim-label{display:block;font-size:13px;font-weight:700;color:#38557d;margin-bottom:8px}
+    .fx-sim-value{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+    .fx-sim-value span{font-size:34px;font-weight:800;color:#1f3657;letter-spacing:-.02em}
+    .fx-sim-value small{color:var(--muted);font-weight:600}
+    .fx-sim-range{width:100%;accent-color:var(--brand);cursor:pointer}
+    .fx-sim-result{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+    .fx-sim-result div{background:#f6f9fd;border:1px solid rgba(74,111,165,.10);border-radius:14px;padding:12px 14px}
+    .fx-sim-result small{display:block;font-size:11px;color:#6f86a4;margin-bottom:4px;font-weight:600}
+    .fx-sim-result strong{font-size:18px;color:#1f3657}
+    .fx-sim-note{margin-top:12px;font-size:12px;color:#7a90ad}
+    @media (max-width: 900px){.fx-sim{grid-template-columns:1fr}}
+    @media (max-width: 520px){.fx-sim{padding:20px}.fx-sim-result{grid-template-columns:1fr}.fx-sim-value span{font-size:30px}}
+
   </style>
+
+  <style id="fx-3d">
+    /* ===== 3D FLOATING EXPERIENCE (layered on top, preserves brand colors) ===== */
+    .fx-hero{position:relative;overflow-x:clip;overflow-y:visible;padding:86px 0 56px;isolation:isolate}
+    .fx-hero .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+    .fx-orb{position:absolute;border-radius:999px;filter:blur(2px);opacity:.9;transform:translateZ(0)}
+    .fx-orb-a{width:520px;height:520px;left:-120px;top:-80px;background:radial-gradient(circle at 30% 30%, rgba(74,111,165,.28), rgba(74,111,165,.06) 45%, transparent 72%);animation:fxFloatA 11s ease-in-out infinite}
+    .fx-orb-b{width:420px;height:420px;right:-60px;top:80px;background:radial-gradient(circle at 30% 30%, rgba(94,201,160,.24), rgba(94,201,160,.05) 45%, transparent 72%);animation:fxFloatB 13s ease-in-out infinite}
+    .fx-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(74,111,165,.06) 1px, transparent 1px),linear-gradient(90deg, rgba(74,111,165,.06) 1px, transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 70% 70% at 50% 35%, #000 30%, transparent 100%);-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 35%, #000 30%, transparent 100%)}
+    .fx-hero .hero-grid{position:relative;z-index:2;align-items:center}
+    .fx-pill{box-shadow:0 10px 28px rgba(74,111,165,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    .fx-title{line-height:1.04;letter-spacing:-.035em;margin-bottom:18px}
+    .fx-title-line{display:block}
+    .fx-title-accent{color:inherit}
+    .fx-lead{max-width:600px}
+    .fx-btn{transition:transform .25s cubic-bezier(.22,.9,.2,1), box-shadow .25s ease, background .25s ease, border-color .25s ease;will-change:transform}
+    .fx-btn:hover{transform:translateY(-3px)}
+    .fx-btn:active{transform:translateY(-1px)}
+    .btn-primary.fx-btn{box-shadow:0 14px 30px rgba(74,111,165,.24)}
+    .btn-primary.fx-btn:hover{box-shadow:0 20px 40px rgba(74,111,165,.30)}
+    .fx-stats{margin-top:28px}
+    .fx-glass-card{background:linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.62));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(74,111,165,.12);box-shadow:0 10px 30px rgba(29,53,87,.06)}
+
+    /* Hero 3D stage */
+    .fx-stage-wrap{perspective:1400px}
+    .fx-stage-perspective{position:relative;min-height:520px;padding:20px 10px 10px;transition:transform .25s ease-out}
+    .fx-main-card{position:relative;z-index:5}
+    .mockup.fx-main-card{transform:none;transition:transform .35s ease, box-shadow .35s ease;box-shadow:0 30px 70px rgba(29,53,87,.16), 0 10px 24px rgba(29,53,87,.08);border:1px solid rgba(255,255,255,.9);background:linear-gradient(180deg, rgba(255,255,255,.98), rgba(248,251,255,.96))}
+    .mockup.fx-main-card:hover{transform:translateY(-6px);box-shadow:0 40px 90px rgba(29,53,87,.20), 0 14px 30px rgba(29,53,87,.10)}
+    .fx-phone.fx-main-card{background:none;border:none;box-shadow:none;transform:none}
+    .fx-top-title{margin-left:auto;font-size:11px;font-weight:700;color:#6e84a3;letter-spacing:.04em}
+    .fx-main-card .mockup-top{display:flex;align-items:center;gap:8px}
+    .fx-main-card .mock-balance .val{letter-spacing:-.03em}
+    .fx-main-card .mock-balance .row{display:flex;gap:16px;flex-wrap:wrap;color:#5a6f8f;font-size:12px;margin-top:8px}
+    .fx-stage-perspective{max-width:560px;margin-left:auto}
+    .fx-float-layer{position:absolute;z-index:2;transform-style:preserve-3d}
+    .fx-layer-back{top:10px;left:-10px}
+    .fx-mini-card{background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(246,250,255,.88));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(74,111,165,.14);border-radius:20px;padding:14px 16px;box-shadow:0 18px 40px rgba(29,53,87,.12)}
+    .fx-chart-card{width:260px;transform:rotateY(14deg) rotateX(8deg) translateZ(-30px);animation:fxFloatCard 7s ease-in-out infinite}
+    .fx-mini-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:12px;color:#506885;font-weight:700}
+    .fx-pill-mini{background:rgba(94,201,160,.14);color:#2f9e77;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800}
+    .fx-chart{display:block;width:100%;height:auto}
+    .fx-line-draw{stroke-dasharray:420;stroke-dashoffset:420;animation:fxDraw 2.2s ease .6s forwards}
+    .fx-area-fade{opacity:0;animation:fxFade .9s ease 1.2s forwards}
+    .fx-float-badge{z-index:7;box-shadow:0 18px 40px rgba(29,53,87,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .float-card.ai.fx-float-badge{top:10px;right:-6px;left:auto;animation:fxFloatY 6.5s ease-in-out infinite}
+    .float-card.safe.fx-float-badge{bottom:28px;left:-6px;animation:fxFloatY 7.5s ease-in-out infinite 1s}
+    .fx-badge-extra{position:absolute;z-index:7;box-shadow:0 18px 40px rgba(29,53,87,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .fx-badge-extra.b-meta{top:170px;left:-28px;animation:fxFloatY 7s ease-in-out infinite .6s}
+    .fx-badge-extra.b-receita{bottom:120px;right:-18px;animation:fxFloatY 6.8s ease-in-out infinite 1.2s}
+    .fx-expense-card{position:absolute;right:-6px;bottom:120px;width:190px;z-index:6;transform:rotateY(-16deg) rotateX(6deg) translateZ(30px);animation:fxFloatCard 8s ease-in-out infinite .5s}
+    .fx-neg{color:#d86c6c;font-size:13px}
+    .fx-bars{display:flex;align-items:flex-end;gap:8px;height:72px;padding-top:8px}
+    .fx-bars span{flex:1;background:linear-gradient(180deg, #8fb0da, #4a6fa5);border-radius:6px 6px 2px 2px;min-height:6px;transform-origin:bottom;animation:fxBar 1s ease both}
+    .fx-bars span:nth-child(2){animation-delay:.05s}.fx-bars span:nth-child(3){animation-delay:.1s}.fx-bars span:nth-child(4){animation-delay:.15s}.fx-bars span:nth-child(5){animation-delay:.2s}.fx-bars span:nth-child(6){animation-delay:.25s}
+    .fx-progress-row{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:12px;font-weight:700;color:#5a6f8f}
+    .fx-progress-pct{color:var(--brand2);font-weight:800}
+    .fx-progress{height:9px;border-radius:999px;background:rgba(74,111,165,.10);overflow:hidden;margin-top:8px}
+    .fx-progress-bar{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width 1.2s cubic-bezier(.22,.9,.2,1)}
+
+    /* Sections / cards depth */
+    .fx-section{position:relative}
+    .fx-section-alt{background:linear-gradient(180deg, rgba(74,111,165,.03), rgba(94,201,160,.025) 50%, transparent)}
+    .fx-tilt-card{transform-style:preserve-3d;transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease}
+    .fx-tilt-card:hover{box-shadow:0 28px 60px rgba(29,53,87,.14), 0 10px 24px rgba(29,53,87,.08);border-color:rgba(74,111,165,.22)}
+    .fx-reveal{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .8s cubic-bezier(.22,.9,.2,1), transform .8s cubic-bezier(.22,.9,.2,1);transition-delay:var(--fx-delay,0ms)}
+    .fx-reveal.is-in{opacity:1;transform:translateY(0) scale(1)}
+    .fx-cta-box{position:relative;overflow:hidden}
+    .fx-cta-box::before{content:"";position:absolute;inset:-30% auto -30% -10%;width:240px;background:radial-gradient(circle at center, rgba(94,201,160,.22), transparent 70%);filter:blur(10px);pointer-events:none}
+    .fx-footer{position:relative}
+
+    /* subtle hover on existing cards */
+    .card.fx-glass-card, .faq-item.fx-glass-card, .cta-box.fx-glass-card{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+    @keyframes fxFloatA{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(30px,24px,0)}}
+    @keyframes fxFloatB{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-26px,-20px,0)}}
+    @keyframes fxFloatY{0%,100%{transform:translateY(0px)}50%{transform:translateY(-10px)}}
+    @keyframes fxFloatCard{0%,100%{transform:rotateY(14deg) rotateX(8deg) translateZ(-30px) translateY(0)}50%{transform:rotateY(14deg) rotateX(8deg) translateZ(-30px) translateY(-10px)}}
+    @keyframes fxDraw{to{stroke-dashoffset:0}}
+    @keyframes fxFade{to{opacity:1}}
+    @keyframes fxBar{from{transform:scaleY(.2);opacity:.4}to{transform:scaleY(1);opacity:1}}
+
+    @media (max-width: 1100px){
+      .fx-stage-perspective{min-height:500px}
+      .fx-expense-card{right:0}
+      .fx-layer-back{left:0}
+    }
+    @media (max-width: 980px){
+      .fx-hero{padding-top:56px}
+      .fx-stage-perspective{min-height:520px;max-width:680px;margin:0 auto}
+      .fx-main-card{transform:rotateY(-6deg) rotateX(4deg) translateZ(10px)}
+    }
+    @media (max-width: 700px){
+      .fx-stage-perspective{min-height:auto;padding:10px 0;max-width:100%}
+      .fx-main-card{transform:none}
+      .float-card.ai.fx-float-badge{right:0;top:-10px}
+      .float-card.safe.fx-float-badge{left:0;bottom:-10px}
+      .fx-orb-a{width:320px;height:320px}
+      .fx-orb-b{width:260px;height:260px}
+    }
+    @media (max-width: 520px){
+      .fx-stage-perspective{min-height:auto}
+      .float-card.ai.fx-float-badge,.float-card.safe.fx-float-badge,.fx-badge-extra{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin-top:12px;display:inline-flex;width:auto}
+      .fx-stage-perspective{display:flex;flex-direction:column;gap:10px}
+      .fx-main-card{order:1}
+      .float-card.ai.fx-float-badge{order:2}
+      .float-card.safe.fx-float-badge{order:3}
+      .fx-badge-extra.b-meta{order:4}
+      .fx-badge-extra.b-receita{order:5}
+    }
+    @media (prefers-reduced-motion: reduce){
+      .fx-orb-a,.fx-orb-b,.fx-chart-card,.fx-expense-card,.fx-float-badge,.fx-line-draw,.fx-area-fade,.fx-bars span{animation:none !important}
+      .fx-line-draw{stroke-dashoffset:0}
+      .fx-area-fade{opacity:1}
+      .fx-reveal{opacity:1 !important;transform:none !important;transition:none !important}
+      .fx-btn,.fx-tilt-card,.fx-progress-bar,.fx-stage-perspective,.fx-main-card{transition:none !important}
+    }
+  </style>
+
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -270,71 +582,155 @@
   </header>
 
   <main id="conteudo">
-    <section class="hero">
+    <section class="hero fx-hero" id="inicio">
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="container hero-grid">
-        <div>
-          <span class="pill">
+        <div class="hero-copy fx-reveal is-in">
+          <span class="pill fx-pill">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.3-4.9-2.6-4.9 2.6.9-5.3-4-3.9 5.5-.8z"/></svg>
             Novo: insights com IA e experiência web renovada
           </span>
-          <h1>Seu dinheiro, organizado com inteligência.</h1>
-          <p class="lead">Controle receitas, despesas, metas e investimentos com simplicidade e velocidade. Comece grátis na web, evolua para o Pro quando precisar de mais poder.</p>
-          <div class="hero-actions">
-            <a href="app.html#criar" class="btn btn-primary">Começar grátis</a>
-            <a href="app-spa.html#testar" class="btn btn-secondary">Testar sem cadastro</a>
-            <a href="FinanceFlow.apk" download class="btn btn-ghost">Baixar Android</a>
+          <h1 class="fx-title">Seu dinheiro, organizado com inteligência.</h1>
+          <p class="lead fx-lead">Controle receitas, despesas, metas e investimentos com simplicidade e velocidade. Comece grátis na web, evolua para o Pro quando precisar de mais poder.</p>
+          <div class="hero-actions fx-actions">
+            <a href="app.html#criar" class="btn btn-primary fx-btn">Começar grátis</a>
+            <a href="app-spa.html#testar" class="btn btn-secondary fx-btn">Testar sem cadastro</a>
+            <a href="FinanceFlow.apk" download class="btn btn-ghost fx-btn">Baixar Android</a>
           </div>
-          <p class="hero-note">Sem cartão para começar. <a href="app.html#entrar">Já tenho conta</a></p>
-          <div class="stats" aria-label="Destaques">
+          <p class="hero-note fx-note">Sem cartão para começar. <a href="app.html#entrar">Já tenho conta</a></p>
+          <div class="stats fx-stats" aria-label="Destaques">
             <div class="stat"><strong>Rápido</strong><span>Leve e direto ao ponto</span></div>
             <div class="stat"><strong>Seguro</strong><span>Dados na sua conta</span></div>
             <div class="stat"><strong>Inteligente</strong><span>Insights e automação</span></div>
           </div>
+
+
         </div>
 
-        <div class="mockup-wrap reveal">
-          <div class="mockup-glow" aria-hidden="true"></div>
-          <div class="mockup" aria-label="Prévia do FinanceFlow">
-            <div class="mockup-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-            <div class="mockup-body">
-              <div class="mock-balance">
-                <small>Saldo disponível</small>
-                <div class="val">R$ 4.280,00</div>
-                <div class="row"><span>Receitas: R$ 7.200</span><span>Despesas: R$ 2.920</span></div>
-              </div>
-              <div class="mock-list">
-                <div class="mock-item"><div class="left"><span class="mock-ic">💼</span><div><strong>Salário</strong><small>Hoje • Receita</small></div></div><span class="pos">+ R$ 3.200</span></div>
-                <div class="mock-item"><div class="left"><span class="mock-ic">🛒</span><div><strong>Mercado</strong><small>Ontem • Essencial</small></div></div><span class="neg">- R$ 386</span></div>
-                <div class="mock-item"><div class="left"><span class="mock-ic">🎯</span><div><strong>Meta: Reserva</strong><small>72% concluída</small></div></div><span class="pos">R$ 3.600</span></div>
+        <div class="mockup-wrap reveal is-in fx-stage-wrap" id="fxHeroStage">
+          <div class="fx-stage-perspective">
+            <div class="mockup-glow" aria-hidden="true"></div>
+
+            <div class="fx-phone fx-main-card" data-depth="0.08" aria-label="Prévia do FinanceFlow em celular 3D">
+              <div class="fx-phone-frame" id="fxPhoneFrame">
+                <div class="fx-phone-side fx-phone-btn-mute"></div>
+                <div class="fx-phone-side fx-phone-btn-volup"></div>
+                <div class="fx-phone-side fx-phone-btn-voldown"></div>
+                <button type="button" class="fx-phone-side fx-phone-btn-power" id="fxPhonePower" aria-pressed="true" aria-label="Ligar ou desligar a tela" title="Ligar / desligar"></button>
+                <div class="fx-power-hint" id="fxPowerHint" aria-hidden="true">
+                  <svg class="fx-power-hint-arrow" width="46" height="24" viewBox="0 0 46 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M44 12C34 12 20 12 10 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M16 8L8 13L16 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="fx-power-hint-text">Clique aqui</span>
+                </div>
+                <div class="fx-phone-bezel">
+                  <div class="fx-phone-island"><span class="fx-phone-cam"></span></div>
+                  <div class="fx-phone-screen" id="fxPhoneScreen">
+                    <div class="fx-phone-status"><span>9:41</span><span class="fx-phone-status-icons"><svg width="38" height="10" viewBox="0 0 38 10" fill="currentColor" aria-hidden="true"><rect x="0" y="4" width="3" height="6" rx="0.8" opacity=".45"/><rect x="4.5" y="2.5" width="3" height="7.5" rx="0.8" opacity=".7"/><rect x="9" y="1" width="3" height="9" rx="0.8"/><rect x="13.5" y="0" width="3" height="10" rx="0.8"/><path d="M22 2.2a4.5 4.5 0 0 1 6.4 0l-.9.9a3.2 3.2 0 0 0-4.6 0zm1.4 1.4a2.5 2.5 0 0 1 3.6 0l-.9.9a1.2 1.2 0 0 0-1.8 0zM25.2 5a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/><rect x="31" y="1.5" width="6" height="7" rx="1.5" fill="none" stroke="currentColor"/><rect x="32.2" y="2.7" width="3.2" height="4.6" rx="0.7"/><rect x="37.2" y="3.8" width="0.8" height="2.4" rx="0.4"/></svg></span></div>
+                    <div class="fx-phone-apphead">
+                      <div class="fx-phone-logo">FF</div>
+                      <div><strong>FinanceFlow</strong><small id="fxPhoneSubtitle">Visão geral</small></div>
+                    </div>
+
+                    <div class="fx-phone-view is-active" data-phone-view="home">
+                      <div class="mock-balance fx-phone-balance">
+                        <small>Saldo disponível</small>
+                        <div class="val fx-count" data-count="4280" data-prefix="R$ " data-suffix=",00">R$ 4.280,00</div>
+                        <div class="row"><span>Receitas: R$ 7.200</span><span>Despesas: R$ 2.920</span></div>
+                      </div>
+                      <div class="mock-list fx-phone-list">
+                        <div class="mock-item"><div class="left"><span class="mock-ic">💼</span><div><strong>Salário</strong><small>Hoje • Receita</small></div></div><span class="pos">+ R$ 3.200</span></div>
+                        <div class="mock-item"><div class="left"><span class="mock-ic">🛒</span><div><strong>Mercado</strong><small>Ontem • Essencial</small></div></div><span class="neg">- R$ 386</span></div>
+                        <div class="mock-item"><div class="left"><span class="mock-ic">🎯</span><div><strong>Meta: Reserva</strong><small>72% concluída</small></div></div><span class="pos">R$ 3.600</span></div>
+                      </div>
+                    </div>
+
+                    <div class="fx-phone-view" data-phone-view="tx">
+                      <div class="fx-phone-sheet-title">Transações</div>
+                      <div class="fx-phone-actions">
+                        <button type="button" class="fx-phone-action-btn is-income" data-phone-add="receita">+ Nova receita</button>
+                        <button type="button" class="fx-phone-action-btn is-expense" data-phone-add="despesa">+ Nova despesa</button>
+                      </div>
+                      <div class="mock-list fx-phone-list">
+                        <div class="mock-item"><div class="left"><span class="mock-ic">💼</span><div><strong>Salário</strong><small>Hoje • Receita</small></div></div><span class="pos">+ R$ 3.200</span></div>
+                        <div class="mock-item"><div class="left"><span class="mock-ic">🛒</span><div><strong>Mercado</strong><small>Ontem • Essencial</small></div></div><span class="neg">- R$ 386</span></div>
+                        <div class="mock-item"><div class="left"><span class="mock-ic">📱</span><div><strong>Internet</strong><small>Dia 05 • Fixa</small></div></div><span class="neg">- R$ 120</span></div>
+                        <div class="mock-item"><div class="left"><span class="mock-ic">💰</span><div><strong>Freela</strong><small>Dia 03 • Extra</small></div></div><span class="pos">+ R$ 800</span></div>
+                      </div>
+                    </div>
+
+                    <div class="fx-phone-view" data-phone-view="metas">
+                      <div class="fx-phone-sheet-title">Metas</div>
+                      <div class="fx-phone-goal-card">
+                        <div class="fx-phone-goal-top"><span class="fx-phone-goal-ic">🎯</span><div><strong>Reserva de emergência</strong><small>Objetivo: R$ 5.000</small></div></div>
+                        <div class="fx-phone-goal-val">R$ 3.600 <span>de R$ 5.000</span></div>
+                        <div class="fx-progress"><span class="fx-progress-bar" data-progress="72" style="width:72%"></span></div>
+                        <div class="fx-phone-goal-foot"><span>72% concluída</span><span class="pos">Faltam R$ 1.400</span></div>
+                      </div>
+                      <div class="fx-phone-tip">💡 Dica: defina um valor mensal para chegar mais rápido.</div>
+                    </div>
+
+                    <div class="fx-phone-view" data-phone-view="carteira">
+                      <div class="fx-phone-sheet-title">Carteira</div>
+                      <div class="fx-phone-wallet-card">
+                        <div class="fx-phone-wallet-row"><span>Saldo total</span><strong>R$ 4.280,00</strong></div>
+                        <div class="fx-phone-wallet-row"><span>Receitas do mês</span><strong class="pos">R$ 7.200</strong></div>
+                        <div class="fx-phone-wallet-row"><span>Despesas do mês</span><strong class="neg">R$ 2.920</strong></div>
+                      </div>
+                      <div class="mock-list fx-phone-list" style="margin-top:10px">
+                        <div class="mock-item"><div class="left"><span class="mock-ic">🏦</span><div><strong>Conta principal</strong><small>Saldo disponível</small></div></div><span class="pos">R$ 4.280</span></div>
+                      </div>
+                    </div>
+
+                    <div class="fx-phone-gate" id="fxPhoneGate" aria-hidden="true">
+                      <div class="fx-phone-gate-card" role="dialog" aria-modal="false" aria-label="Criar conta">
+                        <div class="fx-phone-gate-icon">🔒</div>
+                        <strong>Crie sua conta para continuar</strong>
+                        <p id="fxPhoneGateMsg">Para adicionar uma nova transação, crie uma conta grátis no FinanceFlow.</p>
+                        <a class="fx-phone-gate-cta" href="app.html#criar">Criar conta grátis</a>
+                        <button type="button" class="fx-phone-gate-close" id="fxPhoneGateClose">Agora não</button>
+                      </div>
+                    </div>
+
+                    <nav class="fx-phone-tabbar" aria-label="Navegação do app">
+                      <button type="button" class="fx-phone-tab is-active" data-phone-tab="home" aria-pressed="true"><span class="fx-phone-tab-ic">⌂</span><span>Início</span></button>
+                      <button type="button" class="fx-phone-tab" data-phone-tab="tx" aria-pressed="false"><span class="fx-phone-tab-ic">⇄</span><span>Transações</span></button>
+                      <button type="button" class="fx-phone-tab" data-phone-tab="metas" aria-pressed="false"><span class="fx-phone-tab-ic">◎</span><span>Metas</span></button>
+                      <button type="button" class="fx-phone-tab" data-phone-tab="carteira" aria-pressed="false"><span class="fx-phone-tab-ic">▣</span><span>Carteira</span></button>
+                    </nav>
+
+                    <div class="fx-phone-homebar"><span></span></div>
+                    <div class="fx-phone-screen-off" aria-hidden="true"></div>
+                  </div>
+                </div>
               </div>
             </div>
+
           </div>
-          <div class="float-card ai"><strong>✨ Insight IA</strong><span style="color:var(--muted)">Gastos com delivery caíram 18%.</span></div>
-          <div class="float-card safe"><strong>🔒 Seguro</strong><span style="color:var(--muted)">Sincronizado na sua conta.</span></div>
         </div>
       </div>
     </section>
 
-    <section id="recursos">
+<section id="recursos" class="fx-section">
       <div class="container">
-        <div class="section-head reveal">
+        <div class="section-head reveal fx-reveal">
           <span class="pill">Recursos</span>
           <h2>Tudo para controlar o mês, sem complicar.</h2>
           <p>O essencial é simples e rápido. Os recursos avançados ficam disponíveis quando você precisar.</p>
         </div>
         <div class="features">
-          <article class="card reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4"/><path d="M12 15V8"/><path d="M16 15v-6"/></svg></div><h3>Controle completo</h3><p>Receitas, despesas, categorias e visão clara do que entra e sai.</p></article>
-          <article class="card reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Rápido no dia a dia</h3><p>Lançamentos em segundos, interface leve e foco no que importa.</p></article>
-          <article class="card reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.3-4.9-2.6-4.9 2.6.9-5.3-4-3.9 5.5-.8z"/></svg></div><h3>Insights com IA <span class="tag">Novo</span></h3><p>Dicas automáticas, categorização inteligente e alertas úteis (Pro).</p></article>
-          <article class="card reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14.7-4.4"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-14.7 4.4"/><path d="M4 20v-4h4"/></svg></div><h3>Sincronizado</h3><p>Use na web e no app com a mesma conta. Seus dados te acompanham.</p></article>
-          <article class="card reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M7 7h8a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h8"/></svg></div><h3>Metas e orçamentos <span class="tag">Pro</span></h3><p>Planeje objetivos, limite gastos por categoria e acompanhe progresso.</p></article>
-          <article class="card reveal"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg></div><h3>Relatórios e exportação <span class="tag">Pro</span></h3><p>Relatórios avançados e exportação para levar seus dados onde quiser.</p></article>
+          <article class="card reveal fx-reveal fx-tilt-card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4"/><path d="M12 15V8"/><path d="M16 15v-6"/></svg></div><h3>Controle completo</h3><p>Receitas, despesas, categorias e visão clara do que entra e sai.</p></article>
+          <article class="card reveal fx-reveal fx-tilt-card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Rápido no dia a dia</h3><p>Lançamentos em segundos, interface leve e foco no que importa.</p></article>
+          <article class="card reveal fx-reveal fx-tilt-card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.3-4.9-2.6-4.9 2.6.9-5.3-4-3.9 5.5-.8z"/></svg></div><h3>Insights com IA <span class="tag">Novo</span></h3><p>Dicas automáticas, categorização inteligente e alertas úteis (Pro).</p></article>
+          <article class="card reveal fx-reveal fx-tilt-card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14.7-4.4"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-14.7 4.4"/><path d="M4 20v-4h4"/></svg></div><h3>Sincronizado</h3><p>Use na web e no app com a mesma conta. Seus dados te acompanham.</p></article>
+          <article class="card reveal fx-reveal fx-tilt-card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M7 7h8a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h8"/></svg></div><h3>Metas e orçamentos <span class="tag">Pro</span></h3><p>Planeje objetivos, limite gastos por categoria e acompanhe progresso.</p></article>
+          <article class="card reveal fx-reveal fx-tilt-card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg></div><h3>Relatórios e exportação <span class="tag">Pro</span></h3><p>Relatórios avançados e exportação para levar seus dados onde quiser.</p></article>
         </div>
       </div>
     </section>
 
-    <section id="web-pro">
+    <section id="web-pro" class="fx-section">
       <div class="container split">
         <div class="panel reveal">
           <span class="pill">Web Grátis</span>
@@ -363,168 +759,85 @@
       </div>
     </section>
 
-    <section id="planos">
+    <section id="planos" class="plans-section plans-a">
       <div class="container">
         <div class="section-head reveal">
           <span class="pill">Planos</span>
           <h2>Escolha o plano que combina com você.</h2>
           <p>Comece grátis na web. Faça upgrade quando quiser mais recursos. Quem já comprou vitalício antigo mantém o acesso.</p>
         </div>
-
         <div class="plan-tabs reveal" role="tablist" aria-label="Escolher plano">
-          <button type="button" role="tab" class="plan-tab" data-plan-target="gratis" aria-selected="false" aria-controls="plano-gratis" id="tab-gratis">Grátis <span class="tab-hint">para começar</span></button>
-          <button type="button" role="tab" class="plan-tab" data-plan-target="mensal" aria-selected="false" aria-controls="plano-mensal" id="tab-mensal">Mensal <span class="tab-hint">mais flexível</span></button>
-          <button type="button" role="tab" class="plan-tab" data-plan-target="anual" aria-selected="true" aria-controls="plano-anual" id="tab-anual">Anual <span class="tab-hint">melhor valor</span></button>
-          <button type="button" role="tab" class="plan-tab" data-plan-target="vitalicio" aria-selected="false" aria-controls="plano-vitalicio" id="tab-vitalicio">Vitalício <span class="tab-hint">pague 1 vez</span></button>
+            <button type="button" role="tab" class="plan-tab" data-plan-target="gratis" aria-selected="false" aria-controls="plano-gratis" id="tab-gratis">Grátis <span class="tab-hint">para começar</span></button>
+            <button type="button" role="tab" class="plan-tab" data-plan-target="mensal" aria-selected="false" aria-controls="plano-mensal" id="tab-mensal">Mensal <span class="tab-hint">mais flexível</span></button>
+            <button type="button" role="tab" class="plan-tab" data-plan-target="anual" aria-selected="true" aria-controls="plano-anual" id="tab-anual">Anual <span class="tab-hint">melhor valor</span></button>
+            <button type="button" role="tab" class="plan-tab" data-plan-target="vitalicio" aria-selected="false" aria-controls="plano-vitalicio" id="tab-vitalicio">Vitalício <span class="tab-hint">pague 1 vez</span></button>
         </div>
-
-        <div class="plan-carousel reveal" aria-roledescription="carrossel" aria-label="Planos do FinanceFlow">
-          <button type="button" class="plan-nav prev" aria-label="Plano anterior" data-plan-prev>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <div class="cf-carousel reveal cf-impacto" aria-roledescription="carrossel 3D" aria-label="Planos do FinanceFlow">
+          <button type="button" class="cf-nav cf-prev" aria-label="Plano anterior" data-cf-prev>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
+          <div class="cf-stage" data-cf-stage>
+            <div class="cf-stage-glow" aria-hidden="true"></div>
+            <div class="cf-viewport" data-cf-viewport tabindex="0" aria-label="Carrossel de planos em 3D, use setas do teclado para navegar">
+              <div class="cf-track" data-cf-track>
 
-          <div class="plan-stage">
-            <div class="plan-floats" aria-hidden="true">
-              <span class="plan-float f1" data-plan-float="10" style="top:6%;left:3%;width:54px;height:54px">
-                <span class="plan-float-inner">
-                  <svg viewBox="0 0 64 64" width="54" height="54" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="32" cy="32" r="28" fill="#FFF3C9" stroke="#F2C94C" stroke-width="3"/>
-                    <circle cx="32" cy="32" r="21" fill="#FFE89A" stroke="#F2C94C" stroke-width="2"/>
-                    <path d="M32 20v24M26 26c0-3.3 2.7-5 6-5s6 1.7 6 5-2.7 4.5-6 5-6 1.7-6 5 2.7 5 6 5 6-1.7 6-5" stroke="#D89B1C" stroke-width="2.6" stroke-linecap="round"/>
-                  </svg>
-                </span>
-              </span>
-              <span class="plan-float f2" data-plan-float="16" style="top:8%;right:6%;width:46px;height:46px">
-                <span class="plan-float-inner">
-                  <svg viewBox="0 0 64 64" width="46" height="46" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M32 6l6.2 12.6L52 20.7l-10 9.8 2.4 13.8L32 37.8 19.6 44.3 22 30.5 12 20.7l13.8-2.1L32 6z" fill="#DDF3FF" stroke="#7DB7FF" stroke-width="2.4" stroke-linejoin="round"/>
-                    <path d="M46 38l2.4 4.8 5.2.8-3.8 3.7.9 5.2-4.7-2.5-4.7 2.5.9-5.2-3.8-3.7 5.2-.8L46 38z" fill="#EAFBF4" stroke="#76D7B3" stroke-width="1.8" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-              </span>
-              <span class="plan-float f3" data-plan-float="12" style="bottom:16%;left:2%;width:58px;height:58px">
-                <span class="plan-float-inner">
-                  <svg viewBox="0 0 64 64" width="58" height="58" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="10" y="14" width="44" height="36" rx="10" fill="#EAFBF4" stroke="#7DD9B6" stroke-width="2.4"/>
-                    <path d="M18 40l8-9 7 6 9-13 4 4" stroke="#35B889" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="46" cy="28" r="2.5" fill="#35B889"/>
-                    <path d="M18 44h28" stroke="#BEE8D8" stroke-width="2.4" stroke-linecap="round"/>
-                  </svg>
-                </span>
-              </span>
-              <span class="plan-float f4" data-plan-float="18" style="bottom:10%;right:4%;width:56px;height:56px">
-                <span class="plan-float-inner">
-                  <svg viewBox="0 0 64 64" width="56" height="56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="8" y="18" width="48" height="30" rx="8" fill="#EEF0FF" stroke="#A7B6FF" stroke-width="2.4"/>
-                    <rect x="8" y="24" width="48" height="8" fill="#C9D3FF"/>
-                    <rect x="14" y="38" width="14" height="4" rx="2" fill="#9AAAF0"/>
-                    <circle cx="43.5" cy="39.5" r="4.5" fill="#FFDDAA" stroke="#F2C26B" stroke-width="1.4"/>
-                  </svg>
-                </span>
-              </span>
-              <span class="plan-float f5" data-plan-float="8" style="top:42%;left:1%;width:34px;height:34px">
-                <span class="plan-float-inner">
-                  <svg viewBox="0 0 64 64" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M32 10l4.8 9.8 10.8 1.6-7.8 7.6 1.8 10.8L32 34.7 22.4 39.8l1.8-10.8-7.8-7.6 10.8-1.6L32 10z" fill="#FFF1C9" stroke="#F2C94C" stroke-width="2.2" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-              </span>
-              <span class="plan-float f6" data-plan-float="14" style="top:38%;right:1.5%;width:42px;height:42px">
-                <span class="plan-float-inner">
-                  <svg viewBox="0 0 64 64" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M16 20h32a4 4 0 014 4v16a4 4 0 01-4 4H16a4 4 0 01-4-4V24a4 4 0 014-4z" fill="#FFEAF1" stroke="#F2AFC2" stroke-width="2.2"/>
-                    <path d="M22 30h12M22 36h8" stroke="#E07A9A" stroke-width="2.4" stroke-linecap="round"/>
-                    <circle cx="44" cy="32" r="5" fill="#FFD3E0" stroke="#E07A9A" stroke-width="1.8"/>
-                    <path d="M44 29.5v5M41.5 32h5" stroke="#E07A9A" stroke-width="1.6" stroke-linecap="round"/>
-                  </svg>
-                </span>
-              </span>
-            </div>
-
-            <div class="plan-viewport-wrap">
-              <p class="plan-scroll-label" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                Deslize para o lado nesta área
-              </p>
-              <div class="plan-stage-fade plan-stage-fade-left" aria-hidden="true"></div>
-              <div class="plan-stage-fade plan-stage-fade-right" aria-hidden="true"></div>
-              <div class="plan-viewport" id="plan-viewport" tabindex="0" aria-label="Lista de planos, deslize para ver mais">
-                <div class="plan-track" id="plan-track">
-                  <article class="price-card" id="plano-gratis" data-plan="gratis" role="group" aria-label="Plano Grátis">
-                    <h3>Grátis (Web)</h3>
-                    <p class="desc">Para começar e organizar o básico.</p>
-                    <div class="price">R$ 0 <small>/sempre</small></div>
-                    <ul>
-                      <li>Até 75 transações/mês na web</li>
-                      <li>1 conta/carteira</li>
-                      <li>Dashboard básico</li>
-                      <li class="off">Exportação</li>
-                      <li class="off">Relatórios avançados / IA avançada</li>
-                    </ul>
-                    <a href="app.html#criar" class="btn btn-secondary">Criar conta grátis</a>
+                  <article class="cf-card " data-plan="gratis" data-index="0" id="plano-gratis" role="group" aria-label="Plano Grátis (Web)">
+                    <div class="cf-card-inner">
+                      
+                      <p class="cf-plan-label">Grátis (Web)</p>
+                      <p class="cf-desc">Para começar e organizar o básico.</p>
+                      <div class="cf-price">R$ 0 <small>/sempre</small></div>
+                      <div class="cf-divider" aria-hidden="true"></div>
+                      <ul class="cf-list"><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Até 75 transações/mês na web</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>1 conta/carteira</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Dashboard básico</span></li><li class="off"><span class="cf-li-ic" aria-hidden="true">–</span><span>Exportação</span></li><li class="off"><span class="cf-li-ic" aria-hidden="true">–</span><span>Relatórios avançados / IA avançada</span></li></ul>
+                      <a href="app.html#criar" class="btn btn-secondary cf-cta">Criar conta grátis</a>
+                    </div>
                   </article>
 
-                  <article class="price-card" id="plano-mensal" data-plan="mensal" role="group" aria-label="Plano Mensal">
-                    <h3>Mensal</h3>
-                    <p class="desc">Flexibilidade para usar tudo sem compromisso longo.</p>
-                    <div class="price">R$ 9,90 <small>/mês</small></div>
-                    <ul>
-                      <li>Tudo do Pro</li>
-                      <li>Transações ilimitadas</li>
-                      <li>IA e relatórios avançados</li>
-                      <li>Exportação e recursos premium</li>
-                      <li>Cancele quando quiser</li>
-                    </ul>
-                    <a href="comprar.html?plano=mensal" class="btn btn-secondary">Assinar Mensal</a>
+                  <article class="cf-card " data-plan="mensal" data-index="1" id="plano-mensal" role="group" aria-label="Plano Mensal">
+                    <div class="cf-card-inner">
+                      
+                      <p class="cf-plan-label">Mensal</p>
+                      <p class="cf-desc">Flexibilidade para usar tudo sem compromisso longo.</p>
+                      <div class="cf-price">R$ 9,90 <small>/mês</small></div>
+                      <div class="cf-divider" aria-hidden="true"></div>
+                      <ul class="cf-list"><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Tudo do Pro</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Transações ilimitadas</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>IA e relatórios avançados</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Exportação e recursos premium</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Cancele quando quiser</span></li></ul>
+                      <a href="comprar.html?plano=mensal" class="btn btn-secondary cf-cta">Assinar Mensal</a>
+                    </div>
                   </article>
 
-                  <article class="price-card featured" id="plano-anual" data-plan="anual" role="group" aria-label="Plano Anual, melhor valor">
-                    <span class="badge">Melhor valor</span>
-                    <h3>Anual</h3>
-                    <p class="desc">Economia para quem quer usar o ano inteiro.</p>
-                    <div class="price">R$ 79,90 <small>/ano</small></div>
-                    <ul>
-                      <li>Tudo do Pro</li>
-                      <li>Equivalente a R$ 6,66/mês</li>
-                      <li>IA, relatórios e automações</li>
-                      <li>Suporte prioritário</li>
-                      <li>Melhor custo-benefício</li>
-                    </ul>
-                    <a href="comprar.html?plano=anual" class="btn btn-primary">Assinar Anual</a>
+                  <article class="cf-card featured" data-plan="anual" data-index="2" id="plano-anual" role="group" aria-label="Plano Anual, Melhor valor">
+                    <div class="cf-card-inner">
+                      <span class="cf-badge">Melhor valor</span>
+                      <p class="cf-plan-label">Anual</p>
+                      <p class="cf-desc">Economia para quem quer usar o ano inteiro.</p>
+                      <div class="cf-price">R$ 79,90 <small>/ano</small></div>
+                      <div class="cf-divider" aria-hidden="true"></div>
+                      <ul class="cf-list"><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Tudo do Pro</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Equivalente a R$ 6,66/mês</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>IA, relatórios e automações</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Suporte prioritário</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Melhor custo-benefício</span></li></ul>
+                      <a href="comprar.html?plano=anual" class="btn btn-primary cf-cta">Assinar Anual</a>
+                    </div>
                   </article>
 
-                  <article class="price-card" id="plano-vitalicio" data-plan="vitalicio" role="group" aria-label="Plano Vitalício">
-                    <h3>Vitalício</h3>
-                    <p class="desc">Pague uma vez e tenha acesso Pro.</p>
-                    <div class="price">R$ 39,90 <small>/único</small></div>
-                    <ul>
-                      <li>Tudo do Pro</li>
-                      <li>Pagamento único</li>
-                      <li>Sem mensalidade</li>
-                      <li>Acesso vitalício ao Pro</li>
-                      <li>Quem já comprou mantém o acesso</li>
-                    </ul>
-                    <a href="comprar.html?plano=vitalicio" class="btn btn-secondary">Comprar Vitalício</a>
+                  <article class="cf-card " data-plan="vitalicio" data-index="3" id="plano-vitalicio" role="group" aria-label="Plano Vitalício">
+                    <div class="cf-card-inner">
+                      
+                      <p class="cf-plan-label">Vitalício</p>
+                      <p class="cf-desc">Pague uma vez e tenha acesso Pro.</p>
+                      <div class="cf-price">R$ 39,90 <small>/único</small></div>
+                      <div class="cf-divider" aria-hidden="true"></div>
+                      <ul class="cf-list"><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Tudo do Pro</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Pagamento único</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Sem mensalidade</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Acesso vitalício ao Pro</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Quem já comprou mantém o acesso</span></li></ul>
+                      <a href="comprar.html?plano=vitalicio" class="btn btn-secondary cf-cta">Comprar Vitalício</a>
+                    </div>
                   </article>
-                </div>
               </div>
             </div>
           </div>
-
-          <button type="button" class="plan-nav next" aria-label="Próximo plano" data-plan-next>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          <button type="button" class="cf-nav cf-next" aria-label="Próximo plano" data-cf-next>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </button>
         </div>
-
-        <div class="plan-dots reveal" aria-label="Posição do carrossel">
-          <button type="button" class="plan-dot" data-plan-dot="0" aria-label="Ver plano Grátis" aria-selected="false"></button>
-          <button type="button" class="plan-dot" data-plan-dot="1" aria-label="Ver plano Mensal" aria-selected="false"></button>
-          <button type="button" class="plan-dot" data-plan-dot="2" aria-label="Ver plano Anual" aria-selected="true"></button>
-          <button type="button" class="plan-dot" data-plan-dot="3" aria-label="Ver plano Vitalício" aria-selected="false"></button>
-        </div>
-        <p class="plan-swipe-hint reveal">Arraste para o lado para ver todos os planos</p>
-
-        <div style="margin-top:20px" class="compare reveal" aria-label="Comparação de planos">
+        <div class="cf-dots reveal" aria-label="Posição do carrossel"><button type="button" class="cf-dot" data-plan-dot="0" aria-label="Ver plano Grátis" aria-selected="false"></button><button type="button" class="cf-dot" data-plan-dot="1" aria-label="Ver plano Mensal" aria-selected="false"></button><button type="button" class="cf-dot" data-plan-dot="2" aria-label="Ver plano Anual" aria-selected="true"></button><button type="button" class="cf-dot" data-plan-dot="3" aria-label="Ver plano Vitalício" aria-selected="false"></button></div>
+        <p class="cf-swipe-hint reveal">Arraste para o lado para ver todos os planos</p>
+        <div style="margin-top:28px" class="compare reveal" aria-label="Comparação de planos">
           <table>
             <thead>
               <tr><th>Recurso</th><th>Grátis Web</th><th>Mensal</th><th>Anual</th><th>Vitalício</th></tr>
@@ -542,25 +855,43 @@
       </div>
     </section>
 
-    <section id="faq">
+    <section id="faq" class="fx-section">
       <div class="container">
         <div class="section-head reveal">
           <span class="pill">FAQ</span>
           <h2>Perguntas frequentes</h2>
         </div>
         <div class="faq">
-          <details class="reveal"><summary>O que muda no plano grátis da web?</summary><p>Na web, o plano grátis permite começar com limites: até 75 transações/mês, 1 conta/carteira e recursos básicos. Exportação, relatórios avançados e IA avançada ficam no Pro.</p></details>
-          <details class="reveal"><summary>Quem já comprou o vitalício antigo perde acesso?</summary><p>Não. Quem já comprou mantém o acesso conforme o plano adquirido (grandfathering).</p></details>
-          <details class="reveal"><summary>Posso começar grátis e fazer upgrade depois?</summary><p>Sim. Você cria a conta, usa o plano grátis e faz upgrade quando quiser.</p></details>
-          <details class="reveal"><summary>O app vai ficar lento com as novidades?</summary><p>Não é o objetivo. As mudanças são planejadas para manter simplicidade e melhorar performance, carregando recursos avançados sob demanda.</p></details>
-          <details class="reveal"><summary>Meus dados ficam seguros?</summary><p>Seus dados ficam na sua conta, com autenticação e comunicação segura. Você controla seu acesso e pode gerenciar sua conta.</p></details>
+          <details class="reveal fx-reveal"><summary>O que muda no plano grátis da web?</summary><p>Na web, o plano grátis permite começar com limites: até 75 transações/mês, 1 conta/carteira e recursos básicos. Exportação, relatórios avançados e IA avançada ficam no Pro.</p></details>
+          <details class="reveal fx-reveal"><summary>Quem já comprou o vitalício antigo perde acesso?</summary><p>Não. Quem já comprou mantém o acesso conforme o plano adquirido (grandfathering).</p></details>
+          <details class="reveal fx-reveal"><summary>Posso começar grátis e fazer upgrade depois?</summary><p>Sim. Você cria a conta, usa o plano grátis e faz upgrade quando quiser.</p></details>
+          <details class="reveal fx-reveal"><summary>O app vai ficar lento com as novidades?</summary><p>Não é o objetivo. As mudanças são planejadas para manter simplicidade e melhorar performance, carregando recursos avançados sob demanda.</p></details>
+          <details class="reveal fx-reveal"><summary>Meus dados ficam seguros?</summary><p>Seus dados ficam na sua conta, com autenticação e comunicação segura. Você controla seu acesso e pode gerenciar sua conta.</p></details>
         </div>
       </div>
     </section>
 
     <section class="cta">
       <div class="container">
-        <div class="cta-box reveal">
+        <div class="fx-sim reveal fx-reveal" id="fxSim">
+          <div class="fx-sim-copy">
+            <span class="pill">Simulador rápido</span>
+            <h2>Simule sua reserva</h2>
+            <p>Escolha quanto guardar por mês e veja em quanto tempo você completa o valor que falta na meta de exemplo (R$ 1.400).</p>
+          </div>
+          <div class="fx-sim-card">
+            <label class="fx-sim-label" for="fxSimRange">Guardando por mês</label>
+            <div class="fx-sim-value"><span id="fxSimMonth">R$ 200</span><small>/mês</small></div>
+            <input id="fxSimRange" class="fx-sim-range" type="range" min="50" max="1000" step="50" value="200">
+            <div class="fx-sim-result">
+              <div><small>Faltam para a meta</small><strong>R$ 1.400</strong></div>
+              <div><small>Tempo estimado</small><strong id="fxSimTime">7 meses</strong></div>
+            </div>
+            <p class="fx-sim-note">Simulação ilustrativa. Ajuste o valor para ver o resultado.</p>
+          </div>
+        </div>
+
+        <div class="cta-box reveal fx-reveal fx-cta-box">
           <div>
             <h2>Pronto para organizar suas finanças com mais clareza?</h2>
             <p>Comece grátis na web, teste sem cadastro ou escolha um plano Pro para desbloquear todo o potencial do FinanceFlow.</p>
@@ -574,7 +905,7 @@
     </section>
   </main>
 
-  <footer>
+  <footer class="fx-footer">
     <div class="container foot">
       <div>© <span id="year"></span> FinanceFlow. Todos os direitos reservados.</div>
       <div style="display:flex;gap:14px;flex-wrap:wrap">
@@ -591,209 +922,478 @@
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
 
+  <script id="fx-3d-js">
+    (function(){
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Scroll reveal
+      const revealEls = Array.from(document.querySelectorAll('.fx-reveal, .reveal'));
+      revealEls.forEach((el, i) => { if (!el.style.getPropertyValue('--fx-delay')) el.style.setProperty('--fx-delay', ((i % 6) * 60) + 'ms'); });
+      if (!reduce && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              // progress bars
+              entry.target.querySelectorAll?.('.fx-progress-bar[data-progress]').forEach(bar => {
+                bar.style.width = bar.getAttribute('data-progress') + '%';
+              });
+              if (entry.target.classList && entry.target.classList.contains('fx-progress-bar')) {
+                entry.target.style.width = entry.target.getAttribute('data-progress') + '%';
+              }
+              // count up
+              entry.target.querySelectorAll?.('.fx-count[data-count]').forEach(runCount);
+              if (entry.target.classList && entry.target.classList.contains('fx-count')) runCount(entry.target);
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => io.observe(el));
+        // also observe standalone counters/progress bars
+        document.querySelectorAll('.fx-progress-bar[data-progress], .fx-count[data-count]').forEach(el => io.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-in'));
+        document.querySelectorAll('.fx-progress-bar[data-progress]').forEach(bar => { bar.style.width = bar.getAttribute('data-progress') + '%'; });
+      }
+
+      function runCount(el){
+        if (!el || el.dataset.done) return;
+        el.dataset.done = '1';
+        const target = Number(el.getAttribute('data-count') || '0');
+        const prefix = el.getAttribute('data-prefix') || '';
+        const suffix = el.getAttribute('data-suffix') || '';
+        if (reduce) { el.textContent = prefix + target.toLocaleString('pt-BR') + suffix; return; }
+        const dur = 1400;
+        const start = performance.now();
+        function tick(now){
+          const p = Math.min(1, (now - start) / dur);
+          const ease = 1 - Math.pow(1 - p, 3);
+          const val = Math.round(target * ease);
+          el.textContent = prefix + val.toLocaleString('pt-BR') + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // Hero mouse parallax
+      const stage = document.getElementById('fxHeroStage');
+      const perspective = stage ? stage.querySelector('.fx-stage-perspective') : null;
+      const layers = stage ? Array.from(stage.querySelectorAll('[data-depth]')) : [];
+      if (stage && perspective && !reduce) {
+        let raf = null;
+        let targetX = 0, targetY = 0, curX = 0, curY = 0;
+        function onMove(e){
+          const r = stage.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          targetX = x; targetY = y;
+          if (!raf) raf = requestAnimationFrame(animate);
+        }
+        function animate(){
+          raf = null;
+          curX += (targetX - curX) * 0.08;
+          curY += (targetY - curY) * 0.08;
+          perspective.style.transform = 'rotateY(' + (curX * 4) + 'deg) rotateX(' + (-curY * 3) + 'deg)';
+          layers.forEach(layer => {
+            const d = parseFloat(layer.getAttribute('data-depth') || '0.05');
+            const tx = curX * d * 90;
+            const ty = curY * d * 70;
+            layer.style.translate = tx + 'px ' + ty + 'px';
+          });
+          if (Math.abs(targetX-curX) > 0.001 || Math.abs(targetY-curY) > 0.001) raf = requestAnimationFrame(animate);
+        }
+        function reset(){
+          targetX = 0; targetY = 0;
+          if (!raf) raf = requestAnimationFrame(animate);
+        }
+        stage.addEventListener('mousemove', onMove);
+        stage.addEventListener('mouseleave', reset);
+      }
+
+      // Tilt cards
+      if (!reduce) {
+        const tiltCards = Array.from(document.querySelectorAll('.fx-tilt-card'));
+        tiltCards.forEach(card => {
+          let raf = null;
+          function move(e){
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width;
+            const y = (e.clientY - r.top) / r.height;
+            const rx = (0.5 - y) * 5;
+            const ry = (x - 0.5) * 6;
+            if (raf) cancelAnimationFrame(raf);
+            raf = requestAnimationFrame(() => {
+              card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
+            });
+          }
+          function leave(){
+            if (raf) cancelAnimationFrame(raf);
+            card.style.transform = '';
+          }
+          card.addEventListener('mousemove', move);
+          card.addEventListener('mouseleave', leave);
+          card.addEventListener('blur', leave, true);
+        });
+      }
+    })();
+  </script>
+
+  <script id="cf-carousel-js">
     (function () {
-      const viewport = document.getElementById('plan-viewport');
-      const track = document.getElementById('plan-track');
-      if (!viewport || !track) return;
-      const cards = Array.from(track.querySelectorAll('[data-plan]'));
+      const root = document.querySelector('.cf-carousel');
+      if (!root) return;
+      const viewport = root.querySelector('[data-cf-viewport]');
+      const track = root.querySelector('[data-cf-track]');
+      const cards = Array.from(root.querySelectorAll('[data-plan]'));
       const tabs = Array.from(document.querySelectorAll('[data-plan-target]'));
       const dots = Array.from(document.querySelectorAll('[data-plan-dot]'));
-      const prev = document.querySelector('[data-plan-prev]');
-      const next = document.querySelector('[data-plan-next]');
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const prev = root.querySelector('[data-cf-prev]');
+      const next = root.querySelector('[data-cf-next]');
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!viewport || !track || cards.length === 0) return;
+
       let index = Math.max(0, cards.findIndex(c => c.dataset.plan === 'anual'));
-      let timer = null;
-      let programmatic = false;
-      let releaseTimer = null;
+      if (index < 0) index = 0;
 
-      function clamp(i) { return Math.max(0, Math.min(cards.length - 1, i)); }
+      function clamp(i){ return Math.max(0, Math.min(cards.length - 1, i)); }
 
-      function releaseProgrammatic() {
-        programmatic = false;
-        window.clearTimeout(releaseTimer);
-        releaseTimer = null;
-      }
+      function layout(){
+        const w = window.innerWidth;
+        const isMobile = w <= 700;
+        const isSmall = w <= 420;
+        const spread = isSmall ? 108 : (isMobile ? 124 : 200);
+        const depthStep = isSmall ? 110 : (isMobile ? 130 : 175);
+        const rot = isSmall ? 22 : (isMobile ? 24 : 28);
+        const sideScaleDrop = isSmall ? 0.10 : 0.12;
+        const farScaleDrop = isSmall ? 0.18 : 0.20;
 
-      function markProgrammatic() {
-        programmatic = true;
-        window.clearTimeout(releaseTimer);
-        releaseTimer = window.setTimeout(() => { releaseProgrammatic(); }, 700);
-      }
+        cards.forEach((card, i) => {
+          const offset = i - index;
+          const abs = Math.abs(offset);
+          const sign = offset < 0 ? -1 : 1;
 
-      function updateUI(i, opts) {
-        index = clamp(i);
-        tabs.forEach((tab) => {
-          const on = cards[index] && tab.dataset.planTarget === cards[index].dataset.plan;
-          tab.setAttribute('aria-selected', on ? 'true' : 'false');
-          tab.tabIndex = on ? 0 : -1;
-          if (on && opts && opts.focusTab) tab.focus({ preventScroll: true });
+          let tx = 0, ty = 0, tz = 60, ry = 0, rz = 0, sc = 1, op = 1, z = 40;
+
+          let blur = 0;
+          if (offset === 0) {
+            tx = 0; ty = -14; tz = 0; ry = 0; rz = 0; sc = 1; op = 1; z = 40; blur = 0;
+          } else if (abs === 1) {
+            tx = sign * spread;
+            ty = 18;
+            tz = -depthStep;
+            ry = -sign * rot;
+            rz = -sign * 2.5;
+            sc = 1 - sideScaleDrop;
+            op = 0.88;
+            z = 30 - abs;
+            blur = 2.2;
+          } else {
+            const far = abs - 1; // 1 for second-far, 2 for third...
+            tx = sign * (spread * (1.55 + far * 0.55));
+            ty = 28 + far * 6;
+            tz = -depthStep * (1.7 + far * 0.55);
+            ry = -sign * (rot + 2 + far * 3);
+            rz = -sign * (4 + far * 1.5);
+            sc = 1 - farScaleDrop - far * 0.05;
+            op = (isMobile ? 0.20 : 0.48) - far * 0.10;
+            z = 10 - far;
+            blur = 4.8 + far * 1.8;
+          }
+
+          const t = (offset === 0)
+            ? 'translateX(' + Math.round(tx) + 'px) translateY(' + Math.round(ty) + 'px)'
+            : 'translateX(' + Math.round(tx) + 'px) translateY(' + Math.round(ty) + 'px) translateZ(' + Math.round(tz) + 'px) rotateY(' + ry + 'deg) rotateZ(' + rz + 'deg) scale(' + sc + ')';
+          card.style.transform = t;
+          card.style.willChange = offset === 0 ? 'auto' : 'transform, opacity, filter';
+          card.style.zIndex = String(z);
+          card.style.opacity = String(op);
+          card.style.filter = (offset === 0) ? 'none' : (blur > 0 ? 'blur(' + blur + 'px) saturate(' + (1 - abs * 0.08).toFixed(2) + ')' : 'none');
+          card.classList.toggle('is-active', offset === 0);
+          card.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
+          card.tabIndex = offset === 0 ? 0 : -1;
+          const cta = card.querySelector('.cf-cta');
+          if (cta) cta.tabIndex = offset === 0 ? 0 : -1;
         });
-        dots.forEach((dot, dIdx) => {
-          const on = dIdx === index;
-          dot.setAttribute('aria-selected', on ? 'true' : 'false');
-          dot.tabIndex = -1;
+
+        tabs.forEach(t => {
+          const on = t.dataset.planTarget === cards[index].dataset.plan;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
         });
-        cards.forEach((card, cIdx) => card.classList.toggle('is-active', cIdx === index));
+        dots.forEach((d, i) => d.setAttribute('aria-selected', i === index ? 'true' : 'false'));
         if (prev) prev.disabled = index === 0;
         if (next) next.disabled = index === cards.length - 1;
       }
 
-      function scrollToIndex(i, behavior) {
-        const target = clamp(i);
-        const card = cards[target];
-        if (!card) return;
-        const left = card.offsetLeft - (viewport.clientWidth - card.offsetWidth) / 2;
-        markProgrammatic();
-        viewport.scrollTo({ left: Math.max(0, left), behavior: behavior || (reduce ? 'auto' : 'smooth') });
-        updateUI(target);
+      function goTo(i, userInitiated){
+        const ni = clamp(i);
+        if (ni === index) { layout(); return; }
+        index = ni;
+        layout();
+        if (userInitiated) pauseAuto(5000);
       }
 
-      function nearestIndex() {
-        const center = viewport.scrollLeft + viewport.clientWidth / 2;
-        let best = 0;
-        let bestDist = Infinity;
-        cards.forEach((card, i) => {
-          const c = card.offsetLeft + card.offsetWidth / 2;
-          const d = Math.abs(c - center);
-          if (d < bestDist) { bestDist = d; best = i; }
+      tabs.forEach(t => t.addEventListener('click', () => {
+        const i = cards.findIndex(c => c.dataset.plan === t.dataset.planTarget);
+        if (i >= 0) goTo(i, true);
+      }));
+      dots.forEach(d => d.addEventListener('click', () => goTo(Number(d.dataset.planDot || 0), true)));
+      if (prev) prev.addEventListener('click', () => goTo(index - 1, true));
+      if (next) next.addEventListener('click', () => goTo(index + 1, true));
+
+      cards.forEach((card, i) => {
+        card.addEventListener('click', (e) => {
+          if (i !== index) {
+            const link = e.target.closest('a');
+            if (link) e.preventDefault();
+            goTo(i, true);
+          }
         });
-        return best;
-      }
-
-      function sync() {
-        if (programmatic) return;
-        updateUI(nearestIndex());
-      }
-
-      tabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const i = cards.findIndex(c => c.dataset.plan === tab.dataset.planTarget);
-          if (i >= 0) scrollToIndex(i);
-          pauseAuto(8000);
-        });
-        tab.addEventListener('keydown', (e) => {
-          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-          e.preventDefault();
-          const dir = e.key === 'ArrowRight' ? 1 : -1;
-          const i = cards.findIndex(c => c.dataset.plan === tab.dataset.planTarget);
-          const nextIndex = clamp(i + dir);
-          scrollToIndex(nextIndex);
-          const nextTab = tabs.find(t => t.dataset.planTarget === cards[nextIndex].dataset.plan);
-          if (nextTab) nextTab.focus({ preventScroll: true });
-          pauseAuto(8000);
+        card.addEventListener('keydown', (e) => {
+          if (i !== index) return;
+          if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1, true); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(index - 1, true); }
         });
       });
-
-      dots.forEach((dot) => {
-        dot.addEventListener('click', () => { scrollToIndex(Number(dot.dataset.planDot) || 0); pauseAuto(8000); });
-      });
-
-      if (prev) prev.addEventListener('click', () => { scrollToIndex(index - 1); pauseAuto(8000); });
-      if (next) next.addEventListener('click', () => { scrollToIndex(index + 1); pauseAuto(8000); });
 
       viewport.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') { e.preventDefault(); scrollToIndex(index + 1); pauseAuto(8000); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); scrollToIndex(index - 1); pauseAuto(8000); }
+        if (e.target.closest('[data-plan]')) return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1, true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(index - 1, true); }
       });
 
-      const floats = Array.from(document.querySelectorAll('[data-plan-float]'));
-      function parallax() {
-        if (reduce || !floats.length) return;
-        const max = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
-        const p = viewport.scrollLeft / max;
-        floats.forEach((el) => {
-          const depth = parseFloat(el.dataset.planFloat) || 10;
-          const x = (p - 0.5) * depth;
-          el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0px,0px)';
-        });
-      }
+      // Drag / swipe
+      let dragging = false;
+      let startX = 0;
+      let deltaX = 0;
+      let pointerId = null;
+      let dragMoved = false;
 
-      let scrollTimer = null;
-      viewport.addEventListener('scroll', () => {
-        parallax();
-        if (programmatic) {
-          window.clearTimeout(releaseTimer);
-          releaseTimer = window.setTimeout(() => { releaseProgrammatic(); }, 180);
-          return;
-        }
-        window.clearTimeout(scrollTimer);
-        scrollTimer = window.setTimeout(() => {
-          const i = nearestIndex();
-          if (i !== index) updateUI(i);
-          if (initialized) pauseAuto(5000);
-        }, 90);
-      }, { passive: true });
-      if ('onscrollend' in window) {
-        viewport.addEventListener('scrollend', () => {
-          if (programmatic) {
-            releaseProgrammatic();
-            updateUI(index);
-          } else {
-            const i = nearestIndex();
-            if (i !== index) updateUI(i);
-          }
-          parallax();
-        });
+      function onDown(e){
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.target.closest('.cf-nav') || e.target.closest('.cf-dot') || e.target.closest('.plan-tab')) return;
+        const activeCard = cards[index];
+        if (activeCard && activeCard.contains(e.target) && e.target.closest('a, button, input, select, textarea')) return;
+        dragging = true; dragMoved = false; startX = e.clientX; deltaX = 0; pointerId = e.pointerId;
+        viewport.classList.add('is-dragging');
+        try { viewport.setPointerCapture(e.pointerId); } catch(_){}
+        pauseAuto(8000);
       }
+      function onMove(e){
+        if (!dragging) return;
+        deltaX = e.clientX - startX;
+        if (Math.abs(deltaX) > 8) dragMoved = true;
+      }
+      function onUp(e){
+        if (!dragging) return;
+        dragging = false;
+        viewport.classList.remove('is-dragging');
+        try { if (pointerId != null) viewport.releasePointerCapture(pointerId); } catch(_){}
+        const threshold = 40;
+        if (deltaX <= -threshold) goTo(index + 1, true);
+        else if (deltaX >= threshold) goTo(index - 1, true);
+        deltaX = 0; pointerId = null;
+      }
+      viewport.addEventListener('pointerdown', onDown);
+      viewport.addEventListener('pointermove', onMove);
+      viewport.addEventListener('pointerup', onUp);
+      viewport.addEventListener('pointercancel', onUp);
+      viewport.addEventListener('pointerleave', (e)=>{ if(dragging) onUp(e); });
+      viewport.addEventListener('click', (e) => { dragMoved = false; }, true);
 
-      let pauseTimer = null;
+      // Autoplay
+      let timer = null;
       let hoverHeld = false;
       let focusHeld = false;
-      let initialized = false;
-      function stopAuto() { if (timer) { window.clearInterval(timer); timer = null; } }
-      function startAuto() {
-        if (reduce || hoverHeld || focusHeld || pauseTimer || timer) return;
-        timer = window.setInterval(() => {
-          const nextIndex = index >= cards.length - 1 ? 0 : index + 1;
-          scrollToIndex(nextIndex);
-        }, 4200);
-      }
-      function pauseAuto(ms) {
+      let pauseT = null;
+      function stopAuto(){ if (timer) { window.clearInterval(timer); timer = null; } }
+      function startAuto(){
+        if (reduce) return;
         stopAuto();
-        if (pauseTimer) { window.clearTimeout(pauseTimer); pauseTimer = null; }
-        pauseTimer = window.setTimeout(() => { pauseTimer = null; startAuto(); }, ms || 6000);
+        timer = window.setInterval(() => {
+          if (hoverHeld || focusHeld || document.hidden) return;
+          const nextI = index < cards.length - 1 ? index + 1 : 0;
+          index = nextI;
+          layout();
+        }, 3400);
       }
-
-      const carousel = document.querySelector('.plan-carousel');
-      (carousel || viewport).addEventListener('mouseenter', () => { hoverHeld = true; stopAuto(); if (pauseTimer) { window.clearTimeout(pauseTimer); pauseTimer = null; } }, { passive: true });
-      (carousel || viewport).addEventListener('mouseleave', (e) => {
-        const nextEl = e.relatedTarget;
-        if (nextEl && (carousel || viewport).contains(nextEl)) return;
-        hoverHeld = false;
-        startAuto();
-      });
-      (carousel || viewport).addEventListener('focusin', () => { focusHeld = true; stopAuto(); if (pauseTimer) { window.clearTimeout(pauseTimer); pauseTimer = null; } });
-      (carousel || viewport).addEventListener('focusout', (e) => {
-        const nextEl = e.relatedTarget;
-        if (nextEl && (carousel || viewport).contains(nextEl)) return;
-        focusHeld = false;
-        startAuto();
-      });
-      (carousel || viewport).addEventListener('touchstart', () => { stopAuto(); if (pauseTimer) { window.clearTimeout(pauseTimer); pauseTimer = null; } }, { passive: true });
-      (carousel || viewport).addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { stopAuto(); if (pauseTimer) { window.clearTimeout(pauseTimer); pauseTimer = null; } } });
-      viewport.addEventListener('touchend', () => pauseAuto(8000), { passive: true });
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) stopAuto();
-        else startAuto();
-      });
-
-      function setInitial() {
-        const initial = Math.max(0, cards.findIndex(c => c.dataset.plan === 'anual'));
-        scrollToIndex(initial, 'auto');
-        window.setTimeout(() => { programmatic = false; updateUI(initial); parallax(); initialized = true; }, 180);
+      function pauseAuto(ms){
+        stopAuto();
+        if (reduce) return;
+        window.clearTimeout(pauseT);
+        pauseT = window.setTimeout(() => { if (!hoverHeld && !focusHeld && !document.hidden) startAuto(); }, ms);
       }
+      root.addEventListener('mouseenter', () => { hoverHeld = true; stopAuto(); });
+      root.addEventListener('mouseleave', () => { hoverHeld = false; if (!focusHeld) pauseAuto(900); });
+      root.addEventListener('focusin', () => { focusHeld = true; stopAuto(); });
+      root.addEventListener('focusout', () => { window.setTimeout(() => { focusHeld = root.contains(document.activeElement); if (!focusHeld) pauseAuto(900); }, 0); });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stopAuto(); else if (!hoverHeld && !focusHeld) pauseAuto(700); });
 
-      if (document.readyState === 'complete') {
-        setInitial();
-        startAuto();
-      } else {
-        window.addEventListener('load', () => { setInitial(); startAuto(); }, { once: true });
-      }
-      window.addEventListener('resize', () => { scrollToIndex(index, 'auto'); parallax(); });
+      let rT = null;
+      window.addEventListener('resize', () => { window.clearTimeout(rT); rT = window.setTimeout(layout, 80); });
+
+      layout();
+      window.__planCarousel = { goTo: (i)=>goTo(i,true), getIndex: ()=>index, count: cards.length };
+      try { startAuto(); } catch(_) {}
     })();
+
   </script>
 <script src="ff-settings.js" defer></script>
+
+<script id="fx-phone-power-js">
+(function(){
+  var btn = document.getElementById('fxPhonePower');
+  var phone = document.querySelector('.fx-phone');
+  var hint = document.getElementById('fxPowerHint');
+  if(!btn || !phone) return;
+  var off = false;
+  function setState(next){
+    off = next;
+    phone.classList.toggle('is-off', off);
+    btn.setAttribute('aria-pressed', String(!off));
+    btn.setAttribute('aria-label', off ? 'Ligar a tela' : 'Desligar a tela');
+    if(hint){
+      var t = hint.querySelector('.fx-power-hint-text');
+      if(t) t.textContent = off ? 'Ligar' : 'Clique aqui';
+    }
+  }
+  btn.addEventListener('pointerdown', function(){ btn.classList.add('is-pressing'); });
+  btn.addEventListener('pointerup', function(){ btn.classList.remove('is-pressing'); });
+  btn.addEventListener('pointerleave', function(){ btn.classList.remove('is-pressing'); });
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    btn.classList.add('is-pressing');
+    setTimeout(function(){ btn.classList.remove('is-pressing'); }, 140);
+    setState(!off);
+  });
+  // allow clicking the dark screen to turn back on
+  var screen = document.getElementById('fxPhoneScreen');
+  if(screen){
+    screen.addEventListener('click', function(){
+      if(off) setState(false);
+    });
+  }
+})();
+</script>
+
+<script id="fx-phone-app-js">
+(function(){
+  var screen = document.getElementById('fxPhoneScreen');
+  var phone = document.querySelector('.fx-phone');
+  if(!screen || !phone) return;
+  var tabs = Array.prototype.slice.call(screen.querySelectorAll('[data-phone-tab]'));
+  var views = Array.prototype.slice.call(screen.querySelectorAll('[data-phone-view]'));
+  var subtitle = document.getElementById('fxPhoneSubtitle');
+  var gate = document.getElementById('fxPhoneGate');
+  var gateMsg = document.getElementById('fxPhoneGateMsg');
+  var gateClose = document.getElementById('fxPhoneGateClose');
+  var labels = {home:'Visão geral', tx:'Transações', metas:'Metas', carteira:'Carteira'};
+
+  function showTab(name){
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-phone-tab') === name;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-pressed', String(on));
+    });
+    views.forEach(function(v){ v.classList.toggle('is-active', v.getAttribute('data-phone-view') === name); });
+    if(subtitle) subtitle.textContent = labels[name] || 'FinanceFlow';
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      if(phone.classList.contains('is-off')) return;
+      showTab(t.getAttribute('data-phone-tab'));
+    });
+  });
+
+  function openGate(kind){
+    if(phone.classList.contains('is-off')) return;
+    if(gateMsg){
+      gateMsg.textContent = kind === 'despesa'
+        ? 'Para adicionar uma nova despesa, crie uma conta grátis no FinanceFlow.'
+        : 'Para adicionar uma nova receita, crie uma conta grátis no FinanceFlow.';
+    }
+    if(gate){ gate.classList.add('is-open'); gate.setAttribute('aria-hidden','false'); }
+  }
+  function closeGate(){
+    if(gate){ gate.classList.remove('is-open'); gate.setAttribute('aria-hidden','true'); }
+  }
+  screen.querySelectorAll('[data-phone-add]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      openGate(btn.getAttribute('data-phone-add'));
+    });
+  });
+  if(gateClose) gateClose.addEventListener('click', function(e){ e.preventDefault(); closeGate(); });
+  if(gate) gate.addEventListener('click', function(e){ if(e.target === gate) closeGate(); });
+
+  // when phone is turned off, also close gate
+  var power = document.getElementById('fxPhonePower');
+  if(power){
+    power.addEventListener('click', function(){ setTimeout(function(){ if(phone.classList.contains('is-off')) closeGate(); }, 0); });
+  }
+})();
+</script>
+
+<script id="fx-badges-js">
+(function(){
+  var data = {
+    insight: [
+      'Gastos com delivery caíram 18%.',
+      'Você gastou menos que na semana passada.',
+      'Dica: categorize despesas para ver onde dá para economizar.'
+    ],
+    safe: [
+      'Sincronizado na sua conta.',
+      'Seus dados ficam salvos na sua conta.',
+      'Acesse pelo web e continue de onde parou.'
+    ],
+    meta: [
+      'Reserva 72% concluída.',
+      'Faltam R$ 1.400 para sua meta.',
+      'Você está mais perto da sua reserva.'
+    ],
+    receita: [
+      '+ R$ 3.200 este mês.',
+      'Receitas do mês: R$ 7.200.',
+      'Saldo disponível: R$ 4.280,00.'
+    ]
+  };
+  document.querySelectorAll('[data-badge-rotator]').forEach(function(btn){
+    var key = btn.getAttribute('data-badge-rotator');
+    var msgs = data[key] || [];
+    var i = 0;
+    var msgEl = btn.querySelector('.fx-badge-msg');
+    btn.addEventListener('click', function(){
+      if(!msgs.length || !msgEl) return;
+      i = (i + 1) % msgs.length;
+      msgEl.style.opacity = '0';
+      setTimeout(function(){ msgEl.textContent = msgs[i]; msgEl.style.opacity = '1'; }, 120);
+    });
+  });
+})();
+</script>
+
+<script id="fx-sim-js">
+(function(){
+  var range = document.getElementById('fxSimRange');
+  var month = document.getElementById('fxSimMonth');
+  var time = document.getElementById('fxSimTime');
+  if(!range || !month || !time) return;
+  var missing = 1400;
+  function fmt(v){ return 'R$ ' + Number(v).toLocaleString('pt-BR'); }
+  function calc(){
+    var v = Number(range.value || 0);
+    month.textContent = fmt(v);
+    var months = Math.max(1, Math.ceil(missing / Math.max(1,v)));
+    time.textContent = months + (months === 1 ? ' mês' : ' meses');
+  }
+  range.addEventListener('input', calc);
+  calc();
+})();
+</script>
 </body>
 </html>
