@@ -180,7 +180,7 @@
   function validateEmail(input) {
     const value = input.value.trim();
     if (!value) return 'Informe seu e-mail.';
-    if (!emailPattern.test(value)) return 'Digite um e-mail válido, como voce@exemplo.com.';
+    if (!emailPattern.test(value)) return 'Digite um e-mail válido, como você@exemplo.com.';
     return '';
   }
 

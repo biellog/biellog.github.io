@@ -1,4 +1,4 @@
-﻿/* ff-dashboard.css - Dashboard polish layer */
+/* ff-dashboard.css - Dashboard polish layer */
 :root {
   --ff-card-radius: 20px;
   --ff-card-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(51,85,136,.12);
@@ -93,8 +93,7 @@ header h1 {
 }
 
 /* Month selector */
-button[aria-label="Mês anterior"], button[aria-label="Próximo mês"],
-button[aria-label="MǦs anterior"], button[aria-label="Pr��ximo mǦs"] {
+button[aria-label="Mês anterior"], button[aria-label="Próximo mês"] {
   border-radius: 12px !important;
 }
 
