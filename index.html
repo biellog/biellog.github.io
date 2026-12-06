@@ -108,10 +108,47 @@
     .check-list li{display:flex;gap:10px;align-items:flex-start;font-size:.93rem}
     .check{width:22px;height:22px;border-radius:7px;background:rgba(31,143,95,.12);color:var(--ok);display:grid;place-items:center;flex-shrink:0;margin-top:1px}
     .check.no{background:rgba(180,83,9,.1);color:var(--warn)}
-    .pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-    .price-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;position:relative;display:flex;flex-direction:column}
-    .price-card.featured{border-color:color-mix(in srgb, var(--brand) 35%, var(--line));box-shadow:0 24px 50px rgba(40,69,114,.14);transform:translateY(-4px)}
-    .price-card .badge{position:absolute;top:14px;right:14px;padding:5px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-size:.7rem;font-weight:800}
+    /* Plans carousel */
+    .plan-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 auto 20px;max-width:760px}
+    .plan-tab{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:10px 16px;border-radius:999px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .18s ease,box-shadow .2s ease;white-space:nowrap}
+    .plan-tab:hover{transform:translateY(-1px);color:var(--text);border-color:color-mix(in srgb,var(--brand) 28%,var(--line))}
+    .plan-tab:focus-visible,.plan-nav:focus-visible,.plan-dot:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 35%, transparent);outline-offset:2px}
+    .plan-tab[aria-selected="true"]{background:linear-gradient(135deg,var(--brand),var(--brand-2) 55%,var(--brand-3));color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(40,69,114,.22)}
+    .plan-tab .tab-hint{display:block;font-size:.68rem;font-weight:600;opacity:.85;line-height:1.2;margin-top:2px}
+    .plan-carousel{position:relative}
+    .plan-stage{position:relative;border-radius:30px;padding:22px 18px 14px;background:
+      radial-gradient(ellipse 55% 60% at 12% 18%, rgba(118,227,193,.42), transparent 62%),
+      radial-gradient(ellipse 45% 55% at 88% 22%, rgba(129,167,255,.34), transparent 60%),
+      radial-gradient(ellipse 45% 55% at 55% 92%, rgba(255,214,140,.34), transparent 62%),
+      linear-gradient(135deg, #ecf5ff 0%, #eefcf8 42%, #f6f2ff 100%);
+      border:1px solid color-mix(in srgb, var(--brand) 14%, var(--line));box-shadow:0 20px 56px rgba(40,69,114,.10), inset 0 1px 0 rgba(255,255,255,.9);overflow:hidden;isolation:isolate}
+    .plan-stage::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 180deg at 50% 50%, rgba(118,227,193,.10), rgba(129,167,255,.10), rgba(255,214,140,.12), rgba(118,227,193,.10));animation:planGlow 14s linear infinite;pointer-events:none;z-index:0}
+    .plan-stage::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(40,69,114,.06) 1px, transparent 1px);background-size:22px 22px;opacity:.45;pointer-events:none;z-index:0}
+    @keyframes planGlow{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+    .plan-floats{position:absolute;inset:0;z-index:0;pointer-events:none}
+    .plan-float{position:absolute;display:block;line-height:0;filter:drop-shadow(0 8px 18px rgba(40,69,114,.12));will-change:transform;transform:translate3d(var(--px,0px),0,0);transition:transform .25s ease-out;opacity:.82}
+    .plan-float-inner{display:block;animation:planBob 6.5s ease-in-out infinite;transform-origin:center}
+    .plan-float.f2 .plan-float-inner{animation-name:planBobB;animation-duration:7.5s;animation-delay:-1.2s}
+    .plan-float.f3 .plan-float-inner{animation-name:planBobC;animation-duration:8.5s;animation-delay:-2.4s}
+    .plan-float.f4 .plan-float-inner{animation-name:planBobB;animation-duration:6.8s;animation-delay:-.8s}
+    .plan-float.f5 .plan-float-inner{animation-name:planBobC;animation-duration:7.8s;animation-delay:-3.2s}
+    .plan-float.f6 .plan-float-inner{animation-name:planBob;animation-duration:9s;animation-delay:-4s}
+    @keyframes planBob{0%,100%{transform:translate3d(0,0,0) rotate(-6deg)}50%{transform:translate3d(0,-14px,0) rotate(6deg)}}
+    @keyframes planBobB{0%,100%{transform:translate3d(0,0,0) rotate(8deg) scale(1)}50%{transform:translate3d(-8px,-12px,0) rotate(-5deg) scale(1.04)}}
+    @keyframes planBobC{0%,100%{transform:translate3d(0,0,0) rotate(-4deg)}50%{transform:translate3d(6px,-16px,0) rotate(8deg)}}
+    .plan-viewport-wrap{position:relative;z-index:2;margin:0 6px}
+    .plan-scroll-label{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px 8px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(40,69,114,.10);color:var(--muted);font-size:.76rem;font-weight:700;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 16px rgba(40,69,114,.06)}
+    .plan-scroll-label svg{flex-shrink:0;color:var(--brand)}
+    .plan-viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:14px 6px 12px;margin:0;outline:none;border-radius:22px;background:linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 0 0 1px rgba(40,69,114,.04)}
+    .plan-viewport::-webkit-scrollbar{display:none}
+    .plan-track{display:flex;gap:16px;align-items:stretch}
+    .plan-track .price-card{flex:0 0 calc((100% - 32px) / 3);scroll-snap-align:center;scroll-snap-stop:always;min-width:0}
+    .price-card{background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(45,78,120,.12);border-radius:24px;padding:24px;position:relative;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .28s ease, filter .35s ease}
+    .price-card:hover{transform:translateY(-5px) scale(1.005);box-shadow:0 22px 44px rgba(29,53,87,.13)}
+    .price-card.is-active{border-color:color-mix(in srgb, var(--brand) 35%, var(--line));box-shadow:0 22px 48px rgba(40,69,114,.16);transform:translateY(-4px)}
+    .price-card.featured{border-color:color-mix(in srgb, var(--brand) 35%, var(--line));box-shadow:0 24px 50px rgba(40,69,114,.15);background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(242,248,255,.92))}
+    .price-card.featured:hover,.price-card.featured.is-active{box-shadow:0 30px 62px rgba(40,69,114,.20)}
+    .price-card .badge{position:absolute;top:14px;right:14px;padding:5px 10px;border-radius:999px;background:linear-gradient(135deg, #e9f2ff, #e9fbf4);color:var(--brand);font-size:.7rem;font-weight:800;box-shadow:0 6px 14px rgba(40,69,114,.10)}
     .price-card h3{margin:0;font-size:1.1rem}
     .price-card .desc{color:var(--muted);font-size:.86rem;margin:6px 0 0;min-height:2.6em}
     .price{margin:18px 0 0;font-size:2rem;font-weight:800;letter-spacing:-.03em}
@@ -121,6 +158,25 @@
     .price-card li::before{content:"✓";color:var(--ok);font-weight:800}
     .price-card li.off{opacity:.55}.price-card li.off::before{content:"—";color:var(--muted)}
     .price-card .btn{width:100%}
+    .plan-stage-fade{position:absolute;top:58px;bottom:14px;width:34px;pointer-events:none;z-index:3}
+    .plan-stage-fade-left{left:18px;background:linear-gradient(90deg, rgba(239,247,252,.98), rgba(239,247,252,0));border-radius:18px 0 0 18px}
+    .plan-stage-fade-right{right:18px;background:linear-gradient(270deg, rgba(246,243,255,.98), rgba(246,243,255,0));border-radius:0 18px 18px 0}
+    .plan-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:15px;border:1px solid rgba(45,78,120,.14);background:rgba(255,255,255,.92);color:var(--text);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(29,53,87,.10);z-index:5;transition:transform .18s ease, background .2s ease, box-shadow .2s ease, opacity .2s ease}
+    .plan-nav:hover{transform:translateY(-50%) scale(1.05);background:#fff;box-shadow:0 14px 28px rgba(29,53,87,.14)}
+    .plan-nav:active{transform:translateY(-50%) scale(.98)}
+    .plan-nav.prev{left:-10px}
+    .plan-nav.next{right:-10px}
+    .plan-nav[disabled]{opacity:.35;cursor:not-allowed;box-shadow:none}
+    .plan-nav[disabled]:hover{transform:translateY(-50%);background:rgba(255,255,255,.92)}
+    .plan-dots{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px}
+    .plan-dot{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:color-mix(in srgb, var(--muted) 28%, transparent);cursor:pointer;transition:width .25s ease, background .25s ease, transform .18s ease}
+    .plan-dot:hover{transform:scale(1.2)}
+    .plan-dot[aria-selected="true"]{width:28px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+    .plan-swipe-hint{display:none;text-align:center;color:var(--muted);font-size:.8rem;margin:10px 0 0}
+    @media (prefers-reduced-motion: reduce){
+      .plan-stage::before,.plan-float-inner{animation:none !important}
+      .plan-float,.price-card,.plan-tab,.plan-nav,.plan-dot{transition:none !important}
+    }
     .compare{overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:24px}
     table{width:100%;border-collapse:collapse;min-width:720px}
     th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:.9rem}
@@ -147,26 +203,47 @@
     .foot a{text-decoration:none;color:var(--muted)} .foot a:hover{color:var(--text)}
     .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
     .reveal.visible{opacity:1;transform:translateY(0)}
-    @media (max-width:1020px){.pricing{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:1020px){.features{grid-template-columns:repeat(2,1fr)}.plan-track .price-card{flex-basis:calc((100% - 16px) / 2)}}
     @media (max-width:860px){
       .hero-grid,.split{grid-template-columns:1fr}
       .hero{padding-top:38px}.hero h1{max-width:14ch}
       .mockup{transform:none}.mockup:hover{transform:none}
       .float-card{display:none}
       .cta-box{flex-direction:column;align-items:flex-start}
+      .plan-nav{display:none}
+      .plan-viewport{padding-left:2px;padding-right:2px}
+      .plan-stage{padding:18px 12px 12px}
+      .plan-stage-fade-left{left:12px}
+      .plan-stage-fade-right{right:12px}
     }
     @media (max-width:640px){
       .nav-inner{min-height:64px}
       .nav-links .hide-mobile{display:none}
       .stats{grid-template-columns:1fr 1fr 1fr}
-      .features,.pricing{grid-template-columns:1fr}
-      .price-card.featured{transform:none}
+      .features{grid-template-columns:1fr}
+      .plan-track .price-card{flex-basis:86%}
+      .plan-swipe-hint{display:block}
       .hero-actions .btn{flex:1}
+      .plan-tab{padding:9px 12px;font-size:.8rem}
+      .plan-stage{padding:14px 10px 10px;border-radius:24px}
+      .plan-viewport-wrap{margin:0 2px}
+      .plan-scroll-label{font-size:.72rem;margin:0 0 8px 4px;padding:6px 10px}
+      .plan-stage-fade{top:52px;bottom:10px;width:20px}
+      .plan-stage-fade-left{left:10px}
+      .plan-stage-fade-right{right:10px}
+      .plan-float{opacity:.52;filter:drop-shadow(0 6px 12px rgba(40,69,114,.10))}
+      .plan-float.f1{width:40px !important;height:40px !important}
+      .plan-float.f2{width:34px !important;height:34px !important}
+      .plan-float.f3{width:42px !important;height:42px !important}
+      .plan-float.f4{width:40px !important;height:40px !important}
+      .plan-float.f5{width:26px !important;height:26px !important}
+      .plan-float.f6{width:32px !important;height:32px !important}
     }
     @media (prefers-reduced-motion: reduce){
       html{scroll-behavior:auto}
       *,*::before,*::after{animation:none !important;transition:none !important}
       .reveal{opacity:1;transform:none}
+      .plan-viewport{scroll-behavior:auto}
     }
   </style>
 </head>
@@ -294,64 +371,158 @@
           <p>Comece grátis na web. Faça upgrade quando quiser mais recursos. Quem já comprou vitalício antigo mantém o acesso.</p>
         </div>
 
-        <div class="pricing">
-          <article class="price-card reveal">
-            <h3>Grátis (Web)</h3>
-            <p class="desc">Para começar e organizar o básico.</p>
-            <div class="price">R$ 0 <small>/sempre</small></div>
-            <ul>
-              <li>Até 75 transações/mês na web</li>
-              <li>1 conta/carteira</li>
-              <li>Dashboard básico</li>
-              <li class="off">Exportação</li>
-              <li class="off">Relatórios avançados / IA avançada</li>
-            </ul>
-            <a href="app.html#criar" class="btn btn-secondary">Criar conta grátis</a>
-          </article>
-
-          <article class="price-card reveal">
-            <h3>Mensal</h3>
-            <p class="desc">Flexibilidade para usar tudo sem compromisso longo.</p>
-            <div class="price">R$ 9,90 <small>/mês</small></div>
-            <ul>
-              <li>Tudo do Pro</li>
-              <li>Transações ilimitadas</li>
-              <li>IA e relatórios avançados</li>
-              <li>Exportação e recursos premium</li>
-              <li>Cancele quando quiser</li>
-            </ul>
-            <a href="comprar.html?plano=mensal" class="btn btn-secondary">Assinar Mensal</a>
-          </article>
-
-          <article class="price-card featured reveal">
-            <span class="badge">Melhor valor</span>
-            <h3>Anual</h3>
-            <p class="desc">Economia para quem quer usar o ano inteiro.</p>
-            <div class="price">R$ 79,90 <small>/ano</small></div>
-            <ul>
-              <li>Tudo do Pro</li>
-              <li>Equivalente a R$ 6,66/mês</li>
-              <li>IA, relatórios e automações</li>
-              <li>Suporte prioritário</li>
-              <li>Melhor custo-benefício</li>
-            </ul>
-            <a href="comprar.html?plano=anual" class="btn btn-primary">Assinar Anual</a>
-          </article>
-
-          <article class="price-card reveal">
-            <h3>Vitalício</h3>
-            <p class="desc">Pague uma vez e tenha acesso Pro.</p>
-            <div class="price">R$ 39,90 <small>/único</small></div>
-            <ul>
-              <li>Tudo do Pro</li>
-              <li>Pagamento único</li>
-              <li>Sem mensalidade</li>
-              <li>Acesso vitalício ao Pro</li>
-              <li>Quem já comprou mantém o acesso</li>
-            </ul>
-            <a href="comprar.html?plano=vitalicio" class="btn btn-secondary">Comprar Vitalício</a>
-          </article>
+        <div class="plan-tabs reveal" role="tablist" aria-label="Escolher plano">
+          <button type="button" role="tab" class="plan-tab" data-plan-target="gratis" aria-selected="false" aria-controls="plano-gratis" id="tab-gratis">Grátis <span class="tab-hint">para começar</span></button>
+          <button type="button" role="tab" class="plan-tab" data-plan-target="mensal" aria-selected="false" aria-controls="plano-mensal" id="tab-mensal">Mensal <span class="tab-hint">mais flexível</span></button>
+          <button type="button" role="tab" class="plan-tab" data-plan-target="anual" aria-selected="true" aria-controls="plano-anual" id="tab-anual">Anual <span class="tab-hint">melhor valor</span></button>
+          <button type="button" role="tab" class="plan-tab" data-plan-target="vitalicio" aria-selected="false" aria-controls="plano-vitalicio" id="tab-vitalicio">Vitalício <span class="tab-hint">pague 1 vez</span></button>
         </div>
+
+        <div class="plan-carousel reveal" aria-roledescription="carrossel" aria-label="Planos do FinanceFlow">
+          <button type="button" class="plan-nav prev" aria-label="Plano anterior" data-plan-prev>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+
+          <div class="plan-stage">
+            <div class="plan-floats" aria-hidden="true">
+              <span class="plan-float f1" data-plan-float="10" style="top:6%;left:3%;width:54px;height:54px">
+                <span class="plan-float-inner">
+                  <svg viewBox="0 0 64 64" width="54" height="54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="28" fill="#FFF3C9" stroke="#F2C94C" stroke-width="3"/>
+                    <circle cx="32" cy="32" r="21" fill="#FFE89A" stroke="#F2C94C" stroke-width="2"/>
+                    <path d="M32 20v24M26 26c0-3.3 2.7-5 6-5s6 1.7 6 5-2.7 4.5-6 5-6 1.7-6 5 2.7 5 6 5 6-1.7 6-5" stroke="#D89B1C" stroke-width="2.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </span>
+              <span class="plan-float f2" data-plan-float="16" style="top:8%;right:6%;width:46px;height:46px">
+                <span class="plan-float-inner">
+                  <svg viewBox="0 0 64 64" width="46" height="46" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M32 6l6.2 12.6L52 20.7l-10 9.8 2.4 13.8L32 37.8 19.6 44.3 22 30.5 12 20.7l13.8-2.1L32 6z" fill="#DDF3FF" stroke="#7DB7FF" stroke-width="2.4" stroke-linejoin="round"/>
+                    <path d="M46 38l2.4 4.8 5.2.8-3.8 3.7.9 5.2-4.7-2.5-4.7 2.5.9-5.2-3.8-3.7 5.2-.8L46 38z" fill="#EAFBF4" stroke="#76D7B3" stroke-width="1.8" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </span>
+              <span class="plan-float f3" data-plan-float="12" style="bottom:16%;left:2%;width:58px;height:58px">
+                <span class="plan-float-inner">
+                  <svg viewBox="0 0 64 64" width="58" height="58" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="14" width="44" height="36" rx="10" fill="#EAFBF4" stroke="#7DD9B6" stroke-width="2.4"/>
+                    <path d="M18 40l8-9 7 6 9-13 4 4" stroke="#35B889" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="46" cy="28" r="2.5" fill="#35B889"/>
+                    <path d="M18 44h28" stroke="#BEE8D8" stroke-width="2.4" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </span>
+              <span class="plan-float f4" data-plan-float="18" style="bottom:10%;right:4%;width:56px;height:56px">
+                <span class="plan-float-inner">
+                  <svg viewBox="0 0 64 64" width="56" height="56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="18" width="48" height="30" rx="8" fill="#EEF0FF" stroke="#A7B6FF" stroke-width="2.4"/>
+                    <rect x="8" y="24" width="48" height="8" fill="#C9D3FF"/>
+                    <rect x="14" y="38" width="14" height="4" rx="2" fill="#9AAAF0"/>
+                    <circle cx="43.5" cy="39.5" r="4.5" fill="#FFDDAA" stroke="#F2C26B" stroke-width="1.4"/>
+                  </svg>
+                </span>
+              </span>
+              <span class="plan-float f5" data-plan-float="8" style="top:42%;left:1%;width:34px;height:34px">
+                <span class="plan-float-inner">
+                  <svg viewBox="0 0 64 64" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M32 10l4.8 9.8 10.8 1.6-7.8 7.6 1.8 10.8L32 34.7 22.4 39.8l1.8-10.8-7.8-7.6 10.8-1.6L32 10z" fill="#FFF1C9" stroke="#F2C94C" stroke-width="2.2" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </span>
+              <span class="plan-float f6" data-plan-float="14" style="top:38%;right:1.5%;width:42px;height:42px">
+                <span class="plan-float-inner">
+                  <svg viewBox="0 0 64 64" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 20h32a4 4 0 014 4v16a4 4 0 01-4 4H16a4 4 0 01-4-4V24a4 4 0 014-4z" fill="#FFEAF1" stroke="#F2AFC2" stroke-width="2.2"/>
+                    <path d="M22 30h12M22 36h8" stroke="#E07A9A" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="44" cy="32" r="5" fill="#FFD3E0" stroke="#E07A9A" stroke-width="1.8"/>
+                    <path d="M44 29.5v5M41.5 32h5" stroke="#E07A9A" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </span>
+            </div>
+
+            <div class="plan-viewport-wrap">
+              <p class="plan-scroll-label" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                Deslize para o lado nesta área
+              </p>
+              <div class="plan-stage-fade plan-stage-fade-left" aria-hidden="true"></div>
+              <div class="plan-stage-fade plan-stage-fade-right" aria-hidden="true"></div>
+              <div class="plan-viewport" id="plan-viewport" tabindex="0" aria-label="Lista de planos, deslize para ver mais">
+                <div class="plan-track" id="plan-track">
+                  <article class="price-card" id="plano-gratis" data-plan="gratis" role="group" aria-label="Plano Grátis">
+                    <h3>Grátis (Web)</h3>
+                    <p class="desc">Para começar e organizar o básico.</p>
+                    <div class="price">R$ 0 <small>/sempre</small></div>
+                    <ul>
+                      <li>Até 75 transações/mês na web</li>
+                      <li>1 conta/carteira</li>
+                      <li>Dashboard básico</li>
+                      <li class="off">Exportação</li>
+                      <li class="off">Relatórios avançados / IA avançada</li>
+                    </ul>
+                    <a href="app.html#criar" class="btn btn-secondary">Criar conta grátis</a>
+                  </article>
+
+                  <article class="price-card" id="plano-mensal" data-plan="mensal" role="group" aria-label="Plano Mensal">
+                    <h3>Mensal</h3>
+                    <p class="desc">Flexibilidade para usar tudo sem compromisso longo.</p>
+                    <div class="price">R$ 9,90 <small>/mês</small></div>
+                    <ul>
+                      <li>Tudo do Pro</li>
+                      <li>Transações ilimitadas</li>
+                      <li>IA e relatórios avançados</li>
+                      <li>Exportação e recursos premium</li>
+                      <li>Cancele quando quiser</li>
+                    </ul>
+                    <a href="comprar.html?plano=mensal" class="btn btn-secondary">Assinar Mensal</a>
+                  </article>
+
+                  <article class="price-card featured" id="plano-anual" data-plan="anual" role="group" aria-label="Plano Anual, melhor valor">
+                    <span class="badge">Melhor valor</span>
+                    <h3>Anual</h3>
+                    <p class="desc">Economia para quem quer usar o ano inteiro.</p>
+                    <div class="price">R$ 79,90 <small>/ano</small></div>
+                    <ul>
+                      <li>Tudo do Pro</li>
+                      <li>Equivalente a R$ 6,66/mês</li>
+                      <li>IA, relatórios e automações</li>
+                      <li>Suporte prioritário</li>
+                      <li>Melhor custo-benefício</li>
+                    </ul>
+                    <a href="comprar.html?plano=anual" class="btn btn-primary">Assinar Anual</a>
+                  </article>
+
+                  <article class="price-card" id="plano-vitalicio" data-plan="vitalicio" role="group" aria-label="Plano Vitalício">
+                    <h3>Vitalício</h3>
+                    <p class="desc">Pague uma vez e tenha acesso Pro.</p>
+                    <div class="price">R$ 39,90 <small>/único</small></div>
+                    <ul>
+                      <li>Tudo do Pro</li>
+                      <li>Pagamento único</li>
+                      <li>Sem mensalidade</li>
+                      <li>Acesso vitalício ao Pro</li>
+                      <li>Quem já comprou mantém o acesso</li>
+                    </ul>
+                    <a href="comprar.html?plano=vitalicio" class="btn btn-secondary">Comprar Vitalício</a>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="plan-nav next" aria-label="Próximo plano" data-plan-next>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="plan-dots reveal" aria-label="Posição do carrossel">
+          <button type="button" class="plan-dot" data-plan-dot="0" aria-label="Ver plano Grátis" aria-selected="false"></button>
+          <button type="button" class="plan-dot" data-plan-dot="1" aria-label="Ver plano Mensal" aria-selected="false"></button>
+          <button type="button" class="plan-dot" data-plan-dot="2" aria-label="Ver plano Anual" aria-selected="true"></button>
+          <button type="button" class="plan-dot" data-plan-dot="3" aria-label="Ver plano Vitalício" aria-selected="false"></button>
+        </div>
+        <p class="plan-swipe-hint reveal">Arraste para o lado para ver todos os planos</p>
 
         <div style="margin-top:20px" class="compare reveal" aria-label="Comparação de planos">
           <table>
@@ -420,6 +591,208 @@
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    (function () {
+      const viewport = document.getElementById('plan-viewport');
+      const track = document.getElementById('plan-track');
+      if (!viewport || !track) return;
+      const cards = Array.from(track.querySelectorAll('[data-plan]'));
+      const tabs = Array.from(document.querySelectorAll('[data-plan-target]'));
+      const dots = Array.from(document.querySelectorAll('[data-plan-dot]'));
+      const prev = document.querySelector('[data-plan-prev]');
+      const next = document.querySelector('[data-plan-next]');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let index = Math.max(0, cards.findIndex(c => c.dataset.plan === 'anual'));
+      let timer = null;
+      let programmatic = false;
+      let releaseTimer = null;
+
+      function clamp(i) { return Math.max(0, Math.min(cards.length - 1, i)); }
+
+      function releaseProgrammatic() {
+        programmatic = false;
+        window.clearTimeout(releaseTimer);
+        releaseTimer = null;
+      }
+
+      function markProgrammatic() {
+        programmatic = true;
+        window.clearTimeout(releaseTimer);
+        releaseTimer = window.setTimeout(() => { releaseProgrammatic(); }, 700);
+      }
+
+      function updateUI(i, opts) {
+        index = clamp(i);
+        tabs.forEach((tab) => {
+          const on = cards[index] && tab.dataset.planTarget === cards[index].dataset.plan;
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+          tab.tabIndex = on ? 0 : -1;
+          if (on && opts && opts.focusTab) tab.focus({ preventScroll: true });
+        });
+        dots.forEach((dot, dIdx) => {
+          const on = dIdx === index;
+          dot.setAttribute('aria-selected', on ? 'true' : 'false');
+          dot.tabIndex = -1;
+        });
+        cards.forEach((card, cIdx) => card.classList.toggle('is-active', cIdx === index));
+        if (prev) prev.disabled = index === 0;
+        if (next) next.disabled = index === cards.length - 1;
+      }
+
+      function scrollToIndex(i, behavior) {
+        const target = clamp(i);
+        const card = cards[target];
+        if (!card) return;
+        const left = card.offsetLeft - (viewport.clientWidth - card.offsetWidth) / 2;
+        markProgrammatic();
+        viewport.scrollTo({ left: Math.max(0, left), behavior: behavior || (reduce ? 'auto' : 'smooth') });
+        updateUI(target);
+      }
+
+      function nearestIndex() {
+        const center = viewport.scrollLeft + viewport.clientWidth / 2;
+        let best = 0;
+        let bestDist = Infinity;
+        cards.forEach((card, i) => {
+          const c = card.offsetLeft + card.offsetWidth / 2;
+          const d = Math.abs(c - center);
+          if (d < bestDist) { bestDist = d; best = i; }
+        });
+        return best;
+      }
+
+      function sync() {
+        if (programmatic) return;
+        updateUI(nearestIndex());
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const i = cards.findIndex(c => c.dataset.plan === tab.dataset.planTarget);
+          if (i >= 0) scrollToIndex(i);
+          pauseAuto(8000);
+        });
+        tab.addEventListener('keydown', (e) => {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          e.preventDefault();
+          const dir = e.key === 'ArrowRight' ? 1 : -1;
+          const i = cards.findIndex(c => c.dataset.plan === tab.dataset.planTarget);
+          const nextIndex = clamp(i + dir);
+          scrollToIndex(nextIndex);
+          const nextTab = tabs.find(t => t.dataset.planTarget === cards[nextIndex].dataset.plan);
+          if (nextTab) nextTab.focus({ preventScroll: true });
+          pauseAuto(8000);
+        });
+      });
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => { scrollToIndex(Number(dot.dataset.planDot) || 0); pauseAuto(8000); });
+      });
+
+      if (prev) prev.addEventListener('click', () => { scrollToIndex(index - 1); pauseAuto(8000); });
+      if (next) next.addEventListener('click', () => { scrollToIndex(index + 1); pauseAuto(8000); });
+
+      viewport.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); scrollToIndex(index + 1); pauseAuto(8000); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); scrollToIndex(index - 1); pauseAuto(8000); }
+      });
+
+      const floats = Array.from(document.querySelectorAll('[data-plan-float]'));
+      function parallax() {
+        if (reduce || !floats.length) return;
+        const max = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
+        const p = viewport.scrollLeft / max;
+        floats.forEach((el) => {
+          const depth = parseFloat(el.dataset.planFloat) || 10;
+          const x = (p - 0.5) * depth;
+          el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0px,0px)';
+        });
+      }
+
+      let scrollTimer = null;
+      viewport.addEventListener('scroll', () => {
+        parallax();
+        if (programmatic) {
+          window.clearTimeout(releaseTimer);
+          releaseTimer = window.setTimeout(() => { releaseProgrammatic(); }, 180);
+          return;
+        }
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(() => {
+          const i = nearestIndex();
+          if (i !== index) updateUI(i);
+          if (initialized) pauseAuto(5000);
+        }, 90);
+      }, { passive: true });
+      if ('onscrollend' in window) {
+        viewport.addEventListener('scrollend', () => {
+          if (programmatic) {
+            releaseProgrammatic();
+            updateUI(index);
+          } else {
+            const i = nearestIndex();
+            if (i !== index) updateUI(i);
+          }
+          parallax();
+        });
+      }
+
+      let pauseTimer = null;
+      let hoverHeld = false;
+      let focusHeld = false;
+      let initialized = false;
+      function stopAuto() { if (timer) { window.clearInterval(timer); timer = null; } }
+      function startAuto() {
+        if (reduce || hoverHeld || focusHeld || pauseTimer || timer) return;
+        timer = window.setInterval(() => {
+          const nextIndex = index >= cards.length - 1 ? 0 : index + 1;
+          scrollToIndex(nextIndex);
+        }, 4200);
+      }
+      function pauseAuto(ms) {
+        stopAuto();
+        if (pauseTimer) { window.clearTimeout(pauseTimer); pauseTimer = null; }
+        pauseTimer = window.setTimeout(() => { pauseTimer = null; startAuto(); }, ms || 6000);
+      }
+
+      const carousel = document.querySelector('.plan-carousel');
+      (carousel || viewport).addEventListener('mouseenter', () => { hoverHeld = true; stopAuto(); if (pauseTimer) { window.clearTimeout(pauseTimer); pauseTimer = null; } }, { passive: true });
+      (carousel || viewport).addEventListener('mouseleave', (e) => {
+        const nextEl = e.relatedTarget;
+        if (nextEl && (carousel || viewport).contains(nextEl)) return;
+        hoverHeld = false;
+        startAuto();
+      });
+      (carousel || viewport).addEventListener('focusin', () => { focusHeld = true; stopAuto(); if (pauseTimer) { window.clearTimeout(pauseTimer); pauseTimer = null; } });
+      (carousel || viewport).addEventListener('focusout', (e) => {
+        const nextEl = e.relatedTarget;
+        if (nextEl && (carousel || viewport).contains(nextEl)) return;
+        focusHeld = false;
+        startAuto();
+      });
+      (carousel || viewport).addEventListener('touchstart', () => { stopAuto(); if (pauseTimer) { window.clearTimeout(pauseTimer); pauseTimer = null; } }, { passive: true });
+      (carousel || viewport).addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { stopAuto(); if (pauseTimer) { window.clearTimeout(pauseTimer); pauseTimer = null; } } });
+      viewport.addEventListener('touchend', () => pauseAuto(8000), { passive: true });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopAuto();
+        else startAuto();
+      });
+
+      function setInitial() {
+        const initial = Math.max(0, cards.findIndex(c => c.dataset.plan === 'anual'));
+        scrollToIndex(initial, 'auto');
+        window.setTimeout(() => { programmatic = false; updateUI(initial); parallax(); initialized = true; }, 180);
+      }
+
+      if (document.readyState === 'complete') {
+        setInitial();
+        startAuto();
+      } else {
+        window.addEventListener('load', () => { setInitial(); startAuto(); }, { once: true });
+      }
+      window.addEventListener('resize', () => { scrollToIndex(index, 'auto'); parallax(); });
+    })();
   </script>
 <script src="ff-settings.js" defer></script>
 </body>
