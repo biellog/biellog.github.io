@@ -8,6 +8,24 @@
   var pollTimer = null;
   var countdownTimer = null;
 
+  function revealSurge() {
+    var els = Array.prototype.slice.call(document.querySelectorAll("[data-surge]"));
+    if (!els.length) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      els.forEach(function (el) { el.classList.add("visivel"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", revealSurge);
+  else revealSurge();
+
   var PLANOS = {
     mensal:   { id: "mensal",    nome: "Pro Mensal",    preco: "R$ 9,90",  detalhe: "por mês, cobrança automática (cancele quando quiser)", valor: 9.90,  recorrente: true },
     anual:    { id: "anual",     nome: "Pro Anual",     preco: "R$ 79,90", detalhe: "por ano, cobrança automática (melhor custo-benefício)", valor: 79.90, recorrente: true },
