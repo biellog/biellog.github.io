@@ -9,9 +9,9 @@
   var countdownTimer = null;
 
   var PLANOS = {
-    mensal:   { id: "mensal",   nome: "Pro Mensal",   preco: "R$ 9,90",  detalhe: "por mês, cancele quando quiser", valor: 9.90 },
-    anual:    { id: "anual",    nome: "Pro Anual",    preco: "R$ 79,90", detalhe: "por ano, melhor custo-benefício", valor: 79.90 },
-    vitalicio:{ id: "vitalicio",nome: "Pro Vitalício",preco: "R$ 39,90", detalhe: "pagamento único, acesso vitalício", valor: 39.90 }
+    mensal:   { id: "mensal",    nome: "Pro Mensal",    preco: "R$ 9,90",  detalhe: "por mês, cobrança automática (cancele quando quiser)", valor: 9.90,  recorrente: true },
+    anual:    { id: "anual",     nome: "Pro Anual",     preco: "R$ 79,90", detalhe: "por ano, cobrança automática (melhor custo-benefício)", valor: 79.90, recorrente: true },
+    vitalicio:{ id: "vitalicio", nome: "Pro Vitalício", preco: "R$ 39,90", detalhe: "pagamento único, acesso vitalício", valor: 39.90, recorrente: false }
   };
 
   function getPlano() {
@@ -30,230 +30,248 @@
       btn.classList.toggle("ativo", active);
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
-    var nome = $("plano-nome"); if (nome) nome.textContent = p.nome;
-    var preco = $("plano-preco"); if (preco) preco.textContent = p.preco;
-    var detalhe = $("plano-detalhe"); if (detalhe) detalhe.textContent = p.detalhe;
-    var precoPix = $("preco-pix"); if (precoPix) precoPix.textContent = p.preco;
-    var url = new URL(location.href);
-    url.searchParams.set("plano", planoAtual);
-    history.replaceState(null, "", url.toString());
-  }
+    var nome = $("plano-nome");
+    var preco = $("plano-preco");
+    var detalhe = $("plano-detalhe");
+    var precoPix = $("preco-pix");
+    if (nome) nome.textContent = p.nome;
+    if (preco) preco.textContent = p.preco;
+    if (detalhe) detalhe.textContent = p.detalhe;
+    if (precoPix) precoPix.textContent = p.preco;
 
-  function mostrar(etapa) {
-    etapas.forEach(function (id) { $(id).classList.toggle("ativa", id === etapa); });
-  }
-
-  function api(payload) {
-    payload.plano = planoAtual;
-    payload.valor = plano().valor;
-    payload.origem = location.origin + location.pathname;
-    return fetch(endpoint, {
-      method: "POST",
-      headers: { "content-type": "application/json", apikey: apiKey, Authorization: "Bearer " + apiKey },
-      body: JSON.stringify(payload)
-    }).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (json) { return { status: res.status, json: json || {} }; });
-    }).catch(function () { return { status: 0, json: {} }; });
-  }
-
-  function setMsg(texto) {
-    var el = $("m-dados");
-    el.textContent = texto;
-    el.className = "msg erro";
-  }
-
-  function sessSet(k, v) { try { v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function sessGet(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }
-
-  function emailDaSessao() {
-    var e = new URLSearchParams(location.search).get("email");
-    if (e) return e;
+    var bPix = $("b-pix");
+    var bCartao = $("b-cartao");
+    var nota = $("m-plano-nota");
+    if (p.recorrente) {
+      if (bPix) { bPix.textContent = "Assinar (cobrança automática)"; bPix.dataset.mode = "assinatura"; }
+      if (bCartao) { bCartao.style.display = "none"; }
+      if (nota) nota.textContent = "Assinatura recorrente pelo Mercado Pago: a cobrança renova automaticamente no cartão. Você pode cancelar quando quiser.";
+    } else {
+      if (bPix) { bPix.textContent = "Pagar com Pix"; bPix.dataset.mode = "pix"; }
+      if (bCartao) { bCartao.style.display = ""; bCartao.textContent = "Cartão ou boleto"; }
+      if (nota) nota.textContent = "Pagamento único. Após confirmação, o acesso vitalício é liberado para o seu e-mail.";
+    }
     try {
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (/^sb-.*-auth-token$/.test(k)) {
-          var d = JSON.parse(localStorage.getItem(k));
-          if (d && d.user && d.user.email) return d.user.email;
-        }
+      var url = new URL(location.href);
+      url.searchParams.set("plano", planoAtual);
+      history.replaceState(null, "", url.toString());
+    } catch (e) {}
+  }
+
+  function mostrar(id) {
+    etapas.forEach(function (e) {
+      var el = $(e);
+      if (el) el.classList.toggle("ativa", e === id);
+    });
+  }
+
+  function msg(el, text) {
+    el.textContent = text || "";
+    el.classList.toggle("show", !!text);
+  }
+
+  function emailValido(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  }
+
+  function normalizarEmail(v) {
+    return String(v || "").trim().toLowerCase();
+  }
+
+  function lerDados() {
+    var email = normalizarEmail($("email").value);
+    var nome = String($("nome").value || "").trim();
+    var aceite = $("aceite").checked;
+    var m = $("m-dados");
+    if (!emailValido(email)) { msg(m, "Digite um e-mail válido. É nele que seu acesso será liberado."); $("email").focus(); return null; }
+    if (!aceite) { msg(m, "Marque que você leu e aceitou os Termos e a Política de Privacidade."); return null; }
+    msg(m, "");
+    try { localStorage.setItem("ff_email", email); } catch (e) {}
+    return { email: email, nome: nome };
+  }
+
+  function setLoading(btn, on, label) {
+    btn.disabled = on;
+    btn.textContent = label;
+  }
+
+  function redirectTo(url) {
+    window.location.href = url;
+  }
+
+  async function criarCobranca(body) {
+    var res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": apiKey, "Authorization": "Bearer " + apiKey },
+      body: JSON.stringify(body)
+    });
+    var data = await res.json().catch(function () { return {}; });
+    if (!res.ok) throw new Error(data.erro || data.message || "Não foi possível iniciar o pagamento.");
+    return data;
+  }
+
+  async function checarPagamento(id) {
+    var url = endpoint + "?id=" + encodeURIComponent(id) + "&email=" + encodeURIComponent(normalizarEmail($("email").value));
+    var res = await fetch(url, { headers: { "apikey": apiKey, "Authorization": "Bearer " + apiKey } });
+    var data = await res.json().catch(function () { return {}; });
+    if (!res.ok) throw new Error(data.erro || "erro");
+    return data;
+  }
+
+  function iniciarPolling(id) {
+    pararPolling();
+    var tentativas = 0;
+    pollTimer = setInterval(async function () {
+      tentativas++;
+      if (tentativas > 120) { pararPolling(); $("s-conf").textContent = "Demorou mais que o esperado. Se você já pagou, clique em \"Entrar no FinanceFlow\" em alguns instantes."; mostrar("e-conferindo"); return; }
+      try {
+        var r = await checarPagamento(id);
+        if (r.status === "approved") { pararPolling(); $("p-email").textContent = normalizarEmail($("email").value); mostrar("e-pronto"); }
+        else if (r.status === "rejected" || r.status === "cancelled") { pararPolling(); msg($("m-dados"), "O pagamento não foi aprovado. Tente novamente ou escolha outra forma."); mostrar("e-dados"); }
+        else { $("s-pix").textContent = "Aguardando o pagamento (conferido agora há pouco)"; }
+      } catch (e) { /* silêncio: tenta de novo */ }
+    }, 5000);
+  }
+
+  function pararPolling() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
+  function pararCountdown() { if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; } }
+
+  function iniciarCountdown(segundos) {
+    pararCountdown();
+    var restam = segundos;
+    var el = $("tempo");
+    function render() {
+      var m = Math.floor(restam / 60);
+      var s = restam % 60;
+      el.textContent = m + ":" + String(s).padStart(2, "0");
+    }
+    render();
+    countdownTimer = setInterval(function () {
+      restam--;
+      if (restam <= 0) { pararCountdown(); el.textContent = "expirado"; $("s-pix").textContent = "O código expirou. Volte e gere um novo."; return; }
+      render();
+    }, 1000);
+  }
+
+  async function iniciarPix() {
+    var dados = lerDados();
+    if (!dados) return;
+    var b = $("b-pix");
+    setLoading(b, true, "Gerando Pix...");
+    try {
+      var r = await criarCobranca({ tipo: "pix", plano: planoAtual, nome: dados.nome, email: dados.email, modo: plano().recorrente ? "assinatura" : "pagamento_unico" });
+
+      // Se backend já suportar assinatura por checkout redirect, respeita.
+      var redirectUrl = r.init_point || r.checkout_url || r.subscription_url || r.url;
+      if (redirectUrl && (plano().recorrente || r.type === "subscription" || r.tipo === "assinatura")) {
+        setLoading(b, true, "Redirecionando...");
+        redirectTo(redirectUrl);
+        return;
       }
-    } catch (err) {}
-    return "";
-  }
 
-  function validar() {
-    var email = $("email").value.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setMsg("Confira o e-mail. Ele precisa ser o mesmo da sua conta do FinanceFlow.");
-      $("email").focus();
-      return null;
+      if (!r.qr_code) throw new Error("Resposta inválida do pagamento.");
+      $("qr").src = "data:image/png;base64," + r.qr_code_base64;
+      $("copia").value = r.qr_code;
+      $("preco-pix").textContent = plano().preco;
+      mostrar("e-pix");
+      iniciarCountdown(30 * 60);
+      iniciarPolling(r.id);
+    } catch (e) {
+      mostrarCakto(e.message || "Falha ao gerar o Pix.");
+    } finally {
+      setLoading(b, false, plano().recorrente ? "Assinar (cobrança automática)" : "Pagar com Pix");
     }
-    if (!$("aceite").checked) {
-      setMsg("Para continuar, aceite os Termos de Uso e a Política de Privacidade.");
-      return null;
+  }
+
+  async function iniciarAssinatura() {
+    var dados = lerDados();
+    if (!dados) return;
+    var b = $("b-pix");
+    setLoading(b, true, "Criando assinatura...");
+    try {
+      var r = await criarCobranca({ tipo: "assinatura", plano: planoAtual, nome: dados.nome, email: dados.email, modo: "assinatura", recorrente: true });
+      var redirectUrl = r.init_point || r.checkout_url || r.subscription_url || r.url;
+      if (redirectUrl) {
+        setLoading(b, true, "Redirecionando para o Mercado Pago...");
+        redirectTo(redirectUrl);
+        return;
+      }
+      // fallback: se backend ainda não suporta assinatura mas retornou pix, mostra pix para não bloquear
+      if (r.qr_code) {
+        $("qr").src = "data:image/png;base64," + r.qr_code_base64;
+        $("copia").value = r.qr_code;
+        $("preco-pix").textContent = plano().preco;
+        msg($("m-dados"), "A assinatura automática ainda não está ativa no backend. Foi gerado um Pix avulso deste plano.");
+        mostrar("e-pix");
+        iniciarCountdown(30 * 60);
+        iniciarPolling(r.id);
+        return;
+      }
+      throw new Error(r.erro || "Backend de assinatura ainda não configurado. É preciso criar a assinatura (preapproval) no Supabase/MP.");
+    } catch (e) {
+      msg($("m-dados"), e.message || "Não foi possível iniciar a assinatura automática.");
+    } finally {
+      setLoading(b, false, "Assinar (cobrança automática)");
     }
-    $("m-dados").textContent = "";
-    return { email: email, nome: $("nome").value.trim().slice(0, 60) };
   }
 
-  function setLoading(on, btn, label) {
-    ["b-pix", "b-cartao"].forEach(function (id) { $(id).disabled = on; });
-    if (btn) btn.textContent = on ? "Um momento..." : label;
+  async function iniciarCartao() {
+    var dados = lerDados();
+    if (!dados) return;
+    var b = $("b-cartao");
+    setLoading(b, true, "Abrindo checkout...");
+    try {
+      var r = await criarCobranca({ tipo: "checkout", plano: planoAtual, nome: dados.nome, email: dados.email, modo: "pagamento_unico" });
+      var url = r.init_point || r.checkout_url || r.url;
+      if (!url) throw new Error("Resposta inválida do checkout.");
+      window.location.href = url;
+    } catch (e) {
+      mostrarCakto(e.message || "Falha ao abrir o checkout.");
+    } finally {
+      setLoading(b, false, "Cartão ou boleto");
+    }
   }
 
-  function erroApi(res) {
-    if (res.status === 503) { mostrarCakto(); return; }
-    if (res.status === 429) { setMsg("Muitos pedidos em pouco tempo. Espere alguns minutos e tente de novo."); return; }
-    if (res.status === 0) { setMsg("Sem conexão com a internet. Confira e tente de novo."); return; }
-    setMsg((res.json && res.json.mensagem) || "Não foi possível iniciar o pagamento agora. Tente de novo em instantes.");
-  }
-
-  function mostrarCakto() {
-    if (!u.cakto) { setMsg("O pagamento está temporariamente indisponível. Escreva para o suporte."); return; }
-    $("b-cakto").href = u.cakto;
+  function mostrarCakto(motivo) {
+    msg($("m-dados"), "");
+    $("s-conf").textContent = motivo;
     mostrar("e-cakto");
   }
 
-  function iniciarPix(dados) {
-    $("qr").src = "data:image/png;base64," + dados.qr_base64;
-    $("copia").value = dados.copia_e_cola;
-    $("s-pix").textContent = "Aguardando o pagamento";
-    mostrar("e-pix");
-    iniciarCountdown(dados.expira);
-    iniciarPolling(dados.id, dados.email, "s-pix");
-  }
+  $("b-pix").addEventListener("click", function () {
+    if (plano().recorrente) iniciarAssinatura();
+    else iniciarPix();
+  });
+  $("b-cartao").addEventListener("click", iniciarCartao);
 
-  function iniciarCountdown(expira) {
-    clearInterval(countdownTimer);
-    var alvo = new Date(expira).getTime();
-    function tick() {
-      var rest = Math.max(0, Math.round((alvo - Date.now()) / 1000));
-      $("tempo").textContent = String(Math.floor(rest / 60)).padStart(2, "0") + ":" + String(rest % 60).padStart(2, "0");
-      if (!rest) {
-        clearInterval(countdownTimer);
-        $("s-pix").textContent = "Este código expirou. Gere outro para pagar.";
-        sessSet("ff_pix", null);
-      }
-    }
-    tick();
-    countdownTimer = setInterval(tick, 1000);
-  }
+  $("b-copiar").addEventListener("click", async function () {
+    var t = $("copia").value;
+    try { await navigator.clipboard.writeText(t); this.textContent = "Copiado!"; setTimeout(function () { $("b-copiar").textContent = "Copiar"; }, 1600); }
+    catch (e) { $("copia").select(); document.execCommand("copy"); this.textContent = "Copiado!"; }
+  });
 
-  function iniciarPolling(id, email, statusId) {
-    clearTimeout(pollTimer);
-    var inicio = Date.now();
-    function poll() {
-      if (document.hidden) { pollTimer = setTimeout(poll, 3000); return; }
-      api({ acao: "status", id: id }).then(function (res) {
-        if (res.json && res.json.liberado) { confirmado(email); return; }
-        var st = res.json && res.json.status;
-        if (st === "rejected" || st === "cancelled") {
-          $(statusId).textContent = "O pagamento não foi concluído. Tente de novo.";
-          sessSet("ff_pix", null);
-          return;
-        }
-        if (st === "in_process" || st === "pending") {
-          $(statusId).textContent = statusId === "s-pix" ? "Aguardando o pagamento" : "Pagamento em análise pelo Mercado Pago.";
-        }
-        if (Date.now() - inicio < 35 * 60 * 1000) pollTimer = setTimeout(poll, 3000);
-      });
-    }
-    pollTimer = setTimeout(poll, 2500);
-  }
+  $("b-voltar").addEventListener("click", function (e) { e.preventDefault(); pararPolling(); pararCountdown(); mostrar("e-dados"); });
 
-  function confirmado(email) {
-    clearTimeout(pollTimer);
-    clearInterval(countdownTimer);
-    sessSet("ff_pix", null);
-    $("p-email").textContent = email || "o seu e-mail";
-    mostrar("e-pronto");
-    $("comprar").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  // Inicializa
+  var salvo = ""; try { salvo = localStorage.getItem("ff_email") || ""; } catch (e) {}
+  if (salvo) $("email").value = salvo;
 
+  var pend = new URLSearchParams(location.search).get("pagamento");
+  if (pend === "sucesso") { $("p-email").textContent = normalizarEmail($("email").value) || "sua conta"; mostrar("e-pronto"); }
+  else if (pend === "pendente") { mostrar("e-conferindo"); $("s-conf").textContent = "Seu pagamento está pendente. Se você escolheu boleto, a confirmação pode levar até 3 dias úteis."; }
+  else if (pend === "falha") { msg($("m-dados"), "O pagamento não foi concluído. Você pode tentar de novo."); }
+
+  // Seleção de plano
   document.querySelectorAll("[data-plan-btn]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      planoAtual = btn.getAttribute("data-plan-btn");
+      var p = btn.getAttribute("data-plan-btn");
+      if (!PLANOS[p]) return;
+      planoAtual = p;
       atualizarPlanoUI();
+      msg($("m-dados"), "");
     });
   });
 
-  $("b-pix").addEventListener("click", function () {
-    var dados = validar();
-    if (!dados) return;
-    setLoading(true, $("b-pix"), "Pagar com Pix");
-    api({ acao: "pix", email: dados.email, nome: dados.nome }).then(function (res) {
-      setLoading(false, $("b-pix"), "Pagar com Pix");
-      if (res.status !== 200 || !res.json.copia_e_cola) { erroApi(res); return; }
-      var pix = { id: res.json.id, copia_e_cola: res.json.copia_e_cola, qr_base64: res.json.qr_base64, expira: res.json.expira, email: dados.email, plano: planoAtual };
-      sessSet("ff_pix", pix);
-      iniciarPix(pix);
-    });
-  });
-
-  $("b-cartao").addEventListener("click", function () {
-    var dados = validar();
-    if (!dados) return;
-    setLoading(true, $("b-cartao"), "Cartão ou boleto");
-    api({ acao: "checkout", email: dados.email, nome: dados.nome }).then(function (res) {
-      if (res.status !== 200 || !res.json.link || !/^https:\/\/([a-z0-9-]+\.)*mercadopago\.com(\.br)?\//.test(res.json.link)) {
-        setLoading(false, $("b-cartao"), "Cartão ou boleto");
-        erroApi(res);
-        return;
-      }
-      sessSet("ff_email", dados.email);
-      sessSet("ff_plano", planoAtual);
-      location.href = res.json.link;
-    });
-  });
-
-  $("b-copiar").addEventListener("click", function () {
-    var input = $("copia");
-    var btn = $("b-copiar");
-    function ok() { btn.textContent = "Copiado"; setTimeout(function () { btn.textContent = "Copiar"; }, 2000); }
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(input.value).then(ok, function () { input.select(); document.execCommand("copy"); ok(); });
-    } else { input.select(); document.execCommand("copy"); ok(); }
-  });
-
-  $("b-voltar").addEventListener("click", function (e) {
-    e.preventDefault();
-    clearTimeout(pollTimer);
-    clearInterval(countdownTimer);
-    sessSet("ff_pix", null);
-    mostrar("e-dados");
-  });
-
-  $("email").value = emailDaSessao();
+  // Permite link direto ?plano=vitalicio
   atualizarPlanoUI();
-
-  var params = new URLSearchParams(location.search);
-  var paymentId = params.get("payment_id") || params.get("collection_id");
-  if (params.get("volta") && paymentId && /^\d+$/.test(paymentId)) {
-    mostrar("e-conferindo");
-    $("comprar").classList.add("visivel");
-    setTimeout(function () { $("comprar").scrollIntoView({ block: "start" }); }, 60);
-    if (params.get("volta") === "erro") $("s-conf").textContent = "O pagamento não foi concluído. Você pode tentar de novo.";
-    iniciarPolling(paymentId, sessGet("ff_email") || $("email").value, "s-conf");
-  } else {
-    var pixSalvo = sessGet("ff_pix");
-    if (pixSalvo && new Date(pixSalvo.expira).getTime() > Date.now() + 5000) {
-      if (pixSalvo.plano && PLANOS[pixSalvo.plano]) { planoAtual = pixSalvo.plano; atualizarPlanoUI(); }
-      $("email").value = pixSalvo.email;
-      iniciarPix(pixSalvo);
-      $("comprar").classList.add("visivel");
-      setTimeout(function () { $("comprar").scrollIntoView({ block: "start" }); }, 60);
-    }
-  }
-
-  var topo = $("topo");
-  addEventListener("scroll", function () { topo.classList.toggle("rolou", scrollY > 8); }, { passive: true });
-
-  var surge = document.querySelectorAll("[data-surge]");
-  if ("IntersectionObserver" in window) {
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    surge.forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 70 + "ms"; obs.observe(el); });
-  } else {
-    surge.forEach(function (el) { el.classList.add("visivel"); });
-  }
 })();
