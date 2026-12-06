@@ -124,7 +124,7 @@
       body: JSON.stringify(body)
     });
     var data = await res.json().catch(function () { return {}; });
-    if (!res.ok) throw new Error(data.erro || data.message || "Não foi possível iniciar o pagamento.");
+    if (!res.ok) throw new Error(data.mensagem || data.message || (typeof data.erro === "string" ? data.erro : null) || "Não foi possível iniciar o pagamento.");
     return data;
   }
 
@@ -132,7 +132,7 @@
     var url = endpoint + "?id=" + encodeURIComponent(id) + "&email=" + encodeURIComponent(normalizarEmail($("email").value));
     var res = await fetch(url, { headers: { "apikey": apiKey, "Authorization": "Bearer " + apiKey } });
     var data = await res.json().catch(function () { return {}; });
-    if (!res.ok) throw new Error(data.erro || "erro");
+    if (!res.ok) throw new Error(data.mensagem || data.message || (typeof data.erro === "string" ? data.erro : null) || "Não foi possível confirmar o pagamento.");
     return data;
   }
 
