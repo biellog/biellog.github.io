@@ -5,7 +5,6 @@
                         "function_name":  "mp-pagamento",
                         "public_key":  "APP_USR-af62d6fc-dce6-461d-84ce-b2ab44651c14",
                         "access_token_set":  true,
-                        "cakto_fallback":  "https://pay.cakto.com.br/y4sf4w9_1263775"
                     },
     "supabase":  {
                      "url":  "https://tpzjajvkrrchynardlip.supabase.co",

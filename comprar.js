@@ -4,7 +4,7 @@
   var endpoint = u.f + "mp-pagamento";
   var apiKey = u.k;
   var $ = function (id) { return document.getElementById(id); };
-  var etapas = ["e-dados", "e-pix", "e-conferindo", "e-pronto", "e-cakto"];
+  var etapas = ["e-dados", "e-pix", "e-conferindo", "e-pronto"];
   var pollTimer = null;
   var countdownTimer = null;
 
@@ -195,7 +195,7 @@
       iniciarCountdown(30 * 60);
       iniciarPolling(r.id);
     } catch (e) {
-      mostrarCakto(e.message || "Falha ao gerar o Pix.");
+      msg($("m-dados"), e.message || "Falha ao gerar o Pix.");
     } finally {
       setLoading(b, false, plano().recorrente ? "Assinar (cobrança automática)" : "Pagar com Pix");
     }
@@ -244,17 +244,12 @@
       if (!url) throw new Error("Resposta inválida do checkout.");
       window.location.href = url;
     } catch (e) {
-      mostrarCakto(e.message || "Falha ao abrir o checkout.");
+      msg($("m-dados"), e.message || "Falha ao abrir o checkout.");
     } finally {
       setLoading(b, false, "Cartão ou boleto");
     }
   }
 
-  function mostrarCakto(motivo) {
-    msg($("m-dados"), "");
-    $("s-conf").textContent = motivo;
-    mostrar("e-cakto");
-  }
 
   $("b-pix").addEventListener("click", function () {
     if (plano().recorrente) iniciarAssinatura();
