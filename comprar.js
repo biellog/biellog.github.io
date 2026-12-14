@@ -1,240 +1,363 @@
-(() => {
-  "use strict";
-  var $ = (id) => document.getElementById(id);
+(function () {
+  'use strict';
+  var B = document.body.dataset;
+  var ENDPOINT = B.f + 'mp-pagamento';
+  var API_KEY = B.k;
+  var $ = function (id) { return document.getElementById(id); };
 
   var PLANOS = {
-    mensal:    { id: "mensal",    nome: "Pro Mensal",    preco: "R$ 9,90",  detalhe: "por mês, cobrança automática (cancele quando quiser)", valor: 9.90,  recorrente: true },
-    anual:     { id: "anual",     nome: "Pro Anual",     preco: "R$ 39,90", detalhe: "por ano, equivalente a R$ 3,33/mês (melhor custo-benefício)", valor: 39.90, recorrente: true },
-    vitalicio: { id: "vitalicio", nome: "Pro Vitalício", preco: "R$ 79,90", detalhe: "pagamento único, acesso para sempre", valor: 79.90, recorrente: false }
+    mensal:   { id: 'mensal',   nome: 'Pro Mensal',    preco: 9.90,  label: 'R$ 9,90',  detalhe: 'por m\u00eas, cancele quando quiser', recorrente: true },
+    anual:    { id: 'anual',    nome: 'Pro Anual',     preco: 39.90, label: 'R$ 39,90', detalhe: 'por ano, melhor custo-benef\u00edcio', recorrente: true },
+    vitalicio:{ id: 'vitalicio',nome: 'Pro Vital\u00edcio', preco: 79.90, label: 'R$ 79,90', detalhe: 'pagamento \u00fanico, seu para sempre', recorrente: false }
   };
 
-  function getPlanoId() {
-    try { return new URL(location.href).searchParams.get("plano") || "mensal"; } catch (e) { return "mensal"; }
-  }
-  function plano() { var id = getPlanoId(); return PLANOS[id] || PLANOS.mensal; }
+  var ETAPAS = ['e-dados', 'e-pix', 'e-cartao', 'e-conferindo', 'e-pronto', 'e-cakto', 'e-assinatura'];
+  var timer = null;
+  var timerTempo = null;
+  var card = null;
+  var mpReady = false;
+  var data = null;
+  var planoAtual = 'anual';
 
-  var state = { pagamentoId: null, poll: null, cd: null, expiraEm: null };
+  function plano() { return PLANOS[planoAtual] || PLANOS.anual; }
 
-  function mostrar(id) { ["e-dados", "e-pix", "e-aguardando", "e-sucesso"].forEach(function (x) { $(x).classList.toggle("on", x === id); }); }
-  function msg(el, t) { el.textContent = t || ""; el.classList.toggle("on", !!t); }
-
-  function setMetodo(m) {
-    var isPix = m === "pix";
-    $("b-pix").classList.toggle("on", isPix);
-    $("b-cartao").classList.toggle("on", !isPix);
-    $("b-pix").setAttribute("aria-selected", String(isPix));
-    $("b-cartao").setAttribute("aria-selected", String(!isPix));
-    $("box-pix").style.display = isPix ? "block" : "none";
-    $("box-cartao").style.display = isPix ? "none" : "block";
-  }
-
-  function bindPlanoSelector() {
-    var ids = ["mensal", "anual", "vitalicio"];
-    ids.forEach(function (id) {
-      var el = $("plano-" + id);
-      if (!el) return;
-      el.addEventListener("click", function () { selecionarPlano(id); });
+  function show(id) {
+    ETAPAS.forEach(function (e) {
+      var el = $(e);
+      if (el) el.classList.toggle('ativa', e === id);
     });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function selecionarPlano(id) {
-    if (!PLANOS[id]) id = "mensal";
+  function msg(id, text, erro) {
+    var el = $(id);
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'aviso ' + (text ? (erro ? 'erro' : 'ok') : '');
+  }
+
+  function emailValido(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '').trim());
+  }
+
+  function getDados() {
+    var nome = (($('nome') && $('nome').value) || '').trim();
+    var email = (($('email') && $('email').value) || '').trim().toLowerCase();
+    var aceite = $('aceite') && $('aceite').checked;
+    if (nome.length < 2) { msg('m-dados', 'Digite seu nome completo.', true); return null; }
+    if (!emailValido(email)) { msg('m-dados', 'Digite um e-mail v\u00e1lido (o mesmo que voc\u00ea usa no app).', true); return null; }
+    if (!aceite) { msg('m-dados', 'Confirme que voc\u00ea usou esse e-mail no cadastro do app.', true); return null; }
+    msg('m-dados', '');
+    return { nome: nome, email: email };
+  }
+
+  function syncPlanoUI() {
+    var p = plano();
+    document.querySelectorAll('[data-plan-btn]').forEach(function (btn) {
+      var on = btn.getAttribute('data-plan-btn') === p.id;
+      btn.classList.toggle('ativo', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if ($('plano-nome')) $('plano-nome').textContent = p.nome;
+    if ($('plano-preco')) $('plano-preco').textContent = p.label;
+    if ($('plano-detalhe')) $('plano-detalhe').textContent = p.detalhe;
+    if ($('nota-plano')) $('nota-plano').textContent = p.recorrente
+      ? 'Assinatura ' + (p.id === 'mensal' ? 'mensal' : 'anual') + ' no cart\u00e3o de cr\u00e9dito. O valor \u00e9 cobrado automaticamente a cada per\u00edodo. Cancele quando quiser pelo pr\u00f3prio app/conta do Mercado Pago.'
+      : 'Pagamento \u00fanico via Pix ou cart\u00e3o. Sem mensalidade e sem renova\u00e7\u00e3o autom\u00e1tica.';
+    // PIX só para vitalício (pagamento único). Recorrentes = cartão/assinatura.
+    if ($('b-pix')) $('b-pix').style.display = p.recorrente ? 'none' : '';
+    if ($('b-cartao')) $('b-cartao').textContent = p.recorrente ? 'Assinar com cart\u00e3o' : 'Pagar com cart\u00e3o';
+    if ($('cartao-desc')) $('cartao-desc').textContent = p.recorrente
+      ? 'Assinatura segura processada pelo Mercado Pago. O valor de ' + p.label + ' ser\u00e1 cobrado automaticamente por per\u00edodo.'
+      : 'Pagamento seguro processado pelo Mercado Pago. O FinanceFlow n\u00e3o recebe nem guarda os dados do seu cart\u00e3o.';
+    // reset card form when plan changes (amount changes)
+    if (card && typeof card.unmount === 'function') { try { card.unmount(); } catch (e) {} }
+    card = null;
+    mpReady = false;
+  }
+
+  function setPlano(id) {
+    if (!PLANOS[id]) return;
+    planoAtual = id;
+    try { localStorage.setItem('ff_plano', id); } catch (e) {}
+    syncPlanoUI();
+  }
+
+  async function post(acao, body) {
+    var r = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'apikey': API_KEY, 'authorization': 'Bearer ' + API_KEY },
+      body: JSON.stringify(Object.assign({ acao: acao }, body || {}))
+    });
+    var j = {};
+    try { j = await r.json(); } catch (e) {}
+    return { status: r.status, json: j };
+  }
+
+  function errMsg(res) {
+    var j = (res && res.json) || {};
+    return j.mensagem || j.message || (typeof j.erro === 'string' ? j.erro : null) || 'N\u00e3o foi poss\u00edvel concluir o pagamento. Tente novamente.';
+  }
+
+  async function criarPix() {
+    var d = getDados();
+    if (!d) return;
+    var p = plano();
+    if (p.recorrente) { msg('m-dados', 'Os planos Mensal e Anual usam cart\u00e3o (assinatura autom\u00e1tica). Para pagar com Pix, escolha o Vital\u00edcio.', true); return; }
+    var btn = $('b-pix');
+    btn.disabled = true; btn.textContent = 'Gerando Pix...';
+    msg('m-dados', '');
     try {
-      var u = new URL(location.href);
-      u.searchParams.set("plano", id);
-      history.replaceState({}, "", u.toString());
-    } catch (e) { /* ignore */ }
-    sincronizarPlano();
+      var r = await post('criar-pix', { email: d.email, nome: d.nome, plano: p.id });
+      if (r.status !== 200 || !r.json.id) { msg('m-dados', errMsg(r), true); return; }
+      data = { pedido: r.json.id, plano: p.id, email: d.email, nome: d.nome, pix: r.json.pix || '', qr: r.json.qr_base64 || '' };
+      $('qr').src = data.qr ? 'data:image/png;base64,' + data.qr : '';
+      $('qr').style.display = data.qr ? '' : 'none';
+      $('copia').value = data.pix;
+      $('b-copiar').textContent = 'Copiar c\u00f3digo Pix';
+      $('s-pix').textContent = 'Aguardando pagamento de ' + p.label + '...';
+      msg('s-pix', '');
+      show('e-pix');
+      iniciarContagem(30 * 60);
+      iniciarPoll();
+    } catch (e) {
+      console.error(e);
+      msg('m-dados', 'Erro de conex\u00e3o. Verifique sua internet e tente novamente.', true);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Pagar com Pix';
+    }
   }
 
-  function sincronizarPlano() {
+  async function criarCartaoOuAssinatura() {
+    var d = getDados();
+    if (!d) return;
     var p = plano();
-    document.querySelectorAll("[data-nome-plano]").forEach(function (el) { el.textContent = p.nome; });
-    document.querySelectorAll("[data-preco-plano]").forEach(function (el) { el.textContent = p.preco; });
-    document.querySelectorAll("[data-detalhe-plano]").forEach(function (el) { el.textContent = p.detalhe; });
-    var pill = $("plano-pilula");
-    if (pill) pill.textContent = p.nome + " · " + p.preco;
-    var btnPix = $("btn-pix");
-    if (btnPix) btnPix.textContent = p.recorrente ? "Assinar com Pix" : "Gerar Pix";
-    var btnCartao = $("btn-cartao");
-    if (btnCartao) btnCartao.textContent = p.recorrente ? "Assinar com cartão" : "Continuar para pagamento no cartão";
-    var metodoPix = $("b-pix");
-    if (metodoPix) metodoPix.textContent = p.recorrente ? "Pix (assinatura)" : "Pix (à vista)";
-    var metodoCartao = $("b-cartao");
-    if (metodoCartao) metodoCartao.textContent = p.recorrente ? "Cartão (assinatura)" : "Cartão";
-    var titulo = $("titulo-compra");
-    if (titulo) titulo.textContent = p.recorrente ? "Assinar o " + p.nome : "Comprar o " + p.nome;
-    document.querySelectorAll(".plan-pick").forEach(function (el) {
-      var on = el.dataset.plan === p.id;
-      el.classList.toggle("on", on);
-      el.setAttribute("aria-pressed", String(on));
-    });
-    document.title = "FinanceFlow — " + (p.recorrente ? "Assinar " : "Comprar ") + p.nome;
+    data = { plano: p.id, email: d.email, nome: d.nome };
+    if (p.recorrente) {
+      // assinatura via preapproval (cartão salvo no MP) - usamos checkout transparente de assinatura
+      abrirAssinatura(p, d);
+      return;
+    }
+    abrirCartao(p, d);
   }
 
-  function normalizar() {
-    $("email").value = $("email").value.trim().toLowerCase();
-    if ($("cpf").value) $("cpf").value = $("cpf").value.replace(/\D/g, "");
-    if ($("tel").value) $("tel").value = $("tel").value.replace(/\D/g, "");
+  async function abrirCartao(p, d) {
+    show('e-cartao');
+    msg('m-cartao', '');
+    if ($('cartao-desc')) $('cartao-desc').textContent = 'Pagamento seguro de ' + p.label + ' (pagamento \u00fanico) processado pelo Mercado Pago.';
+    if (mpReady && card) return;
+    try {
+      var cfg = await post('config', {});
+      if (cfg.status !== 200 || !cfg.json.public_key) { msg('m-cartao', errMsg(cfg) || 'Pagamento por cart\u00e3o indispon\u00edvel no momento.', true); return; }
+      var mp = new window.MercadoPago(cfg.json.public_key, { locale: 'pt-BR' });
+      var amount = String(p.preco.toFixed(2));
+      card = mp.cardForm({
+        amount: amount,
+        iframe: true,
+        form: {
+          id: 'form-cartao',
+          cardNumber: { id: 'cardNumber', placeholder: 'N\u00famero do cart\u00e3o' },
+          expirationDate: { id: 'expirationDate', placeholder: 'MM/AA' },
+          securityCode: { id: 'securityCode', placeholder: 'CVV' },
+          cardholderName: { id: 'cardholderName', placeholder: 'Nome impresso no cart\u00e3o' },
+          issuer: { id: 'issuer', placeholder: 'Banco emissor' },
+          installments: { id: 'installments', placeholder: 'Parcelas' },
+          identificationType: { id: 'identificationType' },
+          identificationNumber: { id: 'identificationNumber', placeholder: 'N\u00famero do documento' },
+          cardholderEmail: { id: 'cardholderEmail', placeholder: 'E-mail' }
+        },
+        callbacks: {
+          onFormMounted: function (err) {
+            if (err) { console.error(err); msg('m-cartao', 'N\u00e3o foi poss\u00edvel carregar o formul\u00e1rio do cart\u00e3o. Recarregue a p\u00e1gina.', true); return; }
+            // preenche email
+            var em = $('cardholderEmail'); if (em && !em.value) em.value = d.email;
+            mpReady = true;
+          },
+          onSubmit: function (event) {
+            event.preventDefault();
+            enviarCartao();
+          },
+          onFetching: function (resource) {
+            var btn = $('b-enviar-cartao');
+            if (btn) { btn.disabled = true; btn.textContent = 'Processando pagamento...'; }
+            return function () { if (btn) { btn.disabled = false; btn.textContent = 'Pagar ' + p.label; } };
+          }
+        }
+      });
+    } catch (e) {
+      console.error(e);
+      msg('m-cartao', 'Erro ao carregar o pagamento por cart\u00e3o. Tente novamente.', true);
+    }
   }
-  function validar() {
-    normalizar();
-    var nome = $("nome").value.trim();
-    var email = $("email").value.trim();
-    var cpf = $("cpf").value.trim();
-    var termos = $("termos").checked;
-    if (nome.length < 5) return "Informe seu nome completo.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Informe um e-mail válido.";
-    if (cpf.length < 11) return "Informe um CPF válido (somente números).";
-    if (!termos) return "É preciso aceitar os Termos de Uso para continuar.";
-    return "";
-  }
-  function payload() {
+
+  async function enviarCartao() {
+    if (!card) return;
     var p = plano();
-    var b = { plano: p.id, nome: $("nome").value.trim(), email: $("email").value.trim(), cpf: $("cpf").value.trim(), aceite_termos: $("termos").checked, aceite_em: new Date().toISOString() };
-    var t = $("tel").value.trim(); if (t) b.telefone = t;
-    var cup = $("cupom").value.trim(); if (cup) b.cupom = cup;
-    return b;
+    msg('m-cartao', '');
+    try {
+      var d = card.getCardFormData();
+      if (!d || !d.token) { msg('m-cartao', 'Confira os dados do cart\u00e3o e tente novamente.', true); return; }
+      // garante valor do plano atual
+      d.transaction_amount = Number(p.preco.toFixed(2));
+      d.description = 'FinanceFlow Pro - ' + p.nome;
+      d.payer = d.payer || {};
+      d.payer.email = (data && data.email) || d.payer.email;
+      var r = await post('pagar-cartao', { email: (data && data.email) || d.payer.email, nome: (data && data.nome) || '', plano: p.id, cartao: d });
+      if (r.status === 200 && r.json.liberado) {
+        parar();
+        $('p-email').textContent = (data && data.email) || '';
+        $('p-nome').textContent = (data && data.nome) || '';
+        show('e-pronto');
+        return;
+      }
+      if (r.status === 200 && r.json.status === 'in_process' || r.json.status === 'pending') {
+        data.pedido = r.json.id;
+        $('s-conf').textContent = 'Seu pagamento est\u00e1 em an\u00e1lise pelo Mercado Pago. Assim que for aprovado, o Pro ser\u00e1 liberado automaticamente.';
+        show('e-conferindo');
+        iniciarPoll();
+        return;
+      }
+      var detalhe = r.json.detalhe || r.json.status_detail || '';
+      var mapa = {
+        cc_rejected_bad_filled_card_number: 'N\u00famero do cart\u00e3o incorreto.',
+        cc_rejected_bad_filled_date: 'Data de validade incorreta.',
+        cc_rejected_bad_filled_other: 'Confira os dados do cart\u00e3o.',
+        cc_rejected_bad_filled_security_code: 'C\u00f3digo de seguran\u00e7a incorreto.',
+        cc_rejected_blacklist: 'Este cart\u00e3o n\u00e3o pode ser usado. Tente outro meio de pagamento.',
+        cc_rejected_call_for_authorize: 'O pagamento precisa ser autorizado pela operadora do cart\u00e3o.',
+        cc_rejected_card_disabled: 'Este cart\u00e3o est\u00e1 desativado. Fale com a operadora ou use outro cart\u00e3o.',
+        cc_rejected_duplicated_payment: 'Esse pagamento j\u00e1 foi feito. Se j\u00e1 cobrou, aguarde a libera\u00e7\u00e3o.',
+        cc_rejected_high_risk: 'O pagamento foi recusado por seguran\u00e7a. Tente outro cart\u00e3o ou Pix.',
+        cc_rejected_insufficient_amount: 'Saldo/limite insuficiente.',
+        cc_rejected_invalid_installments: 'N\u00famero de parcelas inv\u00e1lido para este cart\u00e3o.',
+        cc_rejected_max_attempts: 'Voc\u00ea atingiu o limite de tentativas. Tente outro cart\u00e3o.',
+        cc_rejected_other_reason: 'O pagamento n\u00e3o foi aprovado. Tente outro cart\u00e3o ou Pix.'
+      };
+      msg('m-cartao', mapa[detalhe] || errMsg(r), true);
+    } catch (e) {
+      console.error(e);
+      msg('m-cartao', 'Erro de conex\u00e3o ao processar o cart\u00e3o. Tente novamente.', true);
+    }
   }
 
-  async function post(url, body) {
-    var r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    var j = await r.json().catch(function () { return {}; });
-    if (!r.ok) throw new Error(j.error || "Erro ao processar o pagamento. Tente novamente.");
-    return j;
+  async function abrirAssinatura(p, d) {
+    // Para recorrente, criamos uma assinatura (preapproval) no servidor e redirecionamos/mostramos checkout.
+    // O endpoint mp-pagamento aceita acao 'criar-assinatura' (preapproval) - vamos usar cartao/checkout transparente.
+    // Como o cardForm do MP não cria preapproval direto, usamos fluxo: criar-assinatura no server que devolve init_point.
+    show('e-assinatura');
+    if ($('ass-desc')) $('ass-desc').textContent = 'Assinatura ' + p.nome + ' (' + p.label + '/' + (p.id === 'mensal' ? 'm\u00eas' : 'ano') + '). Voc\u00ea ser\u00e1 direcionado ao checkout seguro do Mercado Pago para confirmar o cart\u00e3o.';
+    if ($('ass-plano')) $('ass-plano').textContent = p.nome;
+    if ($('ass-preco')) $('ass-preco').textContent = p.label;
+    if ($('ass-email')) $('ass-email').textContent = d.email;
+    msg('m-ass', '');
+    var btn = $('b-assinar');
+    if (btn) { btn.disabled = false; btn.textContent = 'Continuar para o pagamento seguro'; }
   }
 
-  function iniciarCountdown(segundos) {
-    clearInterval(state.cd);
-    state.expiraEm = Date.now() + segundos * 1000;
+  async function confirmarAssinatura() {
+    var p = plano();
+    var d = data || getDados();
+    if (!d) { show('e-dados'); return; }
+    var btn = $('b-assinar');
+    btn.disabled = true; btn.textContent = 'Criando assinatura...';
+    msg('m-ass', '');
+    try {
+      var r = await post('criar-assinatura', { email: d.email, nome: d.nome, plano: p.id });
+      if (r.status === 200 && r.json.init_point) {
+        data.pedido = r.json.id;
+        data.email = d.email;
+        data.nome = d.nome;
+        // redireciona para checkout do MP (assinatura)
+        window.location.href = r.json.init_point;
+        return;
+      }
+      msg('m-ass', errMsg(r), true);
+    } catch (e) {
+      console.error(e);
+      msg('m-ass', 'Erro de conex\u00e3o ao criar a assinatura. Tente novamente.', true);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Continuar para o pagamento seguro';
+    }
+  }
+
+  function iniciarContagem(segundos) {
+    clearInterval(timerTempo);
+    var resto = segundos;
     function tick() {
-      var rest = Math.max(0, Math.floor((state.expiraEm - Date.now()) / 1000));
-      var m = String(Math.floor(rest / 60)).padStart(2, "0");
-      var s = String(rest % 60).padStart(2, "0");
-      $("countdown").textContent = m + ":" + s;
-      if (rest === 0) { clearInterval(state.cd); msg($("m-pix"), "Este Pix expirou. Gere um novo para continuar."); }
+      var m = Math.floor(resto / 60);
+      var s = resto % 60;
+      var el = $('tempo');
+      if (el) el.textContent = 'Expira em ' + m + ':' + String(s).padStart(2, '0');
+      if (resto <= 0) { clearInterval(timerTempo); if (el) el.textContent = 'Pix expirado. Gere um novo c\u00f3digo.'; }
+      resto--;
     }
     tick();
-    state.cd = setInterval(tick, 1000);
+    timerTempo = setInterval(tick, 1000);
   }
 
-  function iniciarPolling(id) {
-    clearInterval(state.poll);
-    var base = $("API_BASE").textContent.replace(/\/$/, "");
-    async function checar() {
+  function iniciarPoll() {
+    clearInterval(timer);
+    timer = setInterval(async function () {
+      if (!data || !data.pedido) return;
       try {
-        var r = await fetch(base + "/api/pagamento-status?id=" + encodeURIComponent(id));
-        var j = await r.json().catch(function () { return {}; });
-        if (j.status === "approved") {
-          clearInterval(state.poll); clearInterval(state.cd);
-          mostrar("e-sucesso");
-          $("sucesso-email").textContent = ($("email").value || "").trim();
-          return;
-        }
-        if (j.status === "rejected" || j.status === "cancelled") {
-          clearInterval(state.poll); clearInterval(state.cd);
-          msg($("m-pix"), "Pagamento não concluído (" + j.status + "). Gere um novo Pix ou tente outro meio.");
+        var r = await post('consultar', { pedido: data.pedido, email: data.email, plano: (data.plano || planoAtual) });
+        if (r.status === 200 && r.json.liberado) {
+          parar();
+          if ($('p-email')) $('p-email').textContent = data.email || '';
+          if ($('p-nome')) $('p-nome').textContent = data.nome || '';
+          show('e-pronto');
+        } else if (r.status === 200 && r.json.status) {
+          var st = String(r.json.status);
+          if ($('s-conf')) $('s-conf').textContent = 'Status: ' + st + '. Aguardando confirma\u00e7\u00e3o...';
         }
       } catch (e) { /* silencioso, tenta de novo */ }
-    }
-    checar();
-    state.poll = setInterval(checar, 5000);
+    }, 5000);
   }
 
-  async function gerarPix() {
-    var erro = validar(); if (erro) { msg($("m-dados"), erro); return; }
-    msg($("m-dados"), "");
-    var btn = $("btn-pix"); btn.disabled = true; btn.textContent = "Gerando Pix…";
-    try {
-      var base = $("API_BASE").textContent.replace(/\/$/, "");
-      var r = await post(base + "/api/criar-pagamento", payload());
-      state.pagamentoId = r.id;
-      var copia = r.copia_e_cola || r.qr_code || r.pix || (r.point_of_interaction && r.point_of_interaction.transaction_data && r.point_of_interaction.transaction_data.qr_code) || "";
-      var qr = r.qr_base64 || r.qr_code_base64 || (r.point_of_interaction && r.point_of_interaction.transaction_data && r.point_of_interaction.transaction_data.qr_code_base64) || "";
-      if (!copia && !qr) throw new Error("Resposta inválida do pagamento.");
-      if (qr) {
-        $("qr").src = "data:image/png;base64," + qr;
-        $("qr").style.display = "block";
-      } else {
-        $("qr").style.display = "none";
-      }
-      $("copia").value = copia || "Use o QR Code para pagar.";
-      $("preco-pix").textContent = plano().preco;
-      mostrar("e-pix");
-      iniciarCountdown(30 * 60);
-      if (r.id) iniciarPolling(r.id);
-    } catch (e) {
-      msg($("m-dados"), e.message || "Falha ao gerar o Pix.");
-    } finally {
-      btn.disabled = false; btn.textContent = plano().recorrente ? "Assinar com Pix" : "Gerar Pix";
+  function parar() { clearInterval(timer); clearInterval(timerTempo); }
+
+  async function copiarPix() {
+    var texto = ($('copia') && $('copia').value) || '';
+    if (!texto) return;
+    try { await navigator.clipboard.writeText(texto); $('b-copiar').textContent = 'C\u00f3digo copiado!'; }
+    catch (e) {
+      $('copia').select(); document.execCommand('copy');
+      $('b-copiar').textContent = 'C\u00f3digo copiado!';
     }
   }
 
-  async function pagarCartao() {
-    var erro = validar(); if (erro) { msg($("m-dados"), erro); return; }
-    msg($("m-dados"), "");
-    var btn = $("btn-cartao"); btn.disabled = true; btn.textContent = "Redirecionando…";
-    try {
-      var base = $("API_BASE").textContent.replace(/\/$/, "");
-      var r = await post(base + "/api/criar-assinatura-cartao", payload());
-      var redirectUrl = r.init_point || r.sandbox_init_point;
-      if (r.id) $("cartao-id").textContent = "Referência: " + r.id;
-      if (!redirectUrl) throw new Error("Resposta inválida do pagamento.");
-      window.location.href = redirectUrl;
-      return;
-    } catch (e) {
-      msg($("m-dados"), e.message || "Falha ao iniciar o pagamento no cartão.");
-    } finally {
-      btn.disabled = false; btn.textContent = plano().recorrente ? "Assinar com cartão" : "Continuar para pagamento no cartão";
-    }
-  }
-
-  function copiar() {
-    var v = $("copia").value; if (!v) return;
-    navigator.clipboard.writeText(v).then(function () {
-      var b = $("btn-copiar"); var t = b.textContent; b.textContent = "Copiado!"; setTimeout(function () { b.textContent = t; }, 1600);
-    }).catch(function () { $("copia").select(); document.execCommand("copy"); });
-  }
-
-  function voltarDados() { clearInterval(state.poll); clearInterval(state.cd); mostrar("e-dados"); }
-  function jaPaguei() { mostrar("e-aguardando"); }
-
-  function limparMascara(v) { return (v || "").replace(/\D/g, ""); }
-  function maskCpf(v) {
-    var d = limparMascara(v).slice(0, 11);
-    if (d.length <= 3) return d;
-    if (d.length <= 6) return d.slice(0, 3) + "." + d.slice(3);
-    if (d.length <= 9) return d.slice(0, 3) + "." + d.slice(3, 6) + "." + d.slice(6);
-    return d.slice(0, 3) + "." + d.slice(3, 6) + "." + d.slice(6, 9) + "-" + d.slice(9);
-  }
-  function maskTel(v) {
-    var d = limparMascara(v).slice(0, 11);
-    if (d.length === 0) return "";
-    if (d.length <= 2) return "(" + d;
-    if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2);
-    if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
-    return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
-  }
-
-  function bindMasks() {
-    var cpf = $("cpf");
-    var tel = $("tel");
-    cpf.addEventListener("input", function () { cpf.value = maskCpf(cpf.value); });
-    tel.addEventListener("input", function () { tel.value = maskTel(tel.value); });
-  }
+  function voltarDados() { parar(); show('e-dados'); }
+  function abrirDuvidas() { var el = $('duvidas'); if (el) { el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
 
   function bind() {
-    $("b-pix").addEventListener("click", function () { setMetodo("pix"); });
-    $("b-cartao").addEventListener("click", function () { setMetodo("cartao"); });
-    $("btn-pix").addEventListener("click", gerarPix);
-    $("btn-cartao").addEventListener("click", pagarCartao);
-    $("btn-copiar").addEventListener("click", copiar);
-    $("btn-voltar").addEventListener("click", voltarDados);
-    $("btn-ja-paguei").addEventListener("click", jaPaguei);
-    bindPlanoSelector();
-    bindMasks();
-    sincronizarPlano();
+    document.querySelectorAll('[data-plan-btn]').forEach(function (btn) {
+      btn.addEventListener('click', function () { setPlano(btn.getAttribute('data-plan-btn')); });
+    });
+    var bp = $('b-pix'); if (bp) bp.addEventListener('click', criarPix);
+    var bc = $('b-cartao'); if (bc) bc.addEventListener('click', criarCartaoOuAssinatura);
+    var bcop = $('b-copiar'); if (bcop) bcop.addEventListener('click', copiarPix);
+    var bv = $('b-voltar'); if (bv) bv.addEventListener('click', voltarDados);
+    var bvc = $('b-voltar-cartao'); if (bvc) bvc.addEventListener('click', voltarDados);
+    var bva = $('b-voltar-ass'); if (bva) bva.addEventListener('click', voltarDados);
+    var ba = $('b-assinar'); if (ba) ba.addEventListener('click', confirmarAssinatura);
+    var bd = $('b-duvidas'); if (bd) bd.addEventListener('click', function (e) { e.preventDefault(); abrirDuvidas(); });
+    var bcakto = $('b-cakto'); if (bcakto) bcakto.addEventListener('click', function(){ /* fallback cakto */ });
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind); else bind();
+  function initFromUrl() {
+    try {
+      var p = new URLSearchParams(location.search);
+      var planoQ = (p.get('plano') || '').toLowerCase();
+      if (PLANOS[planoQ]) planoAtual = planoQ;
+      else {
+        var saved = localStorage.getItem('ff_plano');
+        if (PLANOS[saved]) planoAtual = saved;
+      }
+    } catch (e) {}
+  }
+
+  // init
+  initFromUrl();
+  bind();
+  syncPlanoUI();
 })();
