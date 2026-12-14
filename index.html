@@ -39,12 +39,12 @@
     .container{max-width:1180px;margin:0 auto;padding:0 20px}
     .skip{position:absolute;left:-9999px;top:auto}.skip:focus{left:16px;top:16px;background:var(--surface);color:var(--text);padding:10px 14px;border-radius:10px;z-index:999}
     .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:color-mix(in srgb, var(--bg) 86%, transparent);border-bottom:1px solid color-mix(in srgb, var(--line) 70%, transparent)}
-    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap}
     .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:1.05rem}
     .brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-3));color:#fff;box-shadow:0 10px 24px rgba(40,69,114,.28)}
     .nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-    .nav-links a{padding:10px 12px;border-radius:12px;text-decoration:none;font-size:.92rem;font-weight:600;color:var(--muted)}
-    .nav-links a:hover{color:var(--text);background:var(--brand-soft)}
+    .nav-links a:not(.btn){padding:10px 12px;border-radius:12px;text-decoration:none;font-size:.92rem;font-weight:600;color:var(--muted)}
+    .nav-links a:not(.btn):hover{color:var(--text);background:var(--brand-soft)}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:14px;font-weight:700;font-size:.93rem;text-decoration:none;border:1px solid transparent;transition:transform .18s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;cursor:pointer}
     .btn:hover{transform:translateY(-1px)}
     .btn:active{transform:translateY(0)}
@@ -145,6 +145,7 @@
     .cf-list li.off{opacity:.55}
     .cf-list li.off .cf-li-ic{background:rgba(100,116,139,.10);color:#94a3b8}
     .cf-cta{width:100%;margin-top:18px}
+    .cf-btn-full{display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:18px;box-sizing:border-box;text-decoration:none}
 
     .cf-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:16px;border:1px solid rgba(45,78,120,.14);background:rgba(255,255,255,.92);color:var(--text);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px rgba(29,53,87,.12);z-index:30;transition:transform .18s ease, background .2s ease, box-shadow .2s ease, opacity .2s ease}
     .cf-nav:hover{transform:translateY(-50%) scale(1.05);background:#fff;box-shadow:0 16px 34px rgba(29,53,87,.16)}
@@ -790,7 +791,7 @@
                       <div class="cf-price">R$ 0 <small>/sempre</small></div>
                       <div class="cf-divider" aria-hidden="true"></div>
                       <ul class="cf-list"><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Até 75 transações/mês na web</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>1 conta/carteira</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Dashboard básico</span></li><li class="off"><span class="cf-li-ic" aria-hidden="true">–</span><span>Exportação</span></li><li class="off"><span class="cf-li-ic" aria-hidden="true">–</span><span>Relatórios avançados / IA avançada</span></li></ul>
-                      <a href="app.html#criar" class="btn btn-secondary cf-cta">Criar conta grátis</a>
+                      <a href="app.html#criar" class="btn btn-primary cf-cta cf-btn-full">Criar conta grátis</a>
                     </div>
                   </article>
 
@@ -802,7 +803,7 @@
                       <div class="cf-price">R$ 9,90 <small>/mês</small></div>
                       <div class="cf-divider" aria-hidden="true"></div>
                       <ul class="cf-list"><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Tudo do Pro</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Transações ilimitadas</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>IA e relatórios avançados</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Exportação e recursos premium</span></li><li class=""><span class="cf-li-ic" aria-hidden="true">✓</span><span>Cancele quando quiser</span></li></ul>
-                      <a href="comprar.html?plano=mensal" class="btn btn-secondary cf-cta">Assinar Mensal</a>
+                      <a href="comprar.html?plano=mensal" class="btn btn-primary cf-cta">Assinar Mensal</a>
                     </div>
                   </article>
 
@@ -820,7 +821,7 @@
                         <li><span class="ck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Suporte prioritário</span></li>
                       </ul>
                       <div class="cf-actions">
-                        <a href="comprar.html?plan=anual" class="btn-primary cf-btn-full">Assinar Anual</a>
+                        <a href="comprar.html?plano=anual" class="btn btn-primary cf-cta cf-btn-full">Assinar Anual</a>
                       </div>
                     </div>
                   </article>
@@ -838,7 +839,7 @@
                         <li><span class="ck" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Atualizações incluídas</span></li>
                       </ul>
                       <div class="cf-actions">
-                        <a href="comprar.html?plan=vitalicio" class="btn-secondary cf-btn-full">Garantir Vitalício</a>
+                        <a href="comprar.html?plano=vitalicio" class="btn btn-primary cf-cta cf-btn-full">Garantir Vitalício</a>
                       </div>
                     </div>
                   </article>

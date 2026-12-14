@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comprar o FinanceFlow Pro · R$ 39,90, pagamento único</title>
-<meta name="description" content="Libere metas, orçamento por categoria, lançamentos fixos, alerta de gastos, simulador de investimentos e planilha do Excel. Pagamento único de R$ 39,90 por Pix, cartão ou boleto.">
+<meta name="description" content="Libere metas, orçamento por categoria, lançamentos fixos, alerta de gastos, simulador de investimentos e planilha do Excel. Pagamento único de R$ 39,90 por Pix ou cartão.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="FinanceFlow Pro: pague uma vez e use para sempre">
@@ -30,6 +30,19 @@
   .botao:active{transform:scale(.98)}
   .primario{background:var(--marca);color:#fff;box-shadow:0 8px 20px -10px rgba(29,78,216,.55)}
   .primario:hover{background:var(--marca2)}
+  .botoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .botao.verde{background:#0f9f6e;color:#fff;box-shadow:0 8px 20px -10px rgba(15,159,110,.5)}
+  .botao.verde:hover{background:#0d8a5f}
+  .botao.azul{background:var(--marca);color:#fff;box-shadow:0 8px 20px -10px rgba(29,78,216,.55)}
+  .botao.azul:hover{background:var(--marca2)}
+  .botao:disabled{opacity:.65;cursor:not-allowed;transform:none}
+  .secundario{background:#fff;color:var(--texto);border:1px solid var(--linha)}
+  .secundario:hover{background:#f8fafc}
+  .form-linha{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  .mut{color:var(--suave)}
+  .preco-resumo{margin:2px 0 0;color:var(--texto);font-size:1rem}
+  .aviso-suave code{word-break:break-all}
+
   .secundario{background:transparent;color:var(--texto);border:1.5px solid var(--linha)}
   .secundario:hover{border-color:var(--suave)}
   .botao[disabled]{opacity:.55;cursor:not-allowed}
@@ -71,6 +84,10 @@
   .plano-selo{font-size:.68rem;font-weight:800;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;padding:3px 8px;border-radius:999px;white-space:nowrap}
   .plano-op-preco{font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
   .plano-op-preco small{font-size:.82rem;font-weight:600;color:var(--suave);margin-left:4px}
+  .plano-op-nome{font-weight:800;font-size:.98rem}
+  .plano-op-tag{font-size:.68rem;font-weight:800;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .plano-op-tag.mut{color:var(--suave);background:#f1f5f9;border-color:#e2e8f0}
+  .plano-op-det{font-size:.8rem;color:var(--suave);line-height:1.45}
   .planos-nota{margin:4px 0 14px;font-size:.82rem;color:var(--suave)}
   @media(max-width:700px){.planos-grade{grid-template-columns:1fr}}
 
@@ -104,7 +121,6 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}[data-surge]{opacity:1;transform:none}}
   @media(max-width:719px){.so-largo{display:none}.compra{padding:20px;border-radius:18px}}
 </style>
-{{ANALYTICS}}
 </head>
 <body data-f="{{FUNCOES}}" data-k="{{CHAVE}}" data-cakto="{{CAKTO}}" data-preco="39,90">
 <header class="topo" id="topo">
@@ -195,7 +211,7 @@
             <h2 style="font-size:1.5rem">Escolha seu plano Pro</h2>
             <p class="pequeno" style="margin-top:4px">O FinanceFlow continua grátis. O Pro desbloqueia o controle completo — escolha o plano que faz sentido pra você.</p>
 
-            <div class="plano-grade" id="planos">
+            <div class="planos-grade" id="planos">
               <button type="button" class="plano-op" data-plano="mensal" aria-pressed="false">
                 <div class="plano-op-topo">
                   <span class="plano-op-nome">Mensal</span>
@@ -303,7 +319,7 @@
 <footer class="banda" style="padding:28px 0;font-size:.9rem;color:var(--suave)">
   <div class="caixa" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between">
     <span>FinanceFlow · organize receitas, despesas e metas</span>
-    <span><a href="termos.html">Termos de Uso</a> · <a href="privacidade.html">Privacidade</a> · <a href="mailto:{{SUPORTE}}">Suporte</a></span>
+    <span><a href="termos.html">Termos de Uso</a> · <a href="Privacidade.html">Privacidade</a> · <a href="mailto:{{SUPORTE}}">Suporte</a></span>
   </div>
 </footer>
 {{COOKIES}}
