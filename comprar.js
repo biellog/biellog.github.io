@@ -70,6 +70,22 @@
     if ($('cartao-desc')) $('cartao-desc').textContent = p.recorrente
       ? 'Assinatura segura processada pelo Mercado Pago. O valor de ' + p.label + ' ser\u00e1 cobrado automaticamente por per\u00edodo.'
       : 'Pagamento seguro processado pelo Mercado Pago. O FinanceFlow n\u00e3o recebe nem guarda os dados do seu cart\u00e3o.';
+    // atualiza hero/resumo conforme o plano escolhido
+    var precoTxt = p.id === 'vitalicio' ? 'R$ 79,90' : p.label;
+    var heroBtn = $('btn-comprar-hero');
+    if (heroBtn) heroBtn.textContent = p.recorrente ? ('Assinar por ' + p.label) : ('Comprar por ' + precoTxt);
+    var heroLabel = $('hero-plan-label');
+    if (heroLabel) heroLabel.textContent = p.recorrente ? ('Plano ' + p.nome + ' \u00b7 ' + p.label) : 'Pagamento \u00fanico \u00b7 Pix aprovado na hora';
+    var navPreco = $('nav-preco');
+    if (navPreco) navPreco.textContent = 'Comprar ' + p.label;
+    var pm = $('preco-main'); if (pm) pm.textContent = precoTxt;
+    var pn = $('preco-nota'); if (pn) pn.textContent = p.detalhe;
+    var pt = $('preco-total'); if (pt) pt.textContent = precoTxt;
+    var ptc = $('preco-total-caption'); if (ptc) ptc.textContent = p.id === 'vitalicio' ? 'para sempre' : (p.id === 'anual' ? 'por ano' : 'por m\u00eas');
+    try {
+      var t = p.recorrente ? ('Assinar o FinanceFlow Pro ' + p.label) : ('Comprar o FinanceFlow Pro \u2014 ' + precoTxt + ', pagamento \u00fanico');
+      document.title = t;
+    } catch (e) {}
     // reset card form when plan changes (amount changes)
     if (card && typeof card.unmount === 'function') { try { card.unmount(); } catch (e) {} }
     card = null;
@@ -356,7 +372,23 @@
     } catch (e) {}
   }
 
+
+  function revealSurge() {
+    var els = Array.prototype.slice.call(document.querySelectorAll('[data-surge]'));
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('visivel'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visivel'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  }
   // init
+  revealSurge();
   initFromUrl();
   bind();
   syncPlanoUI();

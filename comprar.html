@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Comprar o FinanceFlow Pro · R$ {{PRECO}}, pagamento único</title>
-<meta name="description" content="Libere metas, orçamento por categoria, lançamentos fixos, alerta de gastos, simulador de investimentos e planilha do Excel. Pagamento único de R$ {{PRECO}} por Pix, cartão ou boleto.">
+<title>Comprar o FinanceFlow Pro · R$ 39,90, pagamento único</title>
+<meta name="description" content="Libere metas, orçamento por categoria, lançamentos fixos, alerta de gastos, simulador de investimentos e planilha do Excel. Pagamento único de R$ 39,90 por Pix, cartão ou boleto.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="FinanceFlow Pro: pague uma vez e use para sempre">
-<meta property="og:description" content="R$ {{PRECO}}, pagamento único. Pix aprovado na hora.">
+<meta property="og:description" content="R$ 39,90, pagamento único. Pix aprovado na hora.">
 <meta property="og:image" content="icons/icon-512.png">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -106,14 +106,14 @@
 </style>
 {{ANALYTICS}}
 </head>
-<body data-f="{{FUNCOES}}" data-k="{{CHAVE}}" data-cakto="{{CAKTO}}" data-preco="{{PRECO}}">
+<body data-f="{{FUNCOES}}" data-k="{{CHAVE}}" data-cakto="{{CAKTO}}" data-preco="39,90">
 <header class="topo" id="topo">
   <div class="caixa" style="display:flex;align-items:center;justify-content:space-between;height:64px">
     <a href="./" style="display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800"><span class="logo">F</span>FinanceFlow</a>
     <nav style="display:flex;align-items:center;gap:18px;font-size:.95rem">
       <a class="so-largo" href="#recursos" style="text-decoration:none">O que vem no Pro</a>
       <a class="so-largo" href="#duvidas" style="text-decoration:none">Dúvidas</a>
-      <a class="botao primario" href="#comprar" style="padding:10px 16px;font-size:.95rem">Comprar</a>
+      <a class="botao primario" id="nav-preco" href="#comprar" style="padding:10px 16px;font-size:.95rem">Comprar</a>
     </nav>
   </div>
 </header>
@@ -124,9 +124,9 @@
       <div data-surge>
         <span class="rotulo">FinanceFlow Pro</span>
         <h1 style="margin-top:10px">Pague uma vez e use o Pro para sempre</h1>
-        <p class="sub" style="margin:18px 0 26px">Por R$ {{PRECO}} você libera metas, orçamento por categoria, lançamentos fixos, alerta de gastos, simulador de investimentos e a planilha do Excel. No plano Pro o app não mostra anúncios, no celular e no site.</p>
+        <p class="sub" style="margin:18px 0 26px">Por R$ 39,90 você libera metas, orçamento por categoria, lançamentos fixos, alerta de gastos, simulador de investimentos e a planilha do Excel. No plano Pro o app não mostra anúncios, no celular e no site.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <a class="botao primario" href="#comprar">Comprar por R$ {{PRECO}}</a>
+          <a class="botao primario" id="btn-comprar-hero" href="#comprar">Comprar por R$ 39,90</a>
           <a class="botao secundario" href="#recursos">Ver o que muda</a>
         </div>
         <p class="pequeno" style="margin-top:14px">Pix e cartão de crédito processados pelo Mercado Pago.</p>
@@ -241,7 +241,7 @@
           <!-- etapa 2: pix -->
           <div class="etapa" id="e-pix">
             <h2 style="font-size:1.4rem">Pague com Pix</h2>
-            <p class="pequeno">Abra o app do seu banco, escolha pagar com Pix e leia o QR Code. Valor: <b>R$ {{PRECO}}</b>.</p>
+            <p class="pequeno">Abra o app do seu banco, escolha pagar com Pix e leia o QR Code. Valor: <b>R$ 39,90</b>.</p>
             <img class="qr" id="qr" alt="QR Code do Pix">
             <label class="campo" style="margin-bottom:0"><span>Ou use o Pix copia e cola</span></label>
             <div class="copia"><input id="copia" readonly aria-label="Código Pix copia e cola"><button class="botao primario" id="b-copiar" type="button" style="padding:10px 16px">Copiar</button></div>
@@ -289,7 +289,7 @@
       </div>
       <div id="duvidas" data-surge>
         <h2>Dúvidas</h2>
-        <details><summary>Vou pagar todo mês?</summary><p>Não. São R$ {{PRECO}} uma única vez. Não existe mensalidade nem renovação.</p></details>
+        <details><summary>Vou pagar todo mês?</summary><p>Não. São R$ 39,90 uma única vez. Não existe mensalidade nem renovação.</p></details>
         <details><summary>Já comprei pela Cakto. Muda alguma coisa?</summary><p>Não. Quem comprou pela Cakto continua com o Pro na mesma conta.</p></details>
         <details><summary>Paguei e o Pro não apareceu. O que eu faço?</summary><p>Confira se você entrou no app com o mesmo e-mail usado na compra. Se o e-mail estiver certo e o Pro não aparecer em alguns minutos, escreva para {{SUPORTE}} e mande o comprovante.</p></details>
         <details><summary>Funciona no iPhone?</summary><p>Funciona pelo site. No Safari, abra biellog.github.io, entre na sua conta, toque em Compartilhar e depois em "Adicionar à Tela de Início".</p></details>
