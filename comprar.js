@@ -296,11 +296,19 @@
     show('e-dados');
   }
 
+  function planoFromUrl() {
+    try {
+      var p = new URLSearchParams(window.location.search).get('plano');
+      if (p && PLANOS[p]) return p;
+    } catch (e) {}
+    return null;
+  }
+
   function initFromUrl() {
-    var params = new URLSearchParams(window.location.search);
-    var p = params.get('plano');
-    if (p && PLANOS[p]) planoAtual = p;
-    else {
+    var fromUrl = planoFromUrl();
+    if (fromUrl) {
+      planoAtual = fromUrl;
+    } else {
       try { var saved = localStorage.getItem('ff_plano'); if (saved && PLANOS[saved]) planoAtual = saved; } catch (e) {}
     }
     syncPlanoUI();
@@ -319,10 +327,13 @@
 
   function retomarPedidoPendente() {
     try {
+      var params = new URLSearchParams(window.location.search);
+      var urlPlano = params.get('plano');
       var raw = localStorage.getItem('ff_pedido');
       if (!raw) return;
       var data = JSON.parse(raw);
       if (!data || !data.pedido || !data.email) return;
+      if (urlPlano && PLANOS[urlPlano] && data.plano && data.plano !== urlPlano) return;
       pedidoAtual = data;
       if (data.plano && PLANOS[data.plano]) { planoAtual = data.plano; syncPlanoUI(); }
       if (data.tipo === 'pix') { show('e-conferindo'); msg('s-conf', 'Retomando verificação do pagamento pendente...'); }
