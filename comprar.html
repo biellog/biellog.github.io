@@ -4,332 +4,515 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comprar o FinanceFlow Pro — planos Mensal, Anual e Vitalício</title>
-<meta name="description" content="FinanceFlow Pro: escolha Mensal (R$ 9,90/mes), Anual (R$ 39,90/ano) ou Vitalicio (R$ 79,90 uma vez). Pagamento por Pix ou cartao e acesso liberado pelo seu e-mail.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="Comprar o FinanceFlow Pro — planos a partir de R$ 9,90">
-<meta property="og:description" content="Escolha Mensal (R$ 9,90/mês), Anual (R$ 39,90/ano) ou Vitalício (R$ 79,90). Pix ou cartão.">
-<meta property="og:image" content="icons/icon-512.png">
-<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="app.css">
-<script>try{var s=localStorage.getItem('ff_dark');var d=s!==null?JSON.parse(s):matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d)}catch(e){}</script>
+<meta name="description" content="Escolha o plano Pro do FinanceFlow. Pagamento seguro via Pix ou cartão pelo Mercado Pago.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--fundo:#ffffff;--faixa:#f5f7fb;--texto:#0f172a;--suave:#475569;--linha:#e5e9f0;--marca:#1d4ed8;--marca2:#1e40af;--ok:#15803d;--aviso:#b45309}
-  html.dark{--fundo:#0b1020;--faixa:#111830;--texto:#e8edf7;--suave:#a3aec4;--linha:#222b45;--marca:#5b8cff;--marca2:#7ea6ff;--ok:#4ade80;--aviso:#fbbf24}
-  html{scroll-behavior:smooth}
-  #comprar,#recursos,#duvidas{scroll-margin-top:80px}
-  body{margin:0;background:var(--fundo);color:var(--texto);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
-  a{color:inherit}
-  .caixa{max-width:1080px;margin:0 auto;padding:0 20px}
-  .banda{background:var(--faixa);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
-  .topo{position:sticky;top:0;z-index:20;background:var(--fundo);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
-  .topo.rolou{border-color:var(--linha);box-shadow:0 6px 20px -16px rgba(15,23,42,.35)}
-  .logo{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--marca);color:#fff;font-weight:800}
-  .botao{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:14px 22px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;transition:transform .15s,background-color .2s,box-shadow .2s}
-  .botao:active{transform:scale(.98)}
-  .primario{background:var(--marca);color:#fff;box-shadow:0 8px 20px -10px rgba(29,78,216,.55)}
-  .primario:hover{background:var(--marca2)}
-  .botoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .botao.verde{background:#0f9f6e;color:#fff;box-shadow:0 8px 20px -10px rgba(15,159,110,.5)}
-  .botao.verde:hover{background:#0d8a5f}
-  .botao.azul{background:var(--marca);color:#fff;box-shadow:0 8px 20px -10px rgba(29,78,216,.55)}
-  .botao.azul:hover{background:var(--marca2)}
-  .botao:disabled{opacity:.65;cursor:not-allowed;transform:none}
-  .secundario{background:#fff;color:var(--texto);border:1px solid var(--linha)}
-  .secundario:hover{background:#f8fafc}
-  .form-linha{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
-  .mut{color:var(--suave)}
-  .preco-resumo{margin:2px 0 0;color:var(--texto);font-size:1rem}
-  .aviso-suave code{word-break:break-all}
+:root{
+  --bg:#f5fbf8;--bg2:#ecf7f2;--paper:#ffffff;--ink:#16312a;--mut:#5f7a72;--line:#d7e8e1;
+  --green:#1f8f68;--green2:#167a58;--green-dark:#125f46;--green-soft:#e8f6f1;
+  --gold:#c89b52;--gold-soft:#fbf4e7;--shadow:0 18px 50px rgba(18,52,43,.08);
+  --radius:22px;--max:1120px;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#10231e;--bg2:#132b25;--paper:#18332c;--ink:#edf8f4;--mut:#b7cdc5;--line:#2a4a40;--green:#52c79a;--green2:#74d9b1;--green-dark:#9be6c7;--green-soft:#1a3a31;--gold:#e0bc74;--gold-soft:#2a2a1e;--shadow:0 18px 50px rgba(0,0,0,.28)}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg),#fff 45%,var(--bg2));line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+.mut{color:var(--mut)}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap;border:0}
 
-  .secundario{background:transparent;color:var(--texto);border:1.5px solid var(--linha)}
-  .secundario:hover{border-color:var(--suave)}
-  .botao[disabled]{opacity:.55;cursor:not-allowed}
-  h1{font-size:clamp(2rem,6vw,3.25rem);line-height:1.08;letter-spacing:-.03em;margin:0;font-weight:800}
-  h2{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
-  h3{font-size:1.05rem;margin:0 0 6px;font-weight:700}
-  .sub{color:var(--suave);font-size:1.08rem}
-  .rotulo{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--marca)}
-  .grade{display:grid;gap:16px}
-  @media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
-  .cartao{background:var(--fundo);border:1px solid var(--linha);border-radius:16px;padding:20px}
-  .ic{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--faixa);border:1px solid var(--linha);margin-bottom:12px}
-  .ic svg{width:22px;height:22px;stroke:var(--marca);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .celular{width:min(260px,70vw);border-radius:30px;padding:8px;background:#0f172a;box-shadow:0 30px 60px -30px rgba(15,23,42,.6)}
-  .celular img{display:block;width:100%;height:auto;border-radius:23px}
-  table{width:100%;border-collapse:collapse;font-size:.97rem}
-  th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--linha)}
-  th:not(:first-child),td:not(:first-child){text-align:center;width:22%}
-  .sim{color:var(--ok);font-weight:800}.nao{color:var(--suave)}
-  ol.passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:14px}
-  ol.passos li{counter-increment:p;position:relative;padding-left:52px}
-  ol.passos li::before{content:counter(p);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--marca);color:#fff;font-weight:800}
-  /* compra */
-  .compra{max-width:520px;margin:0 auto;background:var(--fundo);border:1px solid var(--linha);border-radius:20px;padding:24px;box-shadow:0 24px 60px -36px rgba(15,23,42,.45)}
-  .preco{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
-  .preco b{font-size:2.4rem;letter-spacing:-.03em}
-  .campo{display:block;margin-bottom:14px}
-  .campo span{display:block;font-size:.9rem;font-weight:600;margin-bottom:6px}
-  .campo input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1.5px solid var(--linha);background:var(--fundo);color:var(--texto);font:inherit;font-size:16px;transition:border-color .2s,box-shadow .2s}
-  .campo input:focus{outline:none;border-color:var(--marca);box-shadow:0 0 0 4px rgba(29,78,216,.15)}
-  .aceite{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--suave);margin:4px 0 16px}
-  .aceite input{width:18px;height:18px;margin-top:2px;accent-color:var(--marca)}
-  .msg{font-size:.92rem;margin:10px 0 0;min-height:1.2em}
-  .planos-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 6px}
-  .plano-op{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border:1.5px solid var(--linha);border-radius:14px;background:var(--fundo);cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s,transform .12s}
-  .plano-op:hover{border-color:#93c5fd;transform:translateY(-1px)}
-  .plano-op.ativo{border-color:var(--marca);box-shadow:0 0 0 3px rgba(29,78,216,.1);background:linear-gradient(180deg,rgba(29,78,216,.05),transparent)}
-  .plano-op-topo{width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.92rem}
-  .plano-selo{font-size:.68rem;font-weight:800;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;padding:3px 8px;border-radius:999px;white-space:nowrap}
-  .plano-op-preco{font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
-  .plano-op-preco small{font-size:.82rem;font-weight:600;color:var(--suave);margin-left:4px}
-  .plano-op-nome{font-weight:800;font-size:.98rem}
-  .plano-op-tag{font-size:.68rem;font-weight:800;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;padding:3px 8px;border-radius:999px;white-space:nowrap}
-  .plano-op-tag.mut{color:var(--suave);background:#f1f5f9;border-color:#e2e8f0}
-  .plano-op-det{font-size:.8rem;color:var(--suave);line-height:1.45}
-  .planos-nota{margin:4px 0 14px;font-size:.82rem;color:var(--suave)}
-  @media(max-width:700px){.planos-grade{grid-template-columns:1fr}}
+/* topo */
+.topo{position:sticky;top:0;z-index:40;background:rgba(245,251,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(215,232,225,.8)}
+@media(prefers-color-scheme:dark){.topo{background:rgba(16,35,30,.94);border-bottom-color:rgba(42,74,64,.9)}}
+.topo-in{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.marca{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.marca-badge{width:42px;height:42px;border-radius:14px;background:linear-gradient(180deg,#25a06f,#167a58);color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 10px 24px rgba(22,122,88,.22);font-size:1.1rem}
+.marca small{display:block;font-size:.72rem;font-weight:700;color:var(--mut);letter-spacing:0}
+.menu{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.menu a{color:var(--mut);text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 10px;border-radius:10px;transition:color .18s ease,background .18s ease}
+.menu a:hover{color:var(--ink);background:rgba(31,143,104,.06)}
+.menu-bot{display:none}
 
-  .msg.erro{color:#dc2626}
-  .etapa{display:none}
-  .etapa.ativa{display:block;animation:entra .35s cubic-bezier(.2,.8,.2,1) both}
-  @keyframes entra{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
-  .qr{display:block;width:220px;height:220px;margin:6px auto 14px;border-radius:12px;background:#fff;padding:8px;border:1px solid var(--linha);animation:qr .45s cubic-bezier(.2,.8,.2,1) both}
-  @keyframes qr{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-  .copia{display:flex;gap:8px}
-  .copia input{flex:1;min-width:0;padding:12px;border-radius:10px;border:1.5px solid var(--linha);background:var(--faixa);color:var(--texto);font:13px ui-monospace,Menlo,monospace}
-  .estado{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--faixa);font-weight:600}
-  .ponto{width:10px;height:10px;border-radius:50%;background:var(--aviso);animation:pulsa 1.4s ease-in-out infinite}
-  @keyframes pulsa{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
-  .feito svg{width:76px;height:76px;display:block;margin:0 auto 8px}
-  .feito circle{stroke:var(--ok);stroke-width:4;fill:none;stroke-dasharray:226;stroke-dashoffset:226;animation:traco .6s ease-out forwards}
-  .feito path{stroke:var(--ok);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:traco .4s .45s ease-out forwards}
-  @keyframes traco{to{stroke-dashoffset:0}}
-  .pequeno{font-size:.86rem;color:var(--suave)}
-  details{border-bottom:1px solid var(--linha);padding:16px 0}
-  summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:'+';font-weight:400;font-size:1.4rem;line-height:1;color:var(--suave);transition:transform .2s}
-  details[open] summary::after{transform:rotate(45deg)}
-  details p{color:var(--suave);margin:10px 0 0}
-  /* aparecer ao rolar a tela */
-  [data-surge]{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+/* botões */
+.botao{appearance:none;border:1px solid transparent;border-radius:14px;padding:14px 22px;min-height:52px;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .18s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease,color .2s ease,filter .2s ease;white-space:nowrap;position:relative;letter-spacing:-.005em}
+.botao:hover{transform:translateY(-2px)}
+.botao:active{transform:translateY(0)}
+.botao:focus-visible,.plano-op:focus-visible,.menu a:focus-visible,.menu-bot:focus-visible,input:focus-visible{outline:3px solid rgba(31,143,104,.22);outline-offset:2px}
+.botao[disabled]{opacity:.65;cursor:not-allowed;transform:none;box-shadow:none}
+.botao.primario{background:linear-gradient(180deg,#27a874,#17845f);color:#fff;box-shadow:0 10px 26px rgba(22,122,88,.26), inset 0 1px 0 rgba(255,255,255,.25)}
+.botao.primario:hover{filter:saturate(1.04) brightness(1.01);box-shadow:0 16px 34px rgba(22,122,88,.32), inset 0 1px 0 rgba(255,255,255,.28)}
+.botao.secundario{background:var(--paper);color:var(--ink);border-color:#cfe2da;box-shadow:0 2px 8px rgba(18,52,43,.04)}
+.botao.secundario:hover{background:#f7fcfa;border-color:#9fcdbc;color:var(--green-dark);box-shadow:0 8px 18px rgba(18,52,43,.06)}
+.botao.suave{background:var(--green-soft);color:var(--green-dark);border-color:#cfe6dc}
+.botao.suave:hover{background:#def1ea}
+.botao.bloco{width:100%}
+.botao .ico{width:18px;height:18px;display:inline-block;flex:0 0 18px}
+.botoes{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+.selo{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--green-soft);color:var(--green-dark);font-size:.8rem;font-weight:800;border:1px solid #d5e9e1}
+.selo.ouro{background:var(--gold-soft);color:#8a6527;border-color:#f0e2bf}
+
+/* hero */
+.hero{padding:46px 0 24px}
+.hero-grade{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px;align-items:start}
+.hero h1{font-size:clamp(2rem,4.6vw,3.45rem);line-height:1.1;letter-spacing:-.035em;margin:16px 0;max-width:760px;text-wrap:balance}
+.hero p.lead{font-size:1.06rem;color:var(--mut);max-width:660px}
+.hero-selos{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-selos span{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:.84rem;font-weight:700;color:var(--mut);box-shadow:0 4px 10px rgba(18,52,43,.03)}
+.hero-selos span::before{content:"✓";color:var(--green);font-weight:900}
+.hero-preco{margin-top:28px;display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.hero-preco .de{color:var(--mut);text-decoration:line-through;font-size:1.1rem;font-weight:700}
+.hero-preco .por{font-size:2.9rem;font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--green-dark)}
+.hero-preco .parcelas{color:var(--mut);font-weight:700;font-size:.95rem;padding-bottom:6px}
+.hero-acao{margin-top:26px}
+.hero-nota{margin-top:12px;font-size:.84rem;color:var(--mut);max-width:520px}
+.confia{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.confia span{font-size:.78rem;font-weight:700;color:#6a827a;display:inline-flex;align-items:center;gap:6px}
+.confia span::before{content:"●";font-size:.45rem;color:#7fbda7}
+
+/* painel plano */
+.painel-plano{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:var(--shadow)}
+.painel-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.painel-topo h2{font-size:1.3rem;letter-spacing:-.02em}
+.painel-topo p{color:var(--mut);font-size:.9rem;margin-top:4px;max-width:340px}
+.preco-vivo{font-size:1.7rem;font-weight:800;color:var(--green-dark);letter-spacing:-.03em;white-space:nowrap}
+.preco-vivo small{display:block;font-size:.76rem;font-weight:700;color:var(--mut);letter-spacing:0;margin-top:2px;text-align:right}
+
+/* seletor de planos */
+.plano-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plano-op{appearance:none;width:100%;text-align:left;background:#fbfefd;border:1px solid #d9e8e2;border-radius:18px;padding:16px 14px;cursor:pointer;transition:transform .16s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease;position:relative;min-height:152px;display:flex;flex-direction:column;gap:8px;color:var(--ink);box-shadow:0 2px 6px rgba(18,52,43,.02)}
+.plano-op:hover{transform:translateY(-2px);border-color:#9fcebb;box-shadow:0 10px 24px rgba(22,122,88,.09)}
+.plano-op.ativo{border-color:#4fb487;background:linear-gradient(180deg,#f3fbf8,#ecf8f2);box-shadow:0 0 0 2px rgba(31,143,104,.16),0 14px 30px rgba(22,122,88,.12)}
+.plano-op-topo{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.plano-op-nome{font-size:.96rem;font-weight:800;color:var(--ink)}
+.plano-op-check{width:22px;height:22px;border-radius:999px;border:2px solid #c7ddd4;background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;transition:all .18s ease;color:#fff;font-size:.72rem;font-weight:900}
+.plano-op.ativo .plano-op-check{background:#1f8f68;border-color:#1f8f68;box-shadow:0 4px 10px rgba(31,143,104,.25)}
+.plano-op.ativo .plano-op-check::before{content:"✓"}
+.plano-op-tag{display:inline-flex;align-self:flex-start;padding:5px 9px;border-radius:999px;font-size:.67rem;font-weight:800;background:#eef5f2;color:#5f7a72;border:1px solid #deebe6;letter-spacing:.01em}
+.plano-op-tag.bom{background:var(--gold-soft);color:#8a6527;border-color:#efe1b9}
+.plano-op-preco{font-size:1.45rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.1;margin-top:auto}
+.plano-op-preco small{font-size:.8rem;font-weight:700;color:var(--mut);letter-spacing:0}
+.plano-op-detalhe{font-size:.78rem;color:var(--mut);line-height:1.45;min-height:34px}
+
+.nota-plano{margin-top:16px;padding:14px 16px;background:#f6fbf9;border:1px solid #deece7;border-radius:14px;font-size:.86rem;color:#567068;line-height:1.55}
+.nota-plano b{color:var(--ink)}
+
+/* seção pagamento */
+.pagamento{padding:18px 0 10px}
+.pag-grade{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:28px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--shadow)}
+.card h2{font-size:1.55rem;letter-spacing:-.02em;margin-bottom:6px}
+.card > p{color:var(--mut);font-size:.94rem}
+.lista{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.lista li{display:flex;gap:12px;align-items:flex-start;color:#3f5d54;font-size:.94rem}
+.lista .ic{width:28px;height:28px;border-radius:9px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-weight:900;flex:0 0 28px;font-size:.85rem}
+.garantia{margin-top:20px;padding:16px;background:#fbfaf5;border:1px solid #efe6c8;border-radius:16px;display:flex;gap:12px;align-items:flex-start}
+.garantia strong{display:block;color:var(--ink);font-size:.92rem;margin-bottom:3px}
+.garantia p{color:var(--mut);font-size:.84rem;margin:0}
+.garantia-ic{width:34px;height:34px;border-radius:10px;background:#fff3cf;color:#9a6b14;display:grid;place-items:center;font-weight:900;flex:0 0 34px}
+
+/* form */
+.form-linha{display:flex;gap:12px;flex-wrap:wrap}
+.campo{display:flex;flex-direction:column;gap:7px;flex:1;min-width:200px}
+.campo span{font-size:.84rem;font-weight:800;color:var(--ink)}
+.campo input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #cedfd8;background:#fbfefd;color:var(--ink);font:inherit;font-size:.95rem;min-height:50px;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.campo input::placeholder{color:#8aa39a}
+.campo input:hover{border-color:#9bcab8}
+.campo input:focus{outline:none;border-color:#57b08c;box-shadow:0 0 0 4px rgba(31,143,104,.10);background:#fff}
+.aviso-suave{margin-top:12px;padding:12px 14px;border-radius:12px;background:#f6faf8;border:1px solid #e3ece8;color:var(--mut);font-size:.84rem;line-height:1.55}
+.preco-resumo{margin-top:18px;padding:14px 16px;background:#f6fbf9;border:1px solid #dcece7;border-radius:14px;font-size:.96rem;color:var(--mut);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.preco-resumo b{color:var(--green-dark);font-size:1.2rem;letter-spacing:-.01em}
+.preco-resumo .det{font-size:.84rem;color:var(--mut);font-weight:700}
+.acao-pag{margin-top:18px;display:grid;gap:12px}
+.acao-pag .botao{width:100%}
+.separador-ou{display:flex;align-items:center;gap:12px;color:#7a918a;font-size:.8rem;font-weight:700}
+.separador-ou::before,.separador-ou::after{content:"";height:1px;background:#dceae5;flex:1}
+.seguranca{margin-top:16px;display:flex;gap:14px;flex-wrap:wrap}
+.seguranca span{font-size:.78rem;font-weight:700;color:#688078;display:inline-flex;align-items:center;gap:6px}
+.seguranca span::before{content:"🔒";font-size:.72rem;filter:grayscale(.2)}
+
+/* etapas */
+.etapa{display:none}
+.etapa.ativa{display:block;animation:aparecer .28s ease}
+@keyframes aparecer{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* pix */
+.pix-box{margin-top:18px;padding:20px;background:#f7fcfa;border:1px solid #dbece6;border-radius:20px;text-align:center}
+.pix-valor{font-size:1.05rem;color:var(--mut);margin-bottom:14px}
+.pix-valor b{color:var(--green-dark);font-size:1.6rem;letter-spacing:-.02em}
+.qr-wrap{width:240px;max-width:100%;margin:0 auto;background:#fff;border:1px solid #dceae5;border-radius:18px;padding:14px;box-shadow:0 8px 20px rgba(18,52,43,.05)}
+.qr-wrap img{width:100%;height:auto;border-radius:8px;display:block}
+.pix-copia{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.pix-copia input{flex:1;min-width:180px;padding:13px 14px;border-radius:12px;border:1px solid #cedfd8;background:#fff;color:var(--ink);font:inherit;font-size:.84rem;min-height:48px}
+.pix-copia .botao{min-height:48px;padding:12px 18px}
+.pix-status{margin-top:14px;padding:13px 14px;border-radius:12px;font-size:.9rem;font-weight:700;background:#f3f8f6;color:#567068;border:1px solid #e1ece8}
+.pix-status.ok{background:#eaf8f1;color:#1e6d53;border-color:#cbe8d9}
+.pix-status.erro{background:#fff6f5;color:#a44a43;border-color:#f0d7d5}
+.pix-status.pendente{background:#fffaf0;color:#8a6520;border-color:#f0e2bf}
+.pix-timer{margin-top:10px;font-size:.84rem;color:var(--mut);font-weight:700}
+
+/* cartao */
+#paymentBrick_container{min-height:180px}
+.cartao-status{margin-top:14px}
+
+/* confirmacao */
+.confirma-box{text-align:center;padding:30px 10px}
+.confirma-ic{width:72px;height:72px;border-radius:24px;background:linear-gradient(180deg,#2aa874,#1a845f);color:#fff;display:grid;place-items:center;font-size:2rem;margin:0 auto 18px;box-shadow:0 16px 34px rgba(22,122,88,.24)}
+.confirma-box h2{font-size:1.9rem;letter-spacing:-.02em;margin-bottom:8px}
+.confirma-box p{color:var(--mut);max-width:520px;margin:0 auto}
+.confirma-dados{margin:22px auto 0;max-width:420px;text-align:left;background:#f7fbf9;border:1px solid #dcece7;border-radius:16px;padding:16px}
+.confirma-dados div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #e6efeb;font-size:.9rem}
+.confirma-dados div:last-child{border-bottom:0}
+.confirma-dados span{color:var(--mut)}
+.confirma-dados b{color:var(--ink)}
+
+/* faq */
+.faq{padding:30px 0 10px}
+.faq h2{font-size:1.8rem;letter-spacing:-.02em;margin-bottom:18px}
+.faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.faq-item{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+.faq-item h3{font-size:.98rem;margin-bottom:6px;color:var(--ink)}
+.faq-item p{color:var(--mut);font-size:.9rem;line-height:1.6}
+
+/* rodape */
+.rodape{padding:28px 0 44px;color:var(--mut);font-size:.86rem}
+.rodape-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+.rodape a{color:var(--mut);text-decoration:none;font-weight:700}
+.rodape a:hover{color:var(--ink)}
+.rodape-links{display:flex;gap:14px;flex-wrap:wrap}
+
+/* mobile */
+@media (max-width: 980px){
+  .hero-grade,.pag-grade{grid-template-columns:1fr}
+  .painel-plano{max-width:760px}
+}
+@media (max-width: 700px){
+  .wrap{width:min(var(--max),calc(100% - 28px))}
+  .menu-bot{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:800;font-size:.86rem}
+  .menu{display:none;position:absolute;top:calc(100% + 10px);left:14px;right:14px;flex-direction:column;align-items:stretch;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow)}
+  .menu.aberto{display:flex}
+  .menu .botao{width:100%}
+  .hero{padding:28px 0 16px}
+  .hero h1{font-size:2rem}
+  .hero-preco .por{font-size:2.4rem}
+  .plano-grade{grid-template-columns:1fr}
+  .plano-op{min-height:0;padding:14px 14px}
+  .plano-op-detalhe{min-height:0}
+  .faq-grid{grid-template-columns:1fr}
+  .card{padding:22px}
+  .botoes{flex-direction:column;align-items:stretch}
+  .botoes .botao{width:100%}
+  .pix-copia{flex-direction:column}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+  [data-surge]{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
   [data-surge].visivel{opacity:1;transform:none}
-  .flutua{animation:flutua 6s ease-in-out infinite}
-  @keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}[data-surge]{opacity:1;transform:none}}
-  @media(max-width:719px){.so-largo{display:none}.compra{padding:20px;border-radius:18px}}
+  @media (prefers-reduced-motion: reduce){[data-surge]{opacity:1;transform:none;transition:none}}
 </style>
 </head>
-<body data-f="https://tpzjajvkrrchynardlip.supabase.co/functions/v1/" data-k="sb_publishable_Cya_6cefsxCc7bZ5xS6UNQ_fpiI5mD5" data-cakto="https://pay.cakto.com.br/y4sf4w9_1263775" data-preco="39,90">
-<header class="topo" id="topo">
-  <div class="caixa" style="display:flex;align-items:center;justify-content:space-between;height:64px">
-    <a href="./" style="display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800"><span class="logo">F</span>FinanceFlow</a>
-    <nav style="display:flex;align-items:center;gap:18px;font-size:.95rem">
-      <a class="so-largo" href="#recursos" style="text-decoration:none">O que vem no Pro</a>
-      <a class="so-largo" href="#duvidas" style="text-decoration:none">Dúvidas</a>
-      <a class="botao primario" id="nav-preco" href="#comprar" style="padding:10px 16px;font-size:.95rem">Comprar</a>
-    </nav>
-  </div>
-</header>
+<body data-f="https://tpzjajvkrrchynardlip.supabase.co/functions/v1/" data-k="sb_publishable_Cya_6cefsxCc7bZ5xS6UNQ_fpiI5mD5">
+  <a class="sr" href="#conteudo">Pular para o conteúdo</a>
 
-<main>
-    <section class="caixa" style="padding:44px 20px 40px">
-    <div class="grade g2" style="align-items:center;gap:28px">
-      <div data-surge>
-        <span class="rotulo">FinanceFlow Pro</span>
-        <h1 style="margin:14px 0 16px;font-size:clamp(2rem,5.4vw,3.7rem);line-height:1.06;letter-spacing:-.03em;max-width:760px">Organize seu dinheiro.<br><span style="color:var(--verde)">Sem mensalidade obrigat?ria.</span></h1>
-        <p class="suave" style="font-size:1.08rem;max-width:620px">Comece no Mensal por R$ 9,90, economize no Anual ou pague uma vez no Vital?cio. A libera??o chega no e-mail que voc? usa no app.</p>
-        <div class="botoes" style="margin-top:22px">
-          <a class="primario" id="comprar-hero" href="#comprar" title="FinanceFlow Pro - escolha seu plano">Ver planos a partir de R$ 9,90</a>
-          <a class="secundario" href="#recursos">Ver o que muda</a>
+  <header class="topo">
+    <div class="wrap topo-in">
+      <a class="marca" href="index.html" aria-label="FinanceFlow início">
+        <span class="marca-badge">F</span>
+        <span>FinanceFlow <small>Controle financeiro pessoal</small></span>
+      </a>
+      <button class="menu-bot" type="button" aria-label="Abrir menu" aria-expanded="false">Menu</button>
+      <nav class="menu" aria-label="Navegação">
+        <a href="index.html#funcionalidades">Funcionalidades</a>
+        <a href="index.html#planos">Planos</a>
+        <a href="index.html#faq">Dúvidas</a>
+        <a href="app.html" class="botao secundario" style="padding:10px 16px;min-height:44px">Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero">
+      <div class="wrap hero-grade">
+        <div>
+          <span class="selo">Pagamento seguro pelo Mercado Pago</span>
+          <h1>Escolha o plano Pro e libere seu controle completo.</h1>
+          <p class="lead">O FinanceFlow continua grátis. O Pro desbloqueia o controle completo — escolha o plano que faz sentido pra você.</p>
+
+          <div class="hero-selos">
+            <span>Pix e cartão</span>
+            <span>Acesso liberado no seu e-mail</span>
+            <span>Sem burocracia</span>
+          </div>
+
+          <div class="hero-preco" aria-label="Preço">
+            <span class="de">R$ 97</span>
+            <span class="por" id="hero-preco">R$ 59,90</span>
+            <span class="parcelas" id="hero-preco-detalhe">/ano no plano anual</span>
+          </div>
+
+          <div class="hero-acao botoes">
+            <a class="botao primario" href="#pagamento">Escolher plano</a>
+            <a class="botao secundario" href="app.html">Começar grátis</a>
+          </div>
+          <p class="hero-nota">Você escolhe o plano, paga com segurança e a liberação chega no seu e-mail.</p>
+          <div class="confia" aria-label="Confiança">
+            <span>Pagamento processado pelo Mercado Pago</span>
+            <span>Seus dados de cartão não passam pelo FinanceFlow</span>
+          </div>
         </div>
-        <p class="mut" style="margin-top:12px;font-size:.92rem">Pix e cart?o de cr?dito por Mercado Pago. Voc? n?o precisa criar outra conta.</p>
-        <div class="pontos" style="display:grid;gap:10px;margin-top:18px;max-width:560px">
-          <div class="ponto" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--linha);border-radius:12px;background:rgba(255,255,255,.03)"><strong style="min-width:150px">Mensal: R$ 9,90</strong><span class="mut">Para come?ar leve. Cancele quando quiser.</span></div>
-          <div class="ponto" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--linha);border-radius:12px;background:rgba(255,255,255,.03)"><strong style="min-width:150px">Anual: R$ 39,90</strong><span class="mut">Melhor custo-benef?cio para o ano todo.</span></div>
-          <div class="ponto" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--linha);border-radius:12px;background:rgba(255,255,255,.03)"><strong style="min-width:150px">Vital?cio: R$ 79,90</strong><span class="mut">Paga uma vez e usa para sempre.</span></div>
+
+        <aside class="painel-plano" aria-label="Selecionar plano">
+          <div class="painel-topo">
+            <div>
+              <h2>Seu plano Pro</h2>
+              <p>Selecione um plano. O valor e o pagamento são atualizados na hora.</p>
+            </div>
+            <div class="preco-vivo" id="plano-preco">R$ 59,90<small id="plano-preco-sub">cobrança anual</small></div>
+          </div>
+
+          <div class="plano-grade" id="planos" role="radiogroup" aria-label="Planos">
+            <button type="button" class="plano-op" data-plano="mensal" aria-pressed="false">
+              <div class="plano-op-topo">
+                <span class="plano-op-nome">Mensal</span>
+                <span class="plano-op-check" aria-hidden="true"></span>
+              </div>
+              <span class="plano-op-tag">Flexível</span>
+              <div class="plano-op-preco">R$ 9,90 <small>/mês</small></div>
+              <div class="plano-op-detalhe">Para começar leve. Cancele quando quiser.</div>
+            </button>
+
+            <button type="button" class="plano-op ativo" data-plano="anual" aria-pressed="true">
+              <div class="plano-op-topo">
+                <span class="plano-op-nome">Anual</span>
+                <span class="plano-op-check" aria-hidden="true"></span>
+              </div>
+              <span class="plano-op-tag bom">Melhor custo</span>
+              <div class="plano-op-preco">R$ 59,90 <small>/ano</small></div>
+              <div class="plano-op-detalhe">Equivale a R$ 4,99 por mês. Economia no ano.</div>
+            </button>
+
+            <button type="button" class="plano-op" data-plano="vitalicio" aria-pressed="false">
+              <div class="plano-op-topo">
+                <span class="plano-op-nome">Vitalício</span>
+                <span class="plano-op-check" aria-hidden="true"></span>
+              </div>
+              <span class="plano-op-tag bom">Pague 1 vez</span>
+              <div class="plano-op-preco">R$ 79,90 <small>único</small></div>
+              <div class="plano-op-detalhe">Acesso para sempre, sem mensalidade.</div>
+            </button>
+          </div>
+
+          <p class="nota-plano" id="nota-plano"><b>Plano anual:</b> cobrança anual de R$ 59,90. O acesso Pro é liberado no seu e-mail após a confirmação.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="pagamento" id="pagamento">
+      <div class="wrap pag-grade">
+        <div class="card">
+          <span class="selo ouro" style="margin-bottom:14px">O que você recebe</span>
+          <h2>Controle completo, sem complicação.</h2>
+          <p>O Pro libera os recursos avançados para você entender seu dinheiro de verdade.</p>
+          <ul class="lista">
+            <li><span class="ic">✓</span><span><b>Relatórios completos</b> para ver para onde seu dinheiro vai.</span></li>
+            <li><span class="ic">✓</span><span><b>Metas e planejamento</b> para organizar o mês com clareza.</span></li>
+            <li><span class="ic">✓</span><span><b>Investimentos e patrimônio</b> acompanhados no mesmo lugar.</span></li>
+            <li><span class="ic">✓</span><span><b>IA financeira</b> com dicas e alertas personalizados.</span></li>
+            <li><span class="ic">✓</span><span><b>Exportação e backup</b> para você ter controle dos seus dados.</span></li>
+            <li><span class="ic">✓</span><span><b>Acesso no seu e-mail</b> — a liberação acontece após a confirmação.</span></li>
+          </ul>
+
+          <div class="garantia">
+            <span class="garantia-ic">?</span>
+            <div>
+              <strong>Pagamento seguro</strong>
+              <p>O pagamento é processado pelo Mercado Pago. O FinanceFlow não recebe nem guarda os dados do seu cartão.</p>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="mostra" data-surge style="background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--linha);border-radius:22px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.25)">
-        <div class="etiqueta" style="display:inline-block;margin-bottom:10px;padding:6px 10px;border-radius:999px;background:rgba(79,124,255,.14);color:#cfe0ff;font-size:.8rem;font-weight:700">Painel do FinanceFlow</div>
-        <img src="icons/tela-painel.png" width="1408" height="768" style="width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--linha);background:#0f1520" alt="Tela do FinanceFlow mostrando metas, progresso e saldos" loading="eager" fetchpriority="high">
-      </div>
-    </div>
-  </section>
 
-  <section class="banda" id="recursos" style="padding:56px 0">
-    <div class="caixa">
-      <div data-surge style="max-width:640px;margin-bottom:28px">
-        <span class="rotulo">O que você ganha</span>
-        <h2 style="margin-top:8px">Recursos que entram na sua conta com o Pro</h2>
-        <p class="sub">Tudo fica salvo na mesma conta. Seus lançamentos de hoje continuam onde estão.</p>
-      </div>
-      <div class="grade g3">
-        <div class="cartao" data-surge><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>Metas</h3><p class="pequeno">Defina quanto quer juntar e até quando. O app mostra quanto falta e quanto guardar por mês para chegar lá.</p></div>
-        <div class="cartao" data-surge><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg></span><h3>Orçamento por categoria</h3><p class="pequeno">Coloque um limite para mercado, lazer ou transporte e acompanhe quanto já foi gasto em cada um.</p></div>
-        <div class="cartao" data-surge><span class="ic"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg></span><h3>Lançamentos fixos</h3><p class="pequeno">Aluguel, salário e assinaturas entram sozinhos no mesmo dia de cada mês.</p></div>
-        <div class="cartao" data-surge><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6c0 6-3 7-3 7h18s-3-1-3-7a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0"/></svg></span><h3>Alerta de gastos</h3><p class="pequeno">Você recebe um aviso quando as despesas do mês passam da porcentagem que escolheu.</p></div>
-        <div class="cartao" data-surge><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><h3>Simulador de investimentos</h3><p class="pequeno">Informe valor, taxa e vencimento para ver quanto o dinheiro deve render até lá.</p></div>
-        <div class="cartao" data-surge><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg></span><h3>Planilha do Excel</h3><p class="pequeno">Baixe todos os lançamentos numa planilha para conferir no computador.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="caixa" style="padding:56px 20px">
-    <div data-surge style="max-width:720px;margin:0 auto">
-      <h2>Grátis e Pro lado a lado</h2>
-      <p class="sub" style="margin-bottom:18px">O plano grátis continua existindo. O Pro acrescenta estes recursos:</p>
-      <table>
-        <thead><tr><th></th><th>Grátis</th><th>Pro</th></tr></thead>
-        <tbody>
-          <tr><td>Receitas, despesas e categorias</td><td class="sim">Sim</td><td class="sim">Sim</td></tr>
-          <tr><td>Gráficos do mês e dos últimos 6 meses</td><td class="sim">Sim</td><td class="sim">Sim</td></tr>
-          <tr><td>Importar extrato do banco</td><td class="sim">Sim</td><td class="sim">Sim</td></tr>
-          <tr><td>Metas de economia</td><td class="nao">Não</td><td class="sim">Sim</td></tr>
-          <tr><td>Orçamento por categoria e alerta de gastos</td><td class="nao">Não</td><td class="sim">Sim</td></tr>
-          <tr><td>Lançamentos fixos automáticos</td><td class="nao">Não</td><td class="sim">Sim</td></tr>
-          <tr><td>Simulador de investimentos e planilha do Excel</td><td class="nao">Não</td><td class="sim">Sim</td></tr>
-          <tr><td>Anúncios no app</td><td class="nao">Tem</td><td class="sim">Não tem</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="banda" style="padding:56px 0">
-    <div class="caixa grade g2" style="gap:40px;align-items:start">
-      <div data-surge>
-        <span class="rotulo">Como funciona</span>
-        <h2 style="margin-top:8px">Da compra ao Pro liberado</h2>
-        <ol class="passos" style="margin-top:20px">
-          <li>Digite o e-mail da sua conta do FinanceFlow. Se ainda não tem conta, use o e-mail com que vai se cadastrar.</li>
-          <li>Pague com Pix pelo QR Code ou use o formulário seguro do Mercado Pago para pagar com cartão de crédito.</li>
-          <li>Quando o pagamento é confirmado, o Pro é liberado nesse e-mail. No Pix isso leva poucos segundos; no boleto, até 3 dias úteis.</li>
-          <li>Abra o app ou o site com o mesmo e-mail. Se o app já estava aberto, feche e abra de novo.</li>
-        </ol>
-      </div>
-
-      <div id="comprar" data-surge>
-        <div class="compra" aria-live="polite">
-          <!-- etapa 1: dados / escolha do plano -->
+        <div class="card" id="card-pagamento">
+          <!-- etapa 1: dados -->
           <div class="etapa ativa" id="e-dados">
-            <h2 style="font-size:1.5rem">Escolha seu plano Pro</h2>
-            <p class="pequeno" style="margin-top:4px">O FinanceFlow continua grátis. O Pro desbloqueia o controle completo — escolha o plano que faz sentido pra você.</p>
+            <h2>Finalizar pagamento</h2>
+            <p class="mut">Preencha seus dados e escolha como quer pagar. O valor acompanha o plano selecionado.</p>
 
-            <div class="planos-grade" id="planos">
-              <button type="button" class="plano-op" data-plano="mensal" aria-pressed="false">
-                <div class="plano-op-topo">
-                  <span class="plano-op-nome">Mensal</span>
-                  <span class="plano-op-tag mut">Flexível</span>
-                </div>
-                <div class="plano-op-preco">R$ 9,90 <small>/mês</small></div>
-                <div class="plano-op-det">Cancele quando quiser.</div>
+            <p class="preco-resumo">
+              <span>Total: <b id="plano-preco">R$ 59,90</b></span>
+              <span class="det" id="plano-detalhe">por ano — renovação anual</span>
+            </p>
+
+            <div class="form-linha" style="margin-top:16px">
+              <label class="campo">
+                <span>Seu nome</span>
+                <input id="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar" maxlength="120">
+              </label>
+              <label class="campo">
+                <span>Seu e-mail</span>
+                <input id="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" maxlength="160" required>
+              </label>
+            </div>
+            <p class="aviso-suave">A liberação do Pro é feita nesse e-mail. Use o mesmo e-mail da sua conta no FinanceFlow.</p>
+
+            <div class="acao-pag">
+              <button type="button" class="botao primario bloco" id="btn-pix">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 3.5 3.5 7.5a3 3 0 0 0 0 4.24l4 4a3 3 0 0 0 4.24 0l.76-.74.76.74a3 3 0 0 0 4.24 0l4-4a3 3 0 0 0 0-4.24l-4-4a3 3 0 0 0-4.24 0l-.76.74-.76-.74a3 3 0 0 0-4.24 0Z" stroke="currentColor" stroke-width="1.7"/></svg>
+                <span id="btn-pix-txt">Gerar Pix</span>
               </button>
-
-              <button type="button" class="plano-op ativo" data-plano="anual" aria-pressed="true">
-                <div class="plano-op-topo">
-                  <span class="plano-op-nome">Anual</span>
-                  <span class="plano-op-tag">Mais popular</span>
-                </div>
-                <div class="plano-op-preco">R$ 39,90 <small>/ano</small></div>
-                <div class="plano-op-det">~R$ 3,33/mês. Melhor custo-benefício.</div>
-              </button>
-
-              <button type="button" class="plano-op" data-plano="vitalicio" aria-pressed="false">
-                <div class="plano-op-topo">
-                  <span class="plano-op-nome">Vitalício</span>
-                  <span class="plano-op-tag bom">Pague 1 vez</span>
-                </div>
-                <div class="plano-op-preco">R$ 79,90 <small>único</small></div>
-                <div class="plano-op-det">Acesso para sempre, sem mensalidade.</div>
+              <div class="separador-ou">ou</div>
+              <button type="button" class="botao secundario bloco" id="btn-cartao">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.7"/></svg>
+                <span id="btn-cartao-txt">Pagar com cartão</span>
               </button>
             </div>
 
-            <p class="preco-resumo">Total: <b id="plano-preco">R$ 39,90</b> <span id="plano-detalhe">por ano · renovação anual</span></p>
-
-            <div class="form-linha" style="margin-top:14px">
-              <label class="campo" style="min-width:min(260px,100%)"><span>Seu nome</span><input id="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar" maxlength="120"></label>
-              <label class="campo" style="min-width:min(260px,100%)"><span>E-mail da sua conta</span><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="o mesmo e-mail do app" maxlength="160"></label>
+            <p class="mut" style="margin-top:14px;font-size:.82rem" id="nota-plano">Pagamento processado pelo Mercado Pago. O acesso é liberado após a confirmação.</p>
+            <div class="seguranca">
+              <span>Ambiente seguro</span>
+              <span>Pix ou cartão</span>
+              <span>Confirmação por e-mail</span>
             </div>
-            <p class="erro" id="erro-dados">Preencha seu nome e um e-mail válido (o mesmo que você usa no app).</p>
-            <div class="botoes" style="margin-top:12px">
-              <button class="botao verde" id="btn-pix" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg><span id="btn-pix-txt">Gerar Pix</span></button>
-              <button class="botao azul" id="btn-cartao" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span id="btn-cartao-txt">Pagar com cartão</span></button>
-            </div>
-            <p class="pequeno" id="nota-plano" style="margin-top:12px">O pagamento é processado pelo Mercado Pago. O FinanceFlow não recebe nem guarda os dados do seu cartão.</p>
           </div>
 
           <!-- etapa 2: pix -->
           <div class="etapa" id="e-pix">
-            <h2 style="font-size:1.4rem">Pague com Pix</h2>
-            <p class="pequeno">Abra o app do seu banco, escolha pagar com Pix e leia o QR Code. Valor: <b id="pix-valor">R$ 79,90</b>.</p>
-            <img class="qr" id="qr" alt="QR Code do Pix">
-            <label class="campo" style="margin-bottom:0"><span>Ou use o Pix copia e cola</span></label>
-            <div class="copia"><input id="copia" readonly aria-label="Código Pix copia e cola"><button class="botao primario" id="b-copiar" type="button" style="padding:10px 16px">Copiar</button></div>
-            <div class="estado"><span class="ponto"></span><span id="s-pix">Aguardando o pagamento</span></div>
-            <p class="pequeno" style="margin-top:10px">O código vale por <b id="tempo">30:00</b>. Pode deixar esta página aberta: ela avisa quando o pagamento chegar.</p>
-            <p class="pequeno"><a href="#comprar" id="b-voltar">Trocar o e-mail ou a forma de pagamento</a></p>
-          </div>
+            <h2>Pague com Pix</h2>
+            <p class="mut">Abra o app do seu banco, escolha pagar com Pix e leia o QR Code.</p>
 
-          <!-- etapa: conferindo (volta do cartao/boleto) -->
-          <div class="etapa" id="e-conferindo">
-            <h2 style="font-size:1.4rem">Conferindo o pagamento</h2>
-            <div class="estado"><span class="ponto"></span><span id="s-conf">Estamos confirmando com o Mercado Pago.</span></div>
-            <p class="pequeno" style="margin-top:12px">Pagamento com boleto leva até 3 dias úteis para ser confirmado. Quando isso acontecer, o Pro é liberado sozinho no seu e-mail.</p>
-          </div>
-
-          <!-- etapa 3: pronto -->
-          <div class="etapa feito" id="e-pronto" style="text-align:center">
-            <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 21-23"/></svg>
-            <h2 style="font-size:1.5rem">Pagamento confirmado</h2>
-            <p class="sub" style="font-size:1rem">O Pro já está liberado para <b id="p-email"></b>.</p>
-            <div class="grade" style="gap:10px;margin-top:18px">
-              <a class="botao primario" href="app.html#entrar">Entrar no FinanceFlow</a>
-              <a class="botao secundario" href="app.html#criar">Ainda não tenho conta: criar agora</a>
-              <a class="botao secundario" href="FinanceFlow.apk" download>Baixar o app para Android</a>
+            <div class="pix-box">
+              <p class="pix-valor">Valor: <b id="pix-valor">R$ 59,90</b></p>
+              <div class="qr-wrap">
+                <img id="qr" src="" alt="QR Code do Pix" width="280" height="280" loading="lazy">
+              </div>
+              <div class="pix-copia">
+                <input id="copia" type="text" readonly value="" aria-label="Código Pix copia e cola">
+                <button type="button" class="botao secundario" id="b-copiar">Copiar código</button>
+              </div>
+              <p class="pix-status pendente" id="pix-status">Aguardando pagamento...</p>
+              <p class="pix-timer">Expira em <span id="tempo">30:00</span></p>
             </div>
-            <p class="pequeno" style="margin-top:14px">Guarde o comprovante que aparece no app do seu banco. O Mercado Pago também manda o recibo por e-mail.</p>
+
+            <div class="botoes" style="margin-top:16px">
+              <button type="button" class="botao secundario" id="b-voltar">Voltar</button>
+            </div>
           </div>
 
-          <!-- sem Mercado Pago configurado: continua pela Cakto -->
-          <div class="etapa" id="e-cakto">
-            <h2 style="font-size:1.4rem">Compra pela Cakto</h2>
-            <p class="pequeno">O pagamento direto por esta página ainda está sendo ativado. Enquanto isso, a compra continua pela Cakto, com o mesmo preço e a mesma liberação automática.</p>
-            <a class="botao primario" id="b-cakto" href="#" style="width:100%;box-sizing:border-box;margin-top:12px">Comprar pela Cakto</a>
+          <!-- etapa 3: cartao -->
+          <div class="etapa" id="e-cartao">
+            <h2>Pague com cartão</h2>
+            <p class="mut">Preencha os dados do cartão no ambiente seguro do Mercado Pago.</p>
+
+            <div style="margin-top:16px">
+              <div id="form-checkout" style="min-height:40px"></div>
+              <div id="form-checkout__cardholderName" class="sr"></div>
+              <div id="form-checkout__cardholderEmail" class="sr"></div>
+            </div>
+
+            <p class="cartao-status mut" id="cartao-status" style="margin-top:12px;font-size:.88rem"></p>
+            <p id="cartao-link" style="margin-top:8px;display:none"></p>
+            <a id="btn-abrir-checkout" href="#" class="botao primario" style="display:none;margin-top:12px">Abrir checkout seguro</a>
+
+            <div class="botoes" style="margin-top:16px">
+              <button type="button" class="botao secundario" id="b-voltar-cartao">Voltar</button>
+            </div>
+          </div>
+
+          <!-- etapa 4: confirmado -->
+          <div class="etapa" id="e-confirmado">
+            <div class="confirma-box">
+              <div class="confirma-ic">✓</div>
+              <h2>Pagamento confirmado!</h2>
+              <p>Seu acesso Pro foi liberado. Use o mesmo e-mail para entrar no FinanceFlow.</p>
+              <div class="confirma-dados">
+                <div><span>E-mail</span><b id="p-email">—</b></div>
+                <div><span>Plano</span><b id="p-total">—</b></div>
+              </div>
+              <div class="botoes" style="justify-content:center;margin-top:22px">
+                <a class="botao primario" href="app.html">Entrar no FinanceFlow</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="caixa" style="padding:56px 20px">
-    <div class="grade g2" style="gap:40px">
-      <div data-surge>
-        <h2>Se não gostar, você tem 7 dias para desistir</h2>
-        <p class="sub">Pelo artigo 49 do Código de Defesa do Consumidor, você pode pedir o dinheiro de volta em até 7 dias depois da compra. Basta escrever para <a href="mailto:bielmonks@gmail.com">bielmonks@gmail.com</a>. Feito o reembolso, a conta volta para o plano grátis e os seus lançamentos continuam salvos.</p>
+    <section class="faq" id="faq">
+      <div class="wrap">
+        <h2>Dúvidas rápidas</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Quando o Pro é liberado?</h3>
+            <p>Depois da confirmação do pagamento. No Pix costuma ser rápido. No cartão, depende da aprovação.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Qual e-mail devo usar?</h3>
+            <p>Use o mesmo e-mail da sua conta no FinanceFlow. A liberação é vinculada a ele.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Posso pagar com Pix ou cartão?</h3>
+            <p>Sim. Você escolhe o método na hora do pagamento. O processamento é feito pelo Mercado Pago.</p>
+          </div>
+          <div class="faq-item">
+            <h3>O FinanceFlow continua grátis?</h3>
+            <p>Sim. O plano grátis continua disponível. O Pro libera os recursos avançados.</p>
+          </div>
+        </div>
       </div>
-      <div id="duvidas" data-surge>
-        <h2>Dúvidas</h2>
-        <details><summary>Vou pagar todo mês?</summary><p>Não. São R$ 39,90 uma única vez. Não existe mensalidade nem renovação.</p></details>
-        <details><summary>Já comprei pela Cakto. Muda alguma coisa?</summary><p>Não. Quem comprou pela Cakto continua com o Pro na mesma conta.</p></details>
-        <details><summary>Paguei e o Pro não apareceu. O que eu faço?</summary><p>Confira se você entrou no app com o mesmo e-mail usado na compra. Se o e-mail estiver certo e o Pro não aparecer em alguns minutos, escreva para bielmonks@gmail.com e mande o comprovante.</p></details>
-        <details><summary>Funciona no iPhone?</summary><p>Funciona pelo site. No Safari, abra biellog.github.io, entre na sua conta, toque em Compartilhar e depois em "Adicionar à Tela de Início".</p></details>
-        <details><summary>É seguro pagar por aqui?</summary><p>O pagamento acontece no Mercado Pago. O FinanceFlow recebe apenas a confirmação de que foi pago e o e-mail informado na compra.</p></details>
-        <details><summary>Posso parcelar no cartão?</summary><p>A compra no cartão é à vista, para você não pagar juros de parcelamento.</p></details>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape-in">
+      <span>© FinanceFlow. Controle financeiro pessoal.</span>
+      <div class="rodape-links">
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos.html">Termos</a>
+        <a href="mailto:contato.financeflow@gmail.com">Contato</a>
       </div>
     </div>
-  </section>
-</main>
+  </footer>
 
-<footer class="banda" style="padding:28px 0;font-size:.9rem;color:var(--suave)">
-  <div class="caixa" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between">
-    <span>FinanceFlow · organize receitas, despesas e metas</span>
-    <span><a href="termos.html">Termos de Uso</a> · <a href="Privacidade.html">Privacidade</a> · <a href="mailto:bielmonks@gmail.com">Suporte</a></span>
-  </div>
-</footer>
-
-<script src="https://sdk.mercadopago.com/js/v2"></script>
-<script src="comprar.js"></script>
+  <script>
+    // menu mobile
+    (function(){
+      var bot = document.querySelector('.menu-bot');
+      var menu = document.querySelector('.menu');
+      if(!bot || !menu) return;
+      bot.addEventListener('click', function(){
+        var aberto = menu.classList.toggle('aberto');
+        bot.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+      });
+    })();
+    // mostra o preço do plano anual no hero (sincronizado com o seletor)
+    (function(){
+      var heroPreco = document.getElementById('hero-preco');
+      var heroDet = document.getElementById('hero-preco-detalhe');
+      var sub = document.getElementById('plano-preco-sub');
+      var mapa = {
+        mensal:   {label:'R$ 9,90',  det:'/mês no plano mensal',   sub:'cobrança mensal'},
+        anual:    {label:'R$ 59,90', det:'/ano no plano anual',    sub:'cobrança anual'},
+        vitalicio:{label:'R$ 79,90', det:'pagamento único',        sub:'pagamento único'}
+      };
+      document.addEventListener('click', function(e){
+        var btn = e.target.closest('[data-plano]');
+        if(!btn) return;
+        var p = mapa[btn.getAttribute('data-plano')];
+        if(!p) return;
+        if(heroPreco) heroPreco.textContent = p.label;
+        if(heroDet) heroDet.textContent = p.det;
+        if(sub) sub.textContent = p.sub;
+      });
+    })();
+  </script>
+  <script src="comprar.js"></script>
 </body>
 </html>

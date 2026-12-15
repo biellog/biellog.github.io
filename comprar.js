@@ -113,7 +113,7 @@
       show('e-pix');
       iniciarPolling();
     } catch (e) {
-      msg('erro-dados', 'Falha de conexão. Verifique sua internet e tente de novo.', true);
+      msg('erro-dados', 'Falha de conex?o. Verifique sua internet e tente de novo.', true);
     } finally {
       if (b) b.disabled = false;
       if (bt) bt.textContent = p.recorrente ? 'Continuar para assinatura segura' : 'Gerar Pix';
@@ -194,14 +194,14 @@
           iframe: true,
           form: {
             id: 'form-checkout',
-            cardNumber: { id: 'form-checkout__cardNumber', placeholder: 'Número do cartão' },
+            cardNumber: { id: 'form-checkout__cardNumber', placeholder: 'N?mero do cart?o' },
             expirationDate: { id: 'form-checkout__expirationDate', placeholder: 'MM/AA' },
             securityCode: { id: 'form-checkout__securityCode', placeholder: 'CVV' },
             cardholderName: { id: 'form-checkout__cardholderName', placeholder: 'Nome no cartão' },
             issuer: { id: 'form-checkout__issuer', placeholder: 'Banco emissor' },
             installments: { id: 'form-checkout__installments', placeholder: 'Parcelas' },
             identificationType: { id: 'form-checkout__identificationType' },
-            identificationNumber: { id: 'form-checkout__identificationNumber', placeholder: 'Número do documento' },
+            identificationNumber: { id: 'form-checkout__identificationNumber', placeholder: 'N?mero do documento' },
             cardholderEmail: { id: 'form-checkout__cardholderEmail', placeholder: 'E-mail' }
           },
           callbacks: {
@@ -252,7 +252,7 @@
       }
       msg('s-cartao', (r.json && (r.json.erro || r.json.detail)) || 'Pagamento não aprovado. Verifique os dados do cartão.', true);
     } catch (e) {
-      msg('s-cartao', 'Falha de conexão ao processar o cartão. Tente de novo.', true);
+      msg('s-cartao', 'Falha de conex?o ao processar o cart?o. Tente de novo.', true);
     }
   }
 
