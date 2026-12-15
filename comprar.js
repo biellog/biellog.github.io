@@ -37,7 +37,7 @@
       el.classList.toggle('ativo', on);
       el.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    var preco = $('plano-preco'); if (preco) preco.textContent = p.label;
+    var preco = $('plano-preco'); if (preco) preco.textContent = p.label; var pv=$('pix-valor'); if(pv) pv.textContent = p.label;
     var det = $('plano-detalhe'); if (det) det.textContent = p.detalhe;
     var nota = $('nota-plano'); if (nota) nota.textContent = p.recorrente
       ? 'Assinatura segura processada pelo Mercado Pago. O valor de ' + p.label + ' é cobrado automaticamente a cada período.'
@@ -109,6 +109,7 @@
       var copia = $('copia'); if (copia) copia.value = r.json.copia_e_cola || '';
       var total = $('p-total'); if (total) total.textContent = p.label;
       iniciarContagem(r.json.expira);
+      var pv=$('pix-valor'); if(pv) pv.textContent = p.label;
       show('e-pix');
       iniciarPolling();
     } catch (e) {
