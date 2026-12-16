@@ -46,7 +46,7 @@ button,input{font:inherit}
 .botao:active{transform:translateY(0)}
 .botao:focus-visible,.plano-op:focus-visible,.menu a:focus-visible,.menu-bot:focus-visible,input:focus-visible{outline:3px solid rgba(40,69,114,.22);outline-offset:2px}
 .botao[disabled]{opacity:.65;cursor:not-allowed;transform:none;box-shadow:none}
-.botao.primario{background:linear-gradient(180deg,#4a6fa5,#335588);color:#fff;box-shadow:0 10px 26px rgba(22,122,88,.26), inset 0 1px 0 rgba(255,255,255,.25)}
+.botao.primario{background:linear-gradient(180deg,#3f86df,#2f66b3);color:#fff;box-shadow:0 12px 28px rgba(47,102,179,.34), inset 0 1px 0 rgba(255,255,255,.28);font-size:1rem}
 .botao.primario:hover{filter:saturate(1.04) brightness(1.01);box-shadow:0 16px 34px rgba(22,122,88,.32), inset 0 1px 0 rgba(255,255,255,.28)}
 .botao.secundario{background:var(--paper);color:var(--ink);border-color:#d4e1f2;box-shadow:0 2px 8px rgba(15,23,42,.04)}
 .botao.secundario:hover{background:#f7f9fc;border-color:#bfd0ee;color:var(--green-dark);box-shadow:0 8px 18px rgba(15,23,42,.06)}
@@ -109,7 +109,7 @@ button,input{font:inherit}
 .pag-grade{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:28px;align-items:start}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--shadow)}
 .card h2{font-size:1.55rem;letter-spacing:-.02em;margin-bottom:6px}
-.card > p{color:var(--mut);font-size:.94rem}
+.card > p{color:#4f627a;font-size:.95rem;line-height:1.7}
 .lista{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:12px}
 .lista li{display:flex;gap:12px;align-items:flex-start;color:#3f5d54;font-size:.94rem}
 .lista .ic{width:28px;height:28px;border-radius:9px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-weight:900;flex:0 0 28px;font-size:.85rem}
@@ -130,7 +130,7 @@ button,input{font:inherit}
 .preco-resumo{margin-top:18px;padding:14px 16px;background:#f7f9fc;border:1px solid #dbe5f1;border-radius:14px;font-size:.96rem;color:var(--mut);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 .preco-resumo b{color:var(--green-dark);font-size:1.2rem;letter-spacing:-.01em}
 .preco-resumo .det{font-size:.84rem;color:var(--mut);font-weight:700}
-.acao-pag{margin-top:18px;display:grid;gap:12px}
+.acao-pag{margin-top:22px;display:grid;gap:12px;padding:18px;background:linear-gradient(180deg,#f3f8ff,#eef4fb);border:1px solid #d7e5f5;border-radius:18px}
 .acao-pag .botao{width:100%}
 .separador-ou{display:flex;align-items:center;gap:12px;color:#7a918a;font-size:.8rem;font-weight:700}
 .separador-ou::before,.separador-ou::after{content:"";height:1px;background:#dceae5;flex:1}
@@ -219,6 +219,90 @@ button,input{font:inherit}
   [data-surge].visivel{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){[data-surge]{opacity:1;transform:none;transition:none}}
 </style>
+<style id="v3">
+/* === v3 visual refresh: fundo + letras mais leg?veis, bot?es claros === */
+:root{
+  --bg:#f4f7fb !important;
+  --bg2:#eef3f9 !important;
+  --superficie:#ffffff !important;
+  --superficie2:#f7f9fc !important;
+  --linha:#d7e1ee !important;
+  --linha2:#c6d5e6 !important;
+  --texto:#172033 !important;
+  --muted:#42536a !important;
+  --soft:#5f7188 !important;
+  --azul:#284572 !important;
+  --azul2:#365d97 !important;
+  --azul-claro:#eaf1fb !important;
+  --azul-borda:#c7d8ee !important;
+  --verde:#1f7a57 !important;
+  --verde-bg:#edf8f3 !important;
+  --verde-borda:#bfe3d2 !important;
+  --sombra:0 8px 24px rgba(23,32,51,.06) !important;
+}
+html{background:#eef3f9 !important;}
+body{background:linear-gradient(180deg,#eef3f9 0%, #f7f9fc 48%, #f2f6fb 100%) !important;color:#172033 !important;}
+.topo{background:rgba(247,250,253,.96) !important;border-bottom:1px solid #d7e1ee !important;backdrop-filter:blur(10px);}
+.marca{color:#172033 !important;}
+.marca small{color:#5f7188 !important;}
+.marca-badge{background:#eaf1fb !important;color:#284572 !important;border-color:#c7d8ee !important;}
+.menu a{color:#42536a !important;}
+.menu a:hover{color:#172033 !important;background:#eef3f9 !important;}
+.botao{border-radius:12px !important;font-weight:800 !important;letter-spacing:-.01em;}
+.botao.primario,.primario{background:#284572 !important;color:#ffffff !important;border:1px solid #284572 !important;box-shadow:0 6px 16px rgba(40,69,114,.18) !important;}
+.botao.primario:hover,.primario:hover{background:#365d97 !important;border-color:#365d97 !important;color:#fff !important;transform:translateY(-1px);}
+.botao.secundario,.secundario{background:#ffffff !important;color:#284572 !important;border:1.5px solid #c7d8ee !important;}
+.botao.secundario:hover,.secundario:hover{background:#f3f7fc !important;border-color:#9fb6d8 !important;color:#1f3a63 !important;}
+.etapa{background:#ffffff !important;border:1px solid #d7e1ee !important;box-shadow:0 10px 28px rgba(23,32,51,.06) !important;}
+h1,h2,h3,.plano-nome,.plano-preco .val,.hero-preco .val{color:#172033 !important;}
+p,.lead,.sec>p,.etapa>p,.plano ul li,.confirma-hint,.pix-hint,.garantia span,.hero-preco .de,#nota-plano{color:#42536a !important;}
+.hero-kicker,.tag,.passo-n{color:#284572 !important;}
+.hero-kicker,.tag{background:#eaf1fb !important;border:1px solid #c7d8ee !important;}
+.planos .plano{background:#fbfcfe !important;border:1.5px solid #d7e1ee !important;color:#172033 !important;}
+.planos .plano:hover{background:#f3f7fc !important;border-color:#9fb6d8 !important;}
+.planos .plano.ativo{background:#eef4fb !important;border-color:#284572 !important;box-shadow:0 0 0 3px rgba(40,69,114,.10) !important;}
+.plano .plano-preco,.preco .val,#pix-valor,.confirma-total strong{color:#172033 !important;}
+.plano .plano-preco .rs,.preco .rs,.plano-preco .per,.hero-preco .rs,.hero-preco .per{color:#5f7188 !important;}
+.plano-chip{background:#eaf1fb !important;color:#284572 !important;border:1px solid #c7d8ee !important;}
+.destaque-badge{background:#284572 !important;color:#fff !important;}
+label{color:#24344d !important;font-weight:700 !important;}
+.campo input,.campo select,input[type="text"],input[type="email"]{background:#fbfdff !important;color:#172033 !important;border:1.5px solid #c9d7e8 !important;}
+.campo input:focus,.campo select:focus,input:focus{border-color:#284572 !important;box-shadow:0 0 0 3px rgba(40,69,114,.10) !important;outline:none !important;}
+.campo input::placeholder{color:#7b8ba1 !important;}
+.aviso{background:#f6f9fd !important;color:#42536a !important;border:1px solid #d7e1ee !important;}
+.aviso strong{color:#172033 !important;}
+.faixa{background:transparent !important;}
+.faixa span,.selo{background:#ffffff !important;color:#42536a !important;border:1px solid #d7e1ee !important;box-shadow:0 2px 6px rgba(23,32,51,.04) !important;}
+.cartao,.passo,.faq-item,.garantia{background:#ffffff !important;border:1px solid #d7e1ee !important;color:#42536a !important;}
+.cartao h3,.passo strong,.faq-item summary{color:#172033 !important;}
+.cartao p,.passo p,.faq-item p{color:#42536a !important;}
+.resumo-linha{color:#42536a !important;border-bottom:1px solid #e3eaf3 !important;}
+.resumo-linha strong{color:#172033 !important;}
+.total-linha strong{color:#1f7a57 !important;}
+#qr{background:#ffffff !important;padding:10px !important;border-radius:14px !important;border:1px solid #d7e1ee !important;display:inline-block !important;}
+#copia,.codigo-pix{background:#f6f9fc !important;color:#24344d !important;border:1px solid #d7e1ee !important;}
+.status{background:#f6f9fc !important;color:#42536a !important;border:1px solid #d7e1ee !important;}
+.status.ok{background:#edf8f3 !important;color:#1a6648 !important;border-color:#bfe3d2 !important;}
+.status.erro{background:#fff5f5 !important;color:#b83d3d !important;border-color:#f2caca !important;}
+.status.info{background:#f3f7fc !important;color:#284572 !important;border-color:#c7d8ee !important;}
+.rodape{color:#5f7188 !important;border-top:1px solid #d7e1ee !important;background:transparent !important;}
+.rodape a{color:#42536a !important;}
+a.link-voltar{color:#42536a !important;}
+/* garante que o bloco do bot?o de pagamento fique vis?vel */
+#e-dados.ativa .botoes,#e-dados .botoes{display:flex !important;flex-wrap:wrap !important;gap:12px !important;margin-top:16px !important;}
+#btn-pix,#btn-cartao,#btn-abrir-checkout{display:inline-flex !important;align-items:center !important;justify-content:center !important;min-height:48px !important;visibility:visible !important;opacity:1 !important;}
+@media (max-width:700px){
+  .botoes{flex-direction:column !important;}
+  #btn-pix,#btn-cartao,#btn-abrir-checkout,.botao{width:100% !important;}
+}
+/* neutraliza dark auto que deixava contraste estranho */
+@media (prefers-color-scheme: dark){
+  :root{--bg:#f4f7fb !important;--bg2:#eef3f9 !important;--superficie:#ffffff !important;--superficie2:#f7f9fc !important;--linha:#d7e1ee !important;--texto:#172033 !important;--muted:#42536a !important;}
+  html,body{background:#eef3f9 !important;color:#172033 !important;}
+  .etapa,.cartao,.passo,.faq-item,.garantia,.planos .plano,.faixa span,.selo{background:#ffffff !important;color:#42536a !important;}
+  input,.campo input{background:#fbfdff !important;color:#172033 !important;}
+}
+</style>
 </head>
 <body data-f="https://tpzjajvkrrchynardlip.supabase.co/functions/v1/" data-k="sb_publishable_Cya_6cefsxCc7bZ5xS6UNQ_fpiI5mD5">
   <a class="sr" href="#conteudo">Pular para o conteúdo</a>
@@ -240,43 +324,32 @@ button,input{font:inherit}
   </header>
 
   <main id="conteudo">
-    <section class="hero">
+        <section class="hero">
       <div class="wrap hero-grade">
-        <div>
+        <div class="hero-copy">
           <span class="selo">Pagamento seguro pelo Mercado Pago</span>
-          <h1>Escolha o plano Pro e libere seu controle completo.</h1>
-          <p class="lead">O FinanceFlow continua grátis. O Pro desbloqueia o controle completo — escolha o plano que faz sentido pra você.</p>
+          <h1>Escolha seu plano Pro e libere o controle completo.</h1>
+          <p class="lead">O FinanceFlow continua grátis. O Pro desbloqueia os recursos avançados — escolha o plano que faz sentido pra você.</p>
 
           <div class="hero-selos">
             <span>Pix e cartão</span>
-            <span>Acesso liberado no seu e-mail</span>
-            <span>Sem burocracia</span>
+            <span>Ativação por e-mail</span>
+            <span>Suporte rápido</span>
           </div>
 
-          <div class="hero-preco" aria-label="Preço">
-            <span class="de">R$ 97</span>
-            <span class="por" id="hero-preco">R$ 59,90</span>
-            <span class="parcelas" id="hero-preco-detalhe">/ano no plano anual</span>
-          </div>
-
-          <div class="hero-acao botoes">
-            <a class="botao primario" href="#pagamento">Escolher plano</a>
-            <a class="botao secundario" href="app.html">Começar grátis</a>
-          </div>
-          <p class="hero-nota">Você escolhe o plano, paga com segurança e a liberação chega no seu e-mail.</p>
-          <div class="confia" aria-label="Confiança">
-            <span>Pagamento processado pelo Mercado Pago</span>
-            <span>Seus dados de cartão não passam pelo FinanceFlow</span>
+          <div class="hero-cta">
+            <a class="botao primario grande" href="#pagamento" id="btn-escolher-plano">Escolher plano e comprar</a>
+            <a class="botao secundario grande" href="#faq">Tirar dúvidas</a>
           </div>
         </div>
 
-        <aside class="painel-plano" aria-label="Selecionar plano">
-          <div class="painel-topo">
+        <aside class="preco-card" aria-label="Planos do FinanceFlow Pro">
+          <div class="preco-topo">
             <div>
-              <h2>Seu plano Pro</h2>
-              <p>Selecione um plano. O valor e o pagamento são atualizados na hora.</p>
+              <p class="plano-nome">FinanceFlow <strong>Pro</strong></p>
+              <p class="plano-sub" id="plano-preco-sub">cobrança anual · cancele quando quiser</p>
             </div>
-            <div class="preco-vivo" id="plano-preco">R$ 59,90<small id="plano-preco-sub">cobrança anual</small></div>
+            <span class="selo suave">7 dias de garantia</span>
           </div>
 
           <div class="plano-grade" id="planos" role="radiogroup" aria-label="Planos">
@@ -286,29 +359,35 @@ button,input{font:inherit}
                 <span class="plano-op-check" aria-hidden="true"></span>
               </div>
               <span class="plano-op-tag">Flexível</span>
-              <div class="plano-op-preco">R$ 9,90 <small>/mês</small></div>
-              <div class="plano-op-detalhe">Para começar leve. Cancele quando quiser.</div>
+              <p class="plano-op-preco">R$ 9,90 <small>/mês</small></p>
+              <p class="plano-op-desc">Cancele quando quiser.</p>
             </button>
-
             <button type="button" class="plano-op ativo" data-plano="anual" aria-pressed="true">
               <div class="plano-op-topo">
                 <span class="plano-op-nome">Anual</span>
                 <span class="plano-op-check" aria-hidden="true"></span>
               </div>
-              <span class="plano-op-tag bom">Melhor custo</span>
-              <div class="plano-op-preco">R$ 59,90 <small>/ano</small></div>
-              <div class="plano-op-detalhe">Equivale a R$ 4,99 por mês. Economia no ano.</div>
+              <span class="plano-op-tag popular">Mais popular</span>
+              <p class="plano-op-preco">R$ 59,90 <small>/ano</small></p>
+              <p class="plano-op-desc">Melhor custo-benefício.</p>
             </button>
-
             <button type="button" class="plano-op" data-plano="vitalicio" aria-pressed="false">
               <div class="plano-op-topo">
                 <span class="plano-op-nome">Vitalício</span>
                 <span class="plano-op-check" aria-hidden="true"></span>
               </div>
-              <span class="plano-op-tag bom">Pague 1 vez</span>
-              <div class="plano-op-preco">R$ 79,90 <small>único</small></div>
-              <div class="plano-op-detalhe">Acesso para sempre, sem mensalidade.</div>
+              <span class="plano-op-tag vitalicio">Pague 1 vez</span>
+              <p class="plano-op-preco">R$ 79,90 <small>único</small></p>
+              <p class="plano-op-desc">Acesso pra sempre.</p>
             </button>
+          </div>
+
+          <div class="preco-vivo" id="plano-detalhe">
+            <div class="preco-linha">
+              <span class="preco" id="plano-preco">R$ 59,90</span>
+              <span class="preco-sufixo" id="plano-preco-sufixo">/ano</span>
+            </div>
+            <p class="preco-nota" id="plano-preco-nota">cobrança anual · acesso por 1 ano</p>
           </div>
 
           <p class="nota-plano" id="nota-plano"><b>Plano anual:</b> cobrança anual de R$ 59,90. O acesso Pro é liberado no seu e-mail após a confirmação.</p>
@@ -362,6 +441,7 @@ button,input{font:inherit}
               </label>
             </div>
             <p class="aviso-suave">A liberação do Pro é feita nesse e-mail. Use o mesmo e-mail da sua conta no FinanceFlow.</p>
+            <p class="mensagem" id="erro-dados" role="status" aria-live="polite"></p>
 
             <div class="acao-pag">
               <button type="button" class="botao primario bloco" id="btn-pix">
@@ -426,7 +506,23 @@ button,input{font:inherit}
             </div>
           </div>
 
-          <!-- etapa 4: confirmado -->
+          <!-- etapa 4: conferindo -->
+        <div class="etapa" id="e-conferindo">
+          <div class="confirma-ok" role="status" aria-live="polite">
+            <div class="confirma-icone confere-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+            <h2>Conferindo o pagamento</h2>
+            <p id="s-conf">Aguardando confirma??o do pagamento...</p>
+            <p class="confirma-hint">Assim que o pagamento for confirmado, o Pro ? liberado automaticamente no e-mail da compra. Pagamento com boleto pode levar at? 3 dias ?teis.</p>
+            <div class="botoes" style="margin-top:14px">
+              <button type="button" class="botao secundario" id="b-dados-conf">Voltar aos meus dados</button>
+              <button type="button" class="botao secundario" id="b-recomecar">Recome?ar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- etapa 4: confirmado -->
           <div class="etapa" id="e-confirmado">
             <div class="confirma-box">
               <div class="confirma-ic">✓</div>
